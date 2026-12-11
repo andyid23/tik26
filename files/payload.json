@@ -2,7 +2,7 @@
   "meta": {
     "schema": "classroom-progress/v1",
     "courseId": "403591003383",
-    "generated": "2026-12-11T01:44:04Z",
+    "generated": "2026-12-11T09:20:05Z",
     "anonymized": true
   },
   "roster": [
@@ -115,7 +115,12 @@
         }
       ],
       "lateIdx": [],
-      "gradeByIdx": [],
+      "gradeByIdx": [
+        {
+          "idx": 0,
+          "grade": 10
+        }
+      ],
       "waitingReviewIdx": [],
       "reclaimedIdx": [],
       "completionRate": 25.0
