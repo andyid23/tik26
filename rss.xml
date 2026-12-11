@@ -33,16 +33,16 @@
     <item>
       <title>Daftar Siswa — Tess</title>
       <link>https://localhost/create/daftar-kelas-tess</link>
-      <description></description>
+      <description>Daftar Siswa — Tess Kelas Tess · Guru: Abu Wildan Andy · ID 403591003383 · dibangun 2026-12-11T00:14:26Z 3 Siswa 4 Tugas 30 Rata-rata kelas 0 Tuntas 2 Menunggu review No Nama T1 T2 T3 T4 Selesai Rata² Status 1 Andy Yulianto 10 90 ⏳ ⏳ 4/4 50 Menunggu review 2 Andy Yulianto 10 10 ✓ 10 1/4 10 Sedang mengerjakan 3 blok mtwit 75 20 10 10 1/4 29 Sedang mengerjakan Angka = nilai · ⏳ menunggu review · ✓ dinilai · · belum mengumpulkan · ↩ dikembalikan siswa · – tidak ditugaskan · ⏰ terlambat Rincian p...</description>
       <guid>https://localhost/create/daftar-kelas-tess</guid>
       <pubDate>Fri, 11 Dec 2026 00:15:35 GMT</pubDate>
     </item>
     <item>
-      <title>Peta Ekosistem — Tess</title>
-      <link>https://localhost/create/ekosistem-kelas-tess-1</link>
+      <title>Ringkasan Kelas</title>
+      <link>https://localhost/create/ringkasan-kelas</link>
       <description></description>
-      <guid>https://localhost/create/ekosistem-kelas-tess-1</guid>
-      <pubDate>Fri, 11 Dec 2026 00:15:37 GMT</pubDate>
+      <guid>https://localhost/create/ringkasan-kelas</guid>
+      <pubDate>Fri, 11 Dec 2026 01:50:24 GMT</pubDate>
     </item>
   </channel>
 </rss>
