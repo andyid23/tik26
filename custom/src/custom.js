@@ -9,3 +9,5 @@
 
 // gc-progress-board: papan progres Google Classroom anonim (summary/matrix/remedy)
 import './gc-progress-board.js'
+// ecosystem-web: graf ekosistem kelas (halaman ekosistem-kelas-tess)
+import '@haxtheweb/ecosystem-web/ecosystem-web.js'

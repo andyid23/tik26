@@ -2,28 +2,28 @@
  * @license
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const U=globalThis,ae=U.ShadowRoot&&(U.ShadyCSS===void 0||U.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,de=Symbol(),xe=new WeakMap;let ke=class{constructor(e,t,a){if(this._$cssResult$=!0,a!==de)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=e,this.t=t}get styleSheet(){let e=this.o;const t=this.t;if(ae&&e===void 0){const a=t!==void 0&&t.length===1;a&&(e=xe.get(t)),e===void 0&&((this.o=e=new CSSStyleSheet).replaceSync(this.cssText),a&&xe.set(t,e))}return e}toString(){return this.cssText}};const u=o=>new ke(typeof o=="string"?o:o+"",void 0,de),h=(o,...e)=>{const t=o.length===1?o[0]:e.reduce((a,d,l)=>a+(r=>{if(r._$cssResult$===!0)return r.cssText;if(typeof r=="number")return r;throw Error("Value passed to 'css' function must be a 'css' function result: "+r+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(d)+o[l+1],o[0]);return new ke(t,o,de)},ut=(o,e)=>{if(ae)o.adoptedStyleSheets=e.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(const t of e){const a=document.createElement("style"),d=U.litNonce;d!==void 0&&a.setAttribute("nonce",d),a.textContent=t.cssText,o.appendChild(a)}},we=ae?o=>o:o=>o instanceof CSSStyleSheet?(e=>{let t="";for(const a of e.cssRules)t+=a.cssText;return u(t)})(o):o;/**
+ */const be=globalThis,He=be.ShadowRoot&&(be.ShadyCSS===void 0||be.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,qe=Symbol(),mt=new WeakMap;let ft=class{constructor(e,t,a){if(this._$cssResult$=!0,a!==qe)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=e,this.t=t}get styleSheet(){let e=this.o;const t=this.t;if(He&&e===void 0){const a=t!==void 0&&t.length===1;a&&(e=mt.get(t)),e===void 0&&((this.o=e=new CSSStyleSheet).replaceSync(this.cssText),a&&mt.set(t,e))}return e}toString(){return this.cssText}};const $=o=>new ft(typeof o=="string"?o:o+"",void 0,qe),x=(o,...e)=>{const t=o.length===1?o[0]:e.reduce((a,d,i)=>a+(r=>{if(r._$cssResult$===!0)return r.cssText;if(typeof r=="number")return r;throw Error("Value passed to 'css' function must be a 'css' function result: "+r+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(d)+o[i+1],o[0]);return new ft(t,o,qe)},Ea=(o,e)=>{if(He)o.adoptedStyleSheets=e.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(const t of e){const a=document.createElement("style"),d=be.litNonce;d!==void 0&&a.setAttribute("nonce",d),a.textContent=t.cssText,o.appendChild(a)}},ut=He?o=>o:o=>o instanceof CSSStyleSheet?(e=>{let t="";for(const a of e.cssRules)t+=a.cssText;return $(t)})(o):o;/**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const{is:gt,defineProperty:bt,getOwnPropertyDescriptor:vt,getOwnPropertyNames:yt,getOwnPropertySymbols:xt,getPrototypeOf:kt}=Object,j=globalThis,Se=j.trustedTypes,wt=Se?Se.emptyScript:"",St=j.reactiveElementPolyfillSupport,O=(o,e)=>o,oe={toAttribute(o,e){switch(e){case Boolean:o=o?wt:null;break;case Object:case Array:o=o==null?o:JSON.stringify(o)}return o},fromAttribute(o,e){let t=o;switch(e){case Boolean:t=o!==null;break;case Number:t=o===null?null:Number(o);break;case Object:case Array:try{t=JSON.parse(o)}catch{t=null}}return t}},Ae=(o,e)=>!gt(o,e),Te={attribute:!0,type:String,converter:oe,reflect:!1,useDefault:!1,hasChanged:Ae};Symbol.metadata??=Symbol("metadata"),j.litPropertyMetadata??=new WeakMap;let z=class extends HTMLElement{static addInitializer(e){this._$Ei(),(this.l??=[]).push(e)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(e,t=Te){if(t.state&&(t.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(e)&&((t=Object.create(t)).wrapped=!0),this.elementProperties.set(e,t),!t.noAccessor){const a=Symbol(),d=this.getPropertyDescriptor(e,a,t);d!==void 0&&bt(this.prototype,e,d)}}static getPropertyDescriptor(e,t,a){const{get:d,set:l}=vt(this.prototype,e)??{get(){return this[t]},set(r){this[t]=r}};return{get:d,set(r){const s=d?.call(this);l?.call(this,r),this.requestUpdate(e,s,a)},configurable:!0,enumerable:!0}}static getPropertyOptions(e){return this.elementProperties.get(e)??Te}static _$Ei(){if(this.hasOwnProperty(O("elementProperties")))return;const e=kt(this);e.finalize(),e.l!==void 0&&(this.l=[...e.l]),this.elementProperties=new Map(e.elementProperties)}static finalize(){if(this.hasOwnProperty(O("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(O("properties"))){const t=this.properties,a=[...yt(t),...xt(t)];for(const d of a)this.createProperty(d,t[d])}const e=this[Symbol.metadata];if(e!==null){const t=litPropertyMetadata.get(e);if(t!==void 0)for(const[a,d]of t)this.elementProperties.set(a,d)}this._$Eh=new Map;for(const[t,a]of this.elementProperties){const d=this._$Eu(t,a);d!==void 0&&this._$Eh.set(d,t)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(e){const t=[];if(Array.isArray(e)){const a=new Set(e.flat(1/0).reverse());for(const d of a)t.unshift(we(d))}else e!==void 0&&t.push(we(e));return t}static _$Eu(e,t){const a=t.attribute;return a===!1?void 0:typeof a=="string"?a:typeof e=="string"?e.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(e=>this.enableUpdating=e),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(e=>e(this))}addController(e){(this._$EO??=new Set).add(e),this.renderRoot!==void 0&&this.isConnected&&e.hostConnected?.()}removeController(e){this._$EO?.delete(e)}_$E_(){const e=new Map,t=this.constructor.elementProperties;for(const a of t.keys())this.hasOwnProperty(a)&&(e.set(a,this[a]),delete this[a]);e.size>0&&(this._$Ep=e)}createRenderRoot(){const e=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return ut(e,this.constructor.elementStyles),e}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(e=>e.hostConnected?.())}enableUpdating(e){}disconnectedCallback(){this._$EO?.forEach(e=>e.hostDisconnected?.())}attributeChangedCallback(e,t,a){this._$AK(e,a)}_$ET(e,t){const a=this.constructor.elementProperties.get(e),d=this.constructor._$Eu(e,a);if(d!==void 0&&a.reflect===!0){const l=(a.converter?.toAttribute!==void 0?a.converter:oe).toAttribute(t,a.type);this._$Em=e,l==null?this.removeAttribute(d):this.setAttribute(d,l),this._$Em=null}}_$AK(e,t){const a=this.constructor,d=a._$Eh.get(e);if(d!==void 0&&this._$Em!==d){const l=a.getPropertyOptions(d),r=typeof l.converter=="function"?{fromAttribute:l.converter}:l.converter?.fromAttribute!==void 0?l.converter:oe;this._$Em=d;const s=r.fromAttribute(t,l.type);this[d]=s??this._$Ej?.get(d)??s,this._$Em=null}}requestUpdate(e,t,a,d=!1,l){if(e!==void 0){const r=this.constructor;if(d===!1&&(l=this[e]),a??=r.getPropertyOptions(e),!((a.hasChanged??Ae)(l,t)||a.useDefault&&a.reflect&&l===this._$Ej?.get(e)&&!this.hasAttribute(r._$Eu(e,a))))return;this.C(e,t,a)}this.isUpdatePending===!1&&(this._$ES=this._$EP())}C(e,t,{useDefault:a,reflect:d,wrapped:l},r){a&&!(this._$Ej??=new Map).has(e)&&(this._$Ej.set(e,r??t??this[e]),l!==!0||r!==void 0)||(this._$AL.has(e)||(this.hasUpdated||a||(t=void 0),this._$AL.set(e,t)),d===!0&&this._$Em!==e&&(this._$Eq??=new Set).add(e))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(t){Promise.reject(t)}const e=this.scheduleUpdate();return e!=null&&await e,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[d,l]of this._$Ep)this[d]=l;this._$Ep=void 0}const a=this.constructor.elementProperties;if(a.size>0)for(const[d,l]of a){const{wrapped:r}=l,s=this[d];r!==!0||this._$AL.has(d)||s===void 0||this.C(d,void 0,l,s)}}let e=!1;const t=this._$AL;try{e=this.shouldUpdate(t),e?(this.willUpdate(t),this._$EO?.forEach(a=>a.hostUpdate?.()),this.update(t)):this._$EM()}catch(a){throw e=!1,this._$EM(),a}e&&this._$AE(t)}willUpdate(e){}_$AE(e){this._$EO?.forEach(t=>t.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(e)),this.updated(e)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(e){return!0}update(e){this._$Eq&&=this._$Eq.forEach(t=>this._$ET(t,this[t])),this._$EM()}updated(e){}firstUpdated(e){}};z.elementStyles=[],z.shadowRootOptions={mode:"open"},z[O("elementProperties")]=new Map,z[O("finalized")]=new Map,St?.({ReactiveElement:z}),(j.reactiveElementVersions??=[]).push("2.1.2");/**
+ */const{is:Da,defineProperty:Oa,getOwnPropertyDescriptor:Pa,getOwnPropertyNames:Ia,getOwnPropertySymbols:Ra,getPrototypeOf:Na}=Object,ye=globalThis,gt=ye.trustedTypes,Ba=gt?gt.emptyScript:"",Ha=ye.reactiveElementPolyfillSupport,de=(o,e)=>o,Fe={toAttribute(o,e){switch(e){case Boolean:o=o?Ba:null;break;case Object:case Array:o=o==null?o:JSON.stringify(o)}return o},fromAttribute(o,e){let t=o;switch(e){case Boolean:t=o!==null;break;case Number:t=o===null?null:Number(o);break;case Object:case Array:try{t=JSON.parse(o)}catch{t=null}}return t}},bt=(o,e)=>!Da(o,e),yt={attribute:!0,type:String,converter:Fe,reflect:!1,useDefault:!1,hasChanged:bt};Symbol.metadata??=Symbol("metadata"),ye.litPropertyMetadata??=new WeakMap;let V=class extends HTMLElement{static addInitializer(e){this._$Ei(),(this.l??=[]).push(e)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(e,t=yt){if(t.state&&(t.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(e)&&((t=Object.create(t)).wrapped=!0),this.elementProperties.set(e,t),!t.noAccessor){const a=Symbol(),d=this.getPropertyDescriptor(e,a,t);d!==void 0&&Oa(this.prototype,e,d)}}static getPropertyDescriptor(e,t,a){const{get:d,set:i}=Pa(this.prototype,e)??{get(){return this[t]},set(r){this[t]=r}};return{get:d,set(r){const s=d?.call(this);i?.call(this,r),this.requestUpdate(e,s,a)},configurable:!0,enumerable:!0}}static getPropertyOptions(e){return this.elementProperties.get(e)??yt}static _$Ei(){if(this.hasOwnProperty(de("elementProperties")))return;const e=Na(this);e.finalize(),e.l!==void 0&&(this.l=[...e.l]),this.elementProperties=new Map(e.elementProperties)}static finalize(){if(this.hasOwnProperty(de("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(de("properties"))){const t=this.properties,a=[...Ia(t),...Ra(t)];for(const d of a)this.createProperty(d,t[d])}const e=this[Symbol.metadata];if(e!==null){const t=litPropertyMetadata.get(e);if(t!==void 0)for(const[a,d]of t)this.elementProperties.set(a,d)}this._$Eh=new Map;for(const[t,a]of this.elementProperties){const d=this._$Eu(t,a);d!==void 0&&this._$Eh.set(d,t)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(e){const t=[];if(Array.isArray(e)){const a=new Set(e.flat(1/0).reverse());for(const d of a)t.unshift(ut(d))}else e!==void 0&&t.push(ut(e));return t}static _$Eu(e,t){const a=t.attribute;return a===!1?void 0:typeof a=="string"?a:typeof e=="string"?e.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(e=>this.enableUpdating=e),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(e=>e(this))}addController(e){(this._$EO??=new Set).add(e),this.renderRoot!==void 0&&this.isConnected&&e.hostConnected?.()}removeController(e){this._$EO?.delete(e)}_$E_(){const e=new Map,t=this.constructor.elementProperties;for(const a of t.keys())this.hasOwnProperty(a)&&(e.set(a,this[a]),delete this[a]);e.size>0&&(this._$Ep=e)}createRenderRoot(){const e=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return Ea(e,this.constructor.elementStyles),e}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(e=>e.hostConnected?.())}enableUpdating(e){}disconnectedCallback(){this._$EO?.forEach(e=>e.hostDisconnected?.())}attributeChangedCallback(e,t,a){this._$AK(e,a)}_$ET(e,t){const a=this.constructor.elementProperties.get(e),d=this.constructor._$Eu(e,a);if(d!==void 0&&a.reflect===!0){const i=(a.converter?.toAttribute!==void 0?a.converter:Fe).toAttribute(t,a.type);this._$Em=e,i==null?this.removeAttribute(d):this.setAttribute(d,i),this._$Em=null}}_$AK(e,t){const a=this.constructor,d=a._$Eh.get(e);if(d!==void 0&&this._$Em!==d){const i=a.getPropertyOptions(d),r=typeof i.converter=="function"?{fromAttribute:i.converter}:i.converter?.fromAttribute!==void 0?i.converter:Fe;this._$Em=d;const s=r.fromAttribute(t,i.type);this[d]=s??this._$Ej?.get(d)??s,this._$Em=null}}requestUpdate(e,t,a,d=!1,i){if(e!==void 0){const r=this.constructor;if(d===!1&&(i=this[e]),a??=r.getPropertyOptions(e),!((a.hasChanged??bt)(i,t)||a.useDefault&&a.reflect&&i===this._$Ej?.get(e)&&!this.hasAttribute(r._$Eu(e,a))))return;this.C(e,t,a)}this.isUpdatePending===!1&&(this._$ES=this._$EP())}C(e,t,{useDefault:a,reflect:d,wrapped:i},r){a&&!(this._$Ej??=new Map).has(e)&&(this._$Ej.set(e,r??t??this[e]),i!==!0||r!==void 0)||(this._$AL.has(e)||(this.hasUpdated||a||(t=void 0),this._$AL.set(e,t)),d===!0&&this._$Em!==e&&(this._$Eq??=new Set).add(e))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(t){Promise.reject(t)}const e=this.scheduleUpdate();return e!=null&&await e,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[d,i]of this._$Ep)this[d]=i;this._$Ep=void 0}const a=this.constructor.elementProperties;if(a.size>0)for(const[d,i]of a){const{wrapped:r}=i,s=this[d];r!==!0||this._$AL.has(d)||s===void 0||this.C(d,void 0,i,s)}}let e=!1;const t=this._$AL;try{e=this.shouldUpdate(t),e?(this.willUpdate(t),this._$EO?.forEach(a=>a.hostUpdate?.()),this.update(t)):this._$EM()}catch(a){throw e=!1,this._$EM(),a}e&&this._$AE(t)}willUpdate(e){}_$AE(e){this._$EO?.forEach(t=>t.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(e)),this.updated(e)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(e){return!0}update(e){this._$Eq&&=this._$Eq.forEach(t=>this._$ET(t,this[t])),this._$EM()}updated(e){}firstUpdated(e){}};V.elementStyles=[],V.shadowRootOptions={mode:"open"},V[de("elementProperties")]=new Map,V[de("finalized")]=new Map,Ha?.({ReactiveElement:V}),(ye.reactiveElementVersions??=[]).push("2.1.2");/**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const le=globalThis,Ce=o=>o,X=le.trustedTypes,_e=X?X.createPolicy("lit-html",{createHTML:o=>o}):void 0,De="$lit$",S=`lit$${Math.random().toFixed(9).slice(2)}$`,ze="?"+S,At=`<${ze}>`,A=document,R=()=>A.createComment(""),I=o=>o===null||typeof o!="object"&&typeof o!="function",re=Array.isArray,Tt=o=>re(o)||typeof o?.[Symbol.iterator]=="function",ie=`[ 	
-\f\r]`,H=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,Le=/-->/g,Ee=/>/g,T=RegExp(`>|${ie}(?:([^\\s"'>=/]+)(${ie}*=${ie}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`,"g"),$e=/'/g,Me=/"/g,Oe=/^(?:script|style|textarea|title)$/i,Ct=o=>(e,...t)=>({_$litType$:o,strings:e,values:t}),m=Ct(1),L=Symbol.for("lit-noChange"),b=Symbol.for("lit-nothing"),Re=new WeakMap,C=A.createTreeWalker(A,129);function Ie(o,e){if(!re(o)||!o.hasOwnProperty("raw"))throw Error("invalid template strings array");return _e!==void 0?_e.createHTML(e):e}const _t=(o,e)=>{const t=o.length-1,a=[];let d,l=e===2?"<svg>":e===3?"<math>":"",r=H;for(let s=0;s<t;s++){const i=o[s];let n,p,c=-1,f=0;for(;f<i.length&&(r.lastIndex=f,p=r.exec(i),p!==null);)f=r.lastIndex,r===H?p[1]==="!--"?r=Le:p[1]!==void 0?r=Ee:p[2]!==void 0?(Oe.test(p[2])&&(d=RegExp("</"+p[2],"g")),r=T):p[3]!==void 0&&(r=T):r===T?p[0]===">"?(r=d??H,c=-1):p[1]===void 0?c=-2:(c=r.lastIndex-p[2].length,n=p[1],r=p[3]===void 0?T:p[3]==='"'?Me:$e):r===Me||r===$e?r=T:r===Le||r===Ee?r=H:(r=T,d=void 0);const g=r===T&&o[s+1].startsWith("/>")?" ":"";l+=r===H?i+At:c>=0?(a.push(n),i.slice(0,c)+De+i.slice(c)+S+g):i+S+(c===-2?s:g)}return[Ie(o,l+(o[t]||"<?>")+(e===2?"</svg>":e===3?"</math>":"")),a]};class F{constructor({strings:e,_$litType$:t},a){let d;this.parts=[];let l=0,r=0;const s=e.length-1,i=this.parts,[n,p]=_t(e,t);if(this.el=F.createElement(n,a),C.currentNode=this.el.content,t===2||t===3){const c=this.el.content.firstChild;c.replaceWith(...c.childNodes)}for(;(d=C.nextNode())!==null&&i.length<s;){if(d.nodeType===1){if(d.hasAttributes())for(const c of d.getAttributeNames())if(c.endsWith(De)){const f=p[r++],g=d.getAttribute(c).split(S),v=/([.?@])?(.*)/.exec(f);i.push({type:1,index:l,name:v[2],strings:g,ctor:v[1]==="."?zt:v[1]==="?"?Lt:v[1]==="@"?Et:W}),d.removeAttribute(c)}else c.startsWith(S)&&(i.push({type:6,index:l}),d.removeAttribute(c));if(Oe.test(d.tagName)){const c=d.textContent.split(S),f=c.length-1;if(f>0){d.textContent=X?X.emptyScript:"";for(let g=0;g<f;g++)d.append(c[g],R()),C.nextNode(),i.push({type:2,index:++l});d.append(c[f],R())}}}else if(d.nodeType===8)if(d.data===ze)i.push({type:2,index:l});else{let c=-1;for(;(c=d.data.indexOf(S,c+1))!==-1;)i.push({type:7,index:l}),c+=S.length-1}l++}}static createElement(e,t){const a=A.createElement("template");return a.innerHTML=e,a}}function E(o,e,t=o,a){if(e===L)return e;let d=a!==void 0?t._$Co?.[a]:t._$Cl;const l=I(e)?void 0:e._$litDirective$;return d?.constructor!==l&&(d?._$AO?.(!1),l===void 0?d=void 0:(d=new l(o),d._$AT(o,t,a)),a!==void 0?(t._$Co??=[])[a]=d:t._$Cl=d),d!==void 0&&(e=E(o,d._$AS(o,e.values),d,a)),e}class Dt{constructor(e,t){this._$AV=[],this._$AN=void 0,this._$AD=e,this._$AM=t}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(e){const{el:{content:t},parts:a}=this._$AD,d=(e?.creationScope??A).importNode(t,!0);C.currentNode=d;let l=C.nextNode(),r=0,s=0,i=a[0];for(;i!==void 0;){if(r===i.index){let n;i.type===2?n=new B(l,l.nextSibling,this,e):i.type===1?n=new i.ctor(l,i.name,i.strings,this,e):i.type===6&&(n=new $t(l,this,e)),this._$AV.push(n),i=a[++s]}r!==i?.index&&(l=C.nextNode(),r++)}return C.currentNode=A,d}p(e){let t=0;for(const a of this._$AV)a!==void 0&&(a.strings!==void 0?(a._$AI(e,a,t),t+=a.strings.length-2):a._$AI(e[t])),t++}}class B{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(e,t,a,d){this.type=2,this._$AH=b,this._$AN=void 0,this._$AA=e,this._$AB=t,this._$AM=a,this.options=d,this._$Cv=d?.isConnected??!0}get parentNode(){let e=this._$AA.parentNode;const t=this._$AM;return t!==void 0&&e?.nodeType===11&&(e=t.parentNode),e}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(e,t=this){e=E(this,e,t),I(e)?e===b||e==null||e===""?(this._$AH!==b&&this._$AR(),this._$AH=b):e!==this._$AH&&e!==L&&this._(e):e._$litType$!==void 0?this.$(e):e.nodeType!==void 0?this.T(e):Tt(e)?this.k(e):this._(e)}O(e){return this._$AA.parentNode.insertBefore(e,this._$AB)}T(e){this._$AH!==e&&(this._$AR(),this._$AH=this.O(e))}_(e){this._$AH!==b&&I(this._$AH)?this._$AA.nextSibling.data=e:this.T(A.createTextNode(e)),this._$AH=e}$(e){const{values:t,_$litType$:a}=e,d=typeof a=="number"?this._$AC(e):(a.el===void 0&&(a.el=F.createElement(Ie(a.h,a.h[0]),this.options)),a);if(this._$AH?._$AD===d)this._$AH.p(t);else{const l=new Dt(d,this),r=l.u(this.options);l.p(t),this.T(r),this._$AH=l}}_$AC(e){let t=Re.get(e.strings);return t===void 0&&Re.set(e.strings,t=new F(e)),t}k(e){re(this._$AH)||(this._$AH=[],this._$AR());const t=this._$AH;let a,d=0;for(const l of e)d===t.length?t.push(a=new B(this.O(R()),this.O(R()),this,this.options)):a=t[d],a._$AI(l),d++;d<t.length&&(this._$AR(a&&a._$AB.nextSibling,d),t.length=d)}_$AR(e=this._$AA.nextSibling,t){for(this._$AP?.(!1,!0,t);e!==this._$AB;){const a=Ce(e).nextSibling;Ce(e).remove(),e=a}}setConnected(e){this._$AM===void 0&&(this._$Cv=e,this._$AP?.(e))}}class W{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(e,t,a,d,l){this.type=1,this._$AH=b,this._$AN=void 0,this.element=e,this.name=t,this._$AM=d,this.options=l,a.length>2||a[0]!==""||a[1]!==""?(this._$AH=Array(a.length-1).fill(new String),this.strings=a):this._$AH=b}_$AI(e,t=this,a,d){const l=this.strings;let r=!1;if(l===void 0)e=E(this,e,t,0),r=!I(e)||e!==this._$AH&&e!==L,r&&(this._$AH=e);else{const s=e;let i,n;for(e=l[0],i=0;i<l.length-1;i++)n=E(this,s[a+i],t,i),n===L&&(n=this._$AH[i]),r||=!I(n)||n!==this._$AH[i],n===b?e=b:e!==b&&(e+=(n??"")+l[i+1]),this._$AH[i]=n}r&&!d&&this.j(e)}j(e){e===b?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,e??"")}}class zt extends W{constructor(){super(...arguments),this.type=3}j(e){this.element[this.name]=e===b?void 0:e}}class Lt extends W{constructor(){super(...arguments),this.type=4}j(e){this.element.toggleAttribute(this.name,!!e&&e!==b)}}class Et extends W{constructor(e,t,a,d,l){super(e,t,a,d,l),this.type=5}_$AI(e,t=this){if((e=E(this,e,t,0)??b)===L)return;const a=this._$AH,d=e===b&&a!==b||e.capture!==a.capture||e.once!==a.once||e.passive!==a.passive,l=e!==b&&(a===b||d);d&&this.element.removeEventListener(this.name,this,a),l&&this.element.addEventListener(this.name,this,e),this._$AH=e}handleEvent(e){typeof this._$AH=="function"?this._$AH.call(this.options?.host??this.element,e):this._$AH.handleEvent(e)}}class $t{constructor(e,t,a){this.element=e,this.type=6,this._$AN=void 0,this._$AM=t,this.options=a}get _$AU(){return this._$AM._$AU}_$AI(e){E(this,e)}}const Mt=le.litHtmlPolyfillSupport;Mt?.(F,B),(le.litHtmlVersions??=[]).push("3.3.3");const Ot=(o,e,t)=>{const a=t?.renderBefore??e;let d=a._$litPart$;if(d===void 0){const l=t?.renderBefore??null;a._$litPart$=d=new B(e.insertBefore(R(),l),l,void 0,t??{})}return d._$AI(o),d};/**
+ */const je=globalThis,vt=o=>o,ve=je.trustedTypes,xt=ve?ve.createPolicy("lit-html",{createHTML:o=>o}):void 0,wt="$lit$",I=`lit$${Math.random().toFixed(9).slice(2)}$`,kt="?"+I,qa=`<${kt}>`,N=document,oe=()=>N.createComment(""),ie=o=>o===null||typeof o!="object"&&typeof o!="function",Ge=Array.isArray,Fa=o=>Ge(o)||typeof o?.[Symbol.iterator]=="function",Ue=`[ 	
+\f\r]`,re=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,_t=/-->/g,$t=/>/g,B=RegExp(`>|${Ue}(?:([^\\s"'>=/]+)(${Ue}*=${Ue}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`,"g"),St=/'/g,At=/"/g,Tt=/^(?:script|style|textarea|title)$/i,Ct=o=>(e,...t)=>({_$litType$:o,strings:e,values:t}),m=Ct(1),v=Ct(2),H=Symbol.for("lit-noChange"),b=Symbol.for("lit-nothing"),Lt=new WeakMap,q=N.createTreeWalker(N,129);function zt(o,e){if(!Ge(o)||!o.hasOwnProperty("raw"))throw Error("invalid template strings array");return xt!==void 0?xt.createHTML(e):e}const ja=(o,e)=>{const t=o.length-1,a=[];let d,i=e===2?"<svg>":e===3?"<math>":"",r=re;for(let s=0;s<t;s++){const l=o[s];let p,n,c=-1,f=0;for(;f<l.length&&(r.lastIndex=f,n=r.exec(l),n!==null);)f=r.lastIndex,r===re?n[1]==="!--"?r=_t:n[1]!==void 0?r=$t:n[2]!==void 0?(Tt.test(n[2])&&(d=RegExp("</"+n[2],"g")),r=B):n[3]!==void 0&&(r=B):r===B?n[0]===">"?(r=d??re,c=-1):n[1]===void 0?c=-2:(c=r.lastIndex-n[2].length,p=n[1],r=n[3]===void 0?B:n[3]==='"'?At:St):r===At||r===St?r=B:r===_t||r===$t?r=re:(r=B,d=void 0);const h=r===B&&o[s+1].startsWith("/>")?" ":"";i+=r===re?l+qa:c>=0?(a.push(p),l.slice(0,c)+wt+l.slice(c)+I+h):l+I+(c===-2?s:h)}return[zt(o,i+(o[t]||"<?>")+(e===2?"</svg>":e===3?"</math>":"")),a]};class ge{constructor({strings:e,_$litType$:t},a){let d;this.parts=[];let i=0,r=0;const s=e.length-1,l=this.parts,[p,n]=ja(e,t);if(this.el=ge.createElement(p,a),q.currentNode=this.el.content,t===2||t===3){const c=this.el.content.firstChild;c.replaceWith(...c.childNodes)}for(;(d=q.nextNode())!==null&&l.length<s;){if(d.nodeType===1){if(d.hasAttributes())for(const c of d.getAttributeNames())if(c.endsWith(wt)){const f=n[r++],h=d.getAttribute(c).split(I),u=/([.?@])?(.*)/.exec(f);l.push({type:1,index:i,name:u[2],strings:h,ctor:u[1]==="."?Ua:u[1]==="?"?Wa:u[1]==="@"?Xa:xe}),d.removeAttribute(c)}else c.startsWith(I)&&(l.push({type:6,index:i}),d.removeAttribute(c));if(Tt.test(d.tagName)){const c=d.textContent.split(I),f=c.length-1;if(f>0){d.textContent=ve?ve.emptyScript:"";for(let h=0;h<f;h++)d.append(c[h],oe()),q.nextNode(),l.push({type:2,index:++i});d.append(c[f],oe())}}}else if(d.nodeType===8)if(d.data===kt)l.push({type:2,index:i});else{let c=-1;for(;(c=d.data.indexOf(I,c+1))!==-1;)l.push({type:7,index:i}),c+=I.length-1}i++}}static createElement(e,t){const a=N.createElement("template");return a.innerHTML=e,a}}function K(o,e,t=o,a){if(e===H)return e;let d=a!==void 0?t._$Co?.[a]:t._$Cl;const i=ie(e)?void 0:e._$litDirective$;return d?.constructor!==i&&(d?._$AO?.(!1),i===void 0?d=void 0:(d=new i(o),d._$AT(o,t,a)),a!==void 0?(t._$Co??=[])[a]=d:t._$Cl=d),d!==void 0&&(e=K(o,d._$AS(o,e.values),d,a)),e}class Ga{constructor(e,t){this._$AV=[],this._$AN=void 0,this._$AD=e,this._$AM=t}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(e){const{el:{content:t},parts:a}=this._$AD,d=(e?.creationScope??N).importNode(t,!0);q.currentNode=d;let i=q.nextNode(),r=0,s=0,l=a[0];for(;l!==void 0;){if(r===l.index){let p;l.type===2?p=new ee(i,i.nextSibling,this,e):l.type===1?p=new l.ctor(i,l.name,l.strings,this,e):l.type===6&&(p=new Ya(i,this,e)),this._$AV.push(p),l=a[++s]}r!==l?.index&&(i=q.nextNode(),r++)}return q.currentNode=N,d}p(e){let t=0;for(const a of this._$AV)a!==void 0&&(a.strings!==void 0?(a._$AI(e,a,t),t+=a.strings.length-2):a._$AI(e[t])),t++}}class ee{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(e,t,a,d){this.type=2,this._$AH=b,this._$AN=void 0,this._$AA=e,this._$AB=t,this._$AM=a,this.options=d,this._$Cv=d?.isConnected??!0}get parentNode(){let e=this._$AA.parentNode;const t=this._$AM;return t!==void 0&&e?.nodeType===11&&(e=t.parentNode),e}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(e,t=this){e=K(this,e,t),ie(e)?e===b||e==null||e===""?(this._$AH!==b&&this._$AR(),this._$AH=b):e!==this._$AH&&e!==H&&this._(e):e._$litType$!==void 0?this.$(e):e.nodeType!==void 0?this.T(e):Fa(e)?this.k(e):this._(e)}O(e){return this._$AA.parentNode.insertBefore(e,this._$AB)}T(e){this._$AH!==e&&(this._$AR(),this._$AH=this.O(e))}_(e){this._$AH!==b&&ie(this._$AH)?this._$AA.nextSibling.data=e:this.T(N.createTextNode(e)),this._$AH=e}$(e){const{values:t,_$litType$:a}=e,d=typeof a=="number"?this._$AC(e):(a.el===void 0&&(a.el=ge.createElement(zt(a.h,a.h[0]),this.options)),a);if(this._$AH?._$AD===d)this._$AH.p(t);else{const i=new Ga(d,this),r=i.u(this.options);i.p(t),this.T(r),this._$AH=i}}_$AC(e){let t=Lt.get(e.strings);return t===void 0&&Lt.set(e.strings,t=new ge(e)),t}k(e){Ge(this._$AH)||(this._$AH=[],this._$AR());const t=this._$AH;let a,d=0;for(const i of e)d===t.length?t.push(a=new ee(this.O(oe()),this.O(oe()),this,this.options)):a=t[d],a._$AI(i),d++;d<t.length&&(this._$AR(a&&a._$AB.nextSibling,d),t.length=d)}_$AR(e=this._$AA.nextSibling,t){for(this._$AP?.(!1,!0,t);e!==this._$AB;){const a=vt(e).nextSibling;vt(e).remove(),e=a}}setConnected(e){this._$AM===void 0&&(this._$Cv=e,this._$AP?.(e))}}class xe{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(e,t,a,d,i){this.type=1,this._$AH=b,this._$AN=void 0,this.element=e,this.name=t,this._$AM=d,this.options=i,a.length>2||a[0]!==""||a[1]!==""?(this._$AH=Array(a.length-1).fill(new String),this.strings=a):this._$AH=b}_$AI(e,t=this,a,d){const i=this.strings;let r=!1;if(i===void 0)e=K(this,e,t,0),r=!ie(e)||e!==this._$AH&&e!==H,r&&(this._$AH=e);else{const s=e;let l,p;for(e=i[0],l=0;l<i.length-1;l++)p=K(this,s[a+l],t,l),p===H&&(p=this._$AH[l]),r||=!ie(p)||p!==this._$AH[l],p===b?e=b:e!==b&&(e+=(p??"")+i[l+1]),this._$AH[l]=p}r&&!d&&this.j(e)}j(e){e===b?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,e??"")}}class Ua extends xe{constructor(){super(...arguments),this.type=3}j(e){this.element[this.name]=e===b?void 0:e}}class Wa extends xe{constructor(){super(...arguments),this.type=4}j(e){this.element.toggleAttribute(this.name,!!e&&e!==b)}}class Xa extends xe{constructor(e,t,a,d,i){super(e,t,a,d,i),this.type=5}_$AI(e,t=this){if((e=K(this,e,t,0)??b)===H)return;const a=this._$AH,d=e===b&&a!==b||e.capture!==a.capture||e.once!==a.once||e.passive!==a.passive,i=e!==b&&(a===b||d);d&&this.element.removeEventListener(this.name,this,a),i&&this.element.addEventListener(this.name,this,e),this._$AH=e}handleEvent(e){typeof this._$AH=="function"?this._$AH.call(this.options?.host??this.element,e):this._$AH.handleEvent(e)}}class Ya{constructor(e,t,a){this.element=e,this.type=6,this._$AN=void 0,this._$AM=t,this.options=a}get _$AU(){return this._$AM._$AU}_$AI(e){K(this,e)}}const Va={I:ee},Ka=je.litHtmlPolyfillSupport;Ka?.(ge,ee),(je.litHtmlVersions??=[]).push("3.3.3");const Ja=(o,e,t)=>{const a=t?.renderBefore??e;let d=a._$litPart$;if(d===void 0){const i=t?.renderBefore??null;a._$litPart$=d=new ee(e.insertBefore(oe(),i),i,void 0,t??{})}return d._$AI(o),d};/**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const se=globalThis;class y extends z{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){const e=super.createRenderRoot();return this.renderOptions.renderBefore??=e.firstChild,e}update(e){const t=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(e),this._$Do=Ot(t,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return L}}y._$litElement$=!0,y.finalized=!0,se.litElementHydrateSupport?.({LitElement:y});const Rt=se.litElementPolyfillSupport;Rt?.({LitElement:y}),(se.litElementVersions??=[]).push("4.2.2");/**
+ */const We=globalThis;let A=class extends V{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){const e=super.createRenderRoot();return this.renderOptions.renderBefore??=e.firstChild,e}update(e){const t=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(e),this._$Do=Ja(t,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return H}};A._$litElement$=!0,A.finalized=!0,We.litElementHydrateSupport?.({LitElement:A});const Za=We.litElementPolyfillSupport;Za?.({LitElement:A}),(We.litElementVersions??=[]).push("4.2.2");/**
  * Copyright 2018 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  *
  * `simple-colors-shared-styles`
  * @element simple-colors-shared-styles
  * a shared set of styles for `simple-colors`
- */globalThis.SimpleColorsSharedStyles=globalThis.SimpleColorsSharedStyles||{},globalThis.SimpleColorsSharedStyles.instance=globalThis.SimpleColorsSharedStyles.instance||null;class P extends y{static get styles(){return[h`
+ */globalThis.SimpleColorsSharedStyles=globalThis.SimpleColorsSharedStyles||{},globalThis.SimpleColorsSharedStyles.instance=globalThis.SimpleColorsSharedStyles.instance||null;class le extends A{static get styles(){return[x`
         html {
           --simple-colors-default-theme-accent-1: #ffffff;
           --simple-colors-default-theme-accent-2: #eeeeee;
@@ -544,10 +544,10 @@
           --simple-colors-fixed-theme-blue-grey-11: #182023;
           --simple-colors-fixed-theme-blue-grey-12: #0f1518;
         }
-      `]}render(){return m``}static get properties(){return{...super.properties,colors:{attribute:"colors",type:Object},contrasts:{attribute:"contrasts",type:Object}}}constructor(){super(),this.colors={grey:["#ffffff","#eeeeee","#dddddd","#cccccc","#bbbbbb","#999999","#666666","#444444","#333333","#222222","#111111","#000000"],red:["#ffdddd","#ffaeae","#ff8f8f","#ff7474","#fd5151","#ff2222","#ee0000","#ac0000","#850000","#670000","#520000","#3f0000"],pink:["#ffe6f1","#ffa5cf","#ff87c0","#ff73b5","#fd60aa","#ff3996","#da004e","#b80042","#980036","#78002b","#5a0020","#440019"],purple:["#fce6ff","#f4affd","#f394ff","#f07cff","#ed61ff","#e200ff","#a500ba","#8a009b","#6c0079","#490052","#33003a","#200025"],"deep-purple":["#f3e4ff","#ddacff","#c97eff","#bb63f9","#b44aff","#a931ff","#7e00d8","#5d009f","#4c0081","#3a0063","#2a0049","#1d0033"],indigo:["#e5ddff","#c3b2ff","#af97ff","#9e82ff","#9373ff","#835fff","#3a00ff","#2801b0","#20008c","#160063","#100049","#0a0030"],blue:["#e2ecff","#acc9ff","#95baff","#74a5ff","#5892fd","#4083ff","#0059ff","#0041bb","#003494","#002569","#001947","#001333"],"light-blue":["#cde8ff","#a1d1ff","#92c9ff","#65b3ff","#58adff","#41a1ff","#007ffc","#0066ca","#0055a8","#003f7d","#002850","#001b36"],cyan:["#ddf8ff","#9beaff","#77e2ff","#33d4ff","#1ccfff","#00c9ff","#009dc7","#007999","#005970","#003f50","#002c38","#001a20"],teal:["#d9fff0","#98ffd7","#79ffcb","#56ffbd","#29ffac","#00ff9c","#009d75","#007658","#004e3a","#003829","#002a20","#001b14"],green:["#e1ffeb","#acffc9","#79ffa7","#49ff88","#24ff70","#00f961","#008c37","#00762e","#005a23","#003d18","#002a11","#001d0c"],"light-green":["#ebffdb","#c7ff9b","#b1ff75","#a1fd5a","#8efd38","#6fff00","#429d00","#357f00","#296100","#1b3f00","#143000","#0d2000"],lime:["#f1ffd2","#dfff9b","#d4ff77","#caff58","#bdff2d","#aeff00","#649900","#4d7600","#3b5a00","#293f00","#223400","#182400"],yellow:["#ffffd5","#ffffac","#ffff90","#ffff7c","#ffff3a","#f6f600","#929100","#787700","#585700","#454400","#303000","#242400"],amber:["#fff2d4","#ffdf92","#ffd677","#ffcf5e","#ffc235","#ffc500","#b28900","#876800","#614b00","#413200","#302500","#221a00"],orange:["#ffebd7","#ffca92","#ffbd75","#ffb05c","#ff9e36","#ff9625","#e56a00","#ae5100","#833d00","#612d00","#3d1c00","#2c1400"],"deep-orange":["#ffe7e0","#ffb299","#ffa588","#ff8a64","#ff7649","#ff6c3c","#f53100","#b92500","#8a1c00","#561100","#3a0c00","#240700"],brown:["#f0e2de","#e5b8aa","#c59485","#b68373","#ac7868","#a47060","#85574a","#724539","#5b3328","#3b1e15","#2c140e","#200e09"],"blue-grey":["#e7eff1","#b1c5ce","#9badb6","#8d9fa7","#7a8f98","#718892","#56707c","#40535b","#2f3e45","#1e282c","#182023","#0f1518"]},this.contrasts={greyColor:{aaLarge:[{min:7,max:12},{min:7,max:12},{min:7,max:12},{min:7,max:12},{min:8,max:12},{min:10,max:12},{min:1,max:3},{min:1,max:5},{min:1,max:6},{min:1,max:6},{min:1,max:6},{min:1,max:6}],aa:[{min:7,max:12},{min:7,max:12},{min:7,max:12},{min:8,max:12},{min:8,max:12},{min:11,max:12},{min:1,max:2},{min:1,max:7},{min:1,max:7},{min:1,max:6},{min:1,max:6},{min:1,max:6}]},colorColor:{aaLarge:[{min:7,max:12},{min:7,max:12},{min:8,max:12},{min:9,max:12},{min:10,max:12},{min:11,max:12},{min:1,max:2},{min:1,max:3},{min:1,max:4},{min:1,max:5},{min:1,max:6},{min:1,max:6}],aa:[{min:8,max:12},{min:8,max:12},{min:9,max:12},{min:9,max:12},{min:11,max:12},{min:12,max:12},{min:1,max:1},{min:1,max:2},{min:1,max:4},{min:1,max:4},{min:1,max:5},{min:1,max:5}]}}}static get tag(){return"simple-colors-shared-styles"}getColorInfo(e){let t=e.replace(/(simple-colors-)?(-text)?(-border)?/g,"").split("-theme-"),a=t.length>1?t[0].replace(/^[.-]+/,""):"default",d=(t.length>1?t[1]:t[0]).split("-"),l=d.length>1?d.slice(0,d.length-1).join("-"):"grey",r=d.length>1?d[d.length-1]:"1";return{theme:a,color:l,shade:r}}makeVariable(e="grey",t=1,a="default"){return["--simple-colors",a,"theme",e,t].join("-")}getContrastingShades(e,t,a,d){let l=t==="grey"||d==="grey"?"greyColor":"colorColor",r=e?"aaLarge":"aa",s=this.shadeToIndex(a),i=this.contrasts&&this.contrasts[l][r][s];return i?Array(i.max-i.min+1).fill().map((n,p)=>i.min+p):[]}getContrastingColors(e,t,a){let d={};return Object.keys(this.colors).forEach(l=>{d[l]=this.getContrastingShades(a,e,t,l)}),d}isContrastCompliant(e,t,a,d,l){let r=t==="grey"||d==="grey"?"greyColor":"colorColor",s=e?"aaLarge":"aa",i=this.shadeToIndex(a),n=this.contrasts&&this.contrasts[r][s][i];return!!n&&l>=n.min&&l<=n.max}indexToShade(e){return parseInt(e)+1}shadeToIndex(e){return parseInt(e)-1}invertShade(e){return 13-parseInt(e)}}globalThis.customElements.get(P.tag)||globalThis.customElements.define(P.tag,P),globalThis.SimpleColorsSharedStyles.requestAvailability=()=>(globalThis.SimpleColorsSharedStyles.instance==null&&(globalThis.SimpleColorsSharedStyles.instance=globalThis.document.createElement("simple-colors-shared-styles"),globalThis.SimpleColorsSharedStyles.colors=globalThis.SimpleColorsSharedStyles.instance.colors,globalThis.SimpleColorsSharedStyles.contrasts=globalThis.SimpleColorsSharedStyles.instance.contrasts,globalThis.SimpleColorsSharedStyles.stylesheet=globalThis.document.createElement("style"),globalThis.SimpleColorsSharedStyles.stylesheet.textContent=`${P.styles[0].cssText}`,globalThis.document&&globalThis.document.head&&globalThis.document.head.appendChild(globalThis.SimpleColorsSharedStyles.stylesheet)),globalThis.SimpleColorsSharedStyles.instance);const _=typeof global<"u"?new P:globalThis.SimpleColorsSharedStyles.requestAvailability();/**
+      `]}render(){return m``}static get properties(){return{...super.properties,colors:{attribute:"colors",type:Object},contrasts:{attribute:"contrasts",type:Object}}}constructor(){super(),this.colors={grey:["#ffffff","#eeeeee","#dddddd","#cccccc","#bbbbbb","#999999","#666666","#444444","#333333","#222222","#111111","#000000"],red:["#ffdddd","#ffaeae","#ff8f8f","#ff7474","#fd5151","#ff2222","#ee0000","#ac0000","#850000","#670000","#520000","#3f0000"],pink:["#ffe6f1","#ffa5cf","#ff87c0","#ff73b5","#fd60aa","#ff3996","#da004e","#b80042","#980036","#78002b","#5a0020","#440019"],purple:["#fce6ff","#f4affd","#f394ff","#f07cff","#ed61ff","#e200ff","#a500ba","#8a009b","#6c0079","#490052","#33003a","#200025"],"deep-purple":["#f3e4ff","#ddacff","#c97eff","#bb63f9","#b44aff","#a931ff","#7e00d8","#5d009f","#4c0081","#3a0063","#2a0049","#1d0033"],indigo:["#e5ddff","#c3b2ff","#af97ff","#9e82ff","#9373ff","#835fff","#3a00ff","#2801b0","#20008c","#160063","#100049","#0a0030"],blue:["#e2ecff","#acc9ff","#95baff","#74a5ff","#5892fd","#4083ff","#0059ff","#0041bb","#003494","#002569","#001947","#001333"],"light-blue":["#cde8ff","#a1d1ff","#92c9ff","#65b3ff","#58adff","#41a1ff","#007ffc","#0066ca","#0055a8","#003f7d","#002850","#001b36"],cyan:["#ddf8ff","#9beaff","#77e2ff","#33d4ff","#1ccfff","#00c9ff","#009dc7","#007999","#005970","#003f50","#002c38","#001a20"],teal:["#d9fff0","#98ffd7","#79ffcb","#56ffbd","#29ffac","#00ff9c","#009d75","#007658","#004e3a","#003829","#002a20","#001b14"],green:["#e1ffeb","#acffc9","#79ffa7","#49ff88","#24ff70","#00f961","#008c37","#00762e","#005a23","#003d18","#002a11","#001d0c"],"light-green":["#ebffdb","#c7ff9b","#b1ff75","#a1fd5a","#8efd38","#6fff00","#429d00","#357f00","#296100","#1b3f00","#143000","#0d2000"],lime:["#f1ffd2","#dfff9b","#d4ff77","#caff58","#bdff2d","#aeff00","#649900","#4d7600","#3b5a00","#293f00","#223400","#182400"],yellow:["#ffffd5","#ffffac","#ffff90","#ffff7c","#ffff3a","#f6f600","#929100","#787700","#585700","#454400","#303000","#242400"],amber:["#fff2d4","#ffdf92","#ffd677","#ffcf5e","#ffc235","#ffc500","#b28900","#876800","#614b00","#413200","#302500","#221a00"],orange:["#ffebd7","#ffca92","#ffbd75","#ffb05c","#ff9e36","#ff9625","#e56a00","#ae5100","#833d00","#612d00","#3d1c00","#2c1400"],"deep-orange":["#ffe7e0","#ffb299","#ffa588","#ff8a64","#ff7649","#ff6c3c","#f53100","#b92500","#8a1c00","#561100","#3a0c00","#240700"],brown:["#f0e2de","#e5b8aa","#c59485","#b68373","#ac7868","#a47060","#85574a","#724539","#5b3328","#3b1e15","#2c140e","#200e09"],"blue-grey":["#e7eff1","#b1c5ce","#9badb6","#8d9fa7","#7a8f98","#718892","#56707c","#40535b","#2f3e45","#1e282c","#182023","#0f1518"]},this.contrasts={greyColor:{aaLarge:[{min:7,max:12},{min:7,max:12},{min:7,max:12},{min:7,max:12},{min:8,max:12},{min:10,max:12},{min:1,max:3},{min:1,max:5},{min:1,max:6},{min:1,max:6},{min:1,max:6},{min:1,max:6}],aa:[{min:7,max:12},{min:7,max:12},{min:7,max:12},{min:8,max:12},{min:8,max:12},{min:11,max:12},{min:1,max:2},{min:1,max:7},{min:1,max:7},{min:1,max:6},{min:1,max:6},{min:1,max:6}]},colorColor:{aaLarge:[{min:7,max:12},{min:7,max:12},{min:8,max:12},{min:9,max:12},{min:10,max:12},{min:11,max:12},{min:1,max:2},{min:1,max:3},{min:1,max:4},{min:1,max:5},{min:1,max:6},{min:1,max:6}],aa:[{min:8,max:12},{min:8,max:12},{min:9,max:12},{min:9,max:12},{min:11,max:12},{min:12,max:12},{min:1,max:1},{min:1,max:2},{min:1,max:4},{min:1,max:4},{min:1,max:5},{min:1,max:5}]}}}static get tag(){return"simple-colors-shared-styles"}getColorInfo(e){let t=e.replace(/(simple-colors-)?(-text)?(-border)?/g,"").split("-theme-"),a=t.length>1?t[0].replace(/^[.-]+/,""):"default",d=(t.length>1?t[1]:t[0]).split("-"),i=d.length>1?d.slice(0,d.length-1).join("-"):"grey",r=d.length>1?d[d.length-1]:"1";return{theme:a,color:i,shade:r}}makeVariable(e="grey",t=1,a="default"){return["--simple-colors",a,"theme",e,t].join("-")}getContrastingShades(e,t,a,d){let i=t==="grey"||d==="grey"?"greyColor":"colorColor",r=e?"aaLarge":"aa",s=this.shadeToIndex(a),l=this.contrasts&&this.contrasts[i][r][s];return l?Array(l.max-l.min+1).fill().map((p,n)=>l.min+n):[]}getContrastingColors(e,t,a){let d={};return Object.keys(this.colors).forEach(i=>{d[i]=this.getContrastingShades(a,e,t,i)}),d}isContrastCompliant(e,t,a,d,i){let r=t==="grey"||d==="grey"?"greyColor":"colorColor",s=e?"aaLarge":"aa",l=this.shadeToIndex(a),p=this.contrasts&&this.contrasts[r][s][l];return!!p&&i>=p.min&&i<=p.max}indexToShade(e){return parseInt(e)+1}shadeToIndex(e){return parseInt(e)-1}invertShade(e){return 13-parseInt(e)}}globalThis.customElements.get(le.tag)||globalThis.customElements.define(le.tag,le),globalThis.SimpleColorsSharedStyles.requestAvailability=()=>(globalThis.SimpleColorsSharedStyles.instance==null&&(globalThis.SimpleColorsSharedStyles.instance=globalThis.document.createElement("simple-colors-shared-styles"),globalThis.SimpleColorsSharedStyles.colors=globalThis.SimpleColorsSharedStyles.instance.colors,globalThis.SimpleColorsSharedStyles.contrasts=globalThis.SimpleColorsSharedStyles.instance.contrasts,globalThis.SimpleColorsSharedStyles.stylesheet=globalThis.document.createElement("style"),globalThis.SimpleColorsSharedStyles.stylesheet.textContent=`${le.styles[0].cssText}`,globalThis.document&&globalThis.document.head&&globalThis.document.head.appendChild(globalThis.SimpleColorsSharedStyles.stylesheet)),globalThis.SimpleColorsSharedStyles.instance);const F=typeof global<"u"?new le:globalThis.SimpleColorsSharedStyles.requestAvailability();/**
  * Copyright 2018 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
- */const ne=h`
+ */const Xe=x`
   :host([dark]) {
     --simple-colors-default-theme-accent-1: #000000;
     --simple-colors-default-theme-accent-2: #111111;
@@ -1621,22 +1621,22 @@
     height: 1px;
     overflow: hidden;
   }
-`,He=function(o){return class extends o{static get styles(){let e=h("");return super.styles&&(e=super.styles),[e,ne]}render(){return m` <slot></slot>`}static get properties(){return{...super.properties,accentColor:{attribute:"accent-color",type:String,reflect:!0},dark:{name:"dark",type:Boolean,reflect:!0}}}constructor(){super(),this.accentColor="grey",this.dark=!1,this.colors=_.colors}static get tag(){return"simple-colors"}invertShade(e){return _.invertShade(e)}getColorInfo(e){return _.getColorInfo(e)}makeVariable(e="grey",t=1,a="default"){return _.makeVariable(e,t,a)}getContrastingColors(e,t,a){return _.getContrastingColors(e,t,a)}getContrastingShades(e,t,a,d){return _.getContrastingShades(e,t,a,d)}isContrastCompliant(e,t,a,d,l){return _.isContrastCompliant(e,t,a,d,l)}}};class Pe extends He(y){}globalThis.customElements.define(Pe.tag,Pe);/**
+`,Mt=function(o){return class extends o{static get styles(){let e=x("");return super.styles&&(e=super.styles),[e,Xe]}render(){return m` <slot></slot>`}static get properties(){return{...super.properties,accentColor:{attribute:"accent-color",type:String,reflect:!0},dark:{name:"dark",type:Boolean,reflect:!0}}}constructor(){super(),this.accentColor="grey",this.dark=!1,this.colors=F.colors}static get tag(){return"simple-colors"}invertShade(e){return F.invertShade(e)}getColorInfo(e){return F.getColorInfo(e)}makeVariable(e="grey",t=1,a="default"){return F.makeVariable(e,t,a)}getContrastingColors(e,t,a){return F.getContrastingColors(e,t,a)}getContrastingShades(e,t,a,d){return F.getContrastingShades(e,t,a,d)}isContrastCompliant(e,t,a,d,i){return F.isContrastCompliant(e,t,a,d,i)}}};class Et extends Mt(A){}globalThis.customElements.define(Et.tag,Et);/**
  * Copyright 2020 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
- */class Y extends y{static get tag(){return"simple-iconset"}constructor(){super(),this.iconsets={},this.iconlist=[],this.manifest={},this.needsHydrated=[],this.aliases={}}setAliases(e={}){this.aliases=e&&typeof e=="object"?{...e}:{},globalThis.dispatchEvent(new CustomEvent("simple-iconset-aliases"))}registerManifest(e){(e||[]).forEach(t=>{this.manifest[t.name]||(this.manifest[t.name]=t.icons||[],this.manifest[t.name].forEach(a=>{this.iconlist.push(`${t.name}:${a}`)}))})}registerIconset(e,t={}){if(typeof t=="object"?this.iconsets[e]={...t}:typeof t=="string"&&(this.iconsets[e]=t),this.needsHydrated.length>0){let a=[];this.needsHydrated.forEach((d,l)=>{typeof d.setSrcByIcon=="function"&&d.setSrcByIcon(this)&&a.push(l)}),a.reverse().forEach(d=>{this.needsHydrated.splice(d,1)})}}getIcon(e,t){let a=e.replaceAll("/","-").split(":");a.length===1&&(a=["icons",e]);const d=a.length===2?this.aliases[`${a[0]}:${a[1]}`]:null;if(typeof d=="string"){const l=d.split(":"),r=l.length===2?this.iconsets[l[0]]:null;if(typeof r=="string")return`${r}${l[1]}.svg`;if(r&&typeof r[l[1]]=="string")return r[l[1]]}if(a.length===2&&this.iconsets[a[0]]){if(typeof this.iconsets[a[0]]!="string"&&this.iconsets[a[0]][a[1]]&&typeof this.iconsets[a[0]][a[1]]!="function")return this.iconsets[a[0]][a[1]];if(a[1])return`${this.iconsets[a[0]]}${a[1]}.svg`}return t!==this&&t&&!this.needsHydrated.includes(t)&&this.needsHydrated.push(t),null}cancelHydration(e){for(let t=this.needsHydrated.length-1;t>=0;t--)this.needsHydrated[t]===e&&this.needsHydrated.splice(t,1)}}globalThis.customElements.define(Y.tag,Y),globalThis.SimpleIconset=globalThis.SimpleIconset||{},globalThis.SimpleIconset.requestAvailability=()=>(globalThis.SimpleIconset.instance==null&&globalThis.document&&globalThis.document.body?(globalThis.SimpleIconset.instance=globalThis.document.createElement("simple-iconset"),globalThis.document&&globalThis.document.body&&globalThis.document.body.appendChild(globalThis.SimpleIconset.instance)):!globalThis.SimpleIconset.instance&&globalThis.document&&(globalThis.SimpleIconset.instance=new Y),globalThis.SimpleIconset.instance);const G=typeof global<"u"?new Y:globalThis.SimpleIconset.requestAvailability();/**
+ */class we extends A{static get tag(){return"simple-iconset"}constructor(){super(),this.iconsets={},this.iconlist=[],this.manifest={},this.needsHydrated=[],this.aliases={}}setAliases(e={}){this.aliases=e&&typeof e=="object"?{...e}:{},globalThis.dispatchEvent(new CustomEvent("simple-iconset-aliases"))}registerManifest(e){(e||[]).forEach(t=>{this.manifest[t.name]||(this.manifest[t.name]=t.icons||[],this.manifest[t.name].forEach(a=>{this.iconlist.push(`${t.name}:${a}`)}))})}registerIconset(e,t={}){if(typeof t=="object"?this.iconsets[e]={...t}:typeof t=="string"&&(this.iconsets[e]=t),this.needsHydrated.length>0){let a=[];this.needsHydrated.forEach((d,i)=>{typeof d.setSrcByIcon=="function"&&d.setSrcByIcon(this)&&a.push(i)}),a.reverse().forEach(d=>{this.needsHydrated.splice(d,1)})}}getIcon(e,t){let a=e.replaceAll("/","-").split(":");a.length===1&&(a=["icons",e]);const d=a.length===2?this.aliases[`${a[0]}:${a[1]}`]:null;if(typeof d=="string"){const i=d.split(":"),r=i.length===2?this.iconsets[i[0]]:null;if(typeof r=="string")return`${r}${i[1]}.svg`;if(r&&typeof r[i[1]]=="string")return r[i[1]]}if(a.length===2&&this.iconsets[a[0]]){if(typeof this.iconsets[a[0]]!="string"&&this.iconsets[a[0]][a[1]]&&typeof this.iconsets[a[0]][a[1]]!="function")return this.iconsets[a[0]][a[1]];if(a[1])return`${this.iconsets[a[0]]}${a[1]}.svg`}return t!==this&&t&&!this.needsHydrated.includes(t)&&this.needsHydrated.push(t),null}cancelHydration(e){for(let t=this.needsHydrated.length-1;t>=0;t--)this.needsHydrated[t]===e&&this.needsHydrated.splice(t,1)}}globalThis.customElements.define(we.tag,we),globalThis.SimpleIconset=globalThis.SimpleIconset||{},globalThis.SimpleIconset.requestAvailability=()=>(globalThis.SimpleIconset.instance==null&&globalThis.document&&globalThis.document.body?(globalThis.SimpleIconset.instance=globalThis.document.createElement("simple-iconset"),globalThis.document&&globalThis.document.body&&globalThis.document.body.appendChild(globalThis.SimpleIconset.instance)):!globalThis.SimpleIconset.instance&&globalThis.document&&(globalThis.SimpleIconset.instance=new we),globalThis.SimpleIconset.instance);const L=typeof global<"u"?new we:globalThis.SimpleIconset.requestAvailability();/**
  * Copyright 2020 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
- */["courseicons","hax","lrn","mdextra","mdi-social","editable-table","drawing","paper-audio-icons"].forEach(o=>{G.registerIconset(o,`${new URL("./simple-hax-iconset.js",import.meta.url).href}/../svgs/${o}/`)});/**
+ */["courseicons","hax","lrn","mdextra","mdi-social","editable-table","drawing","paper-audio-icons"].forEach(o=>{L.registerIconset(o,`${new URL("./simple-hax-iconset.js",import.meta.url).href}/../svgs/${o}/`)});/**
  * Copyright 2020 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
- */const ce=new URL("./simple-icons.js",import.meta.url).href+"/../";["av","communication","device","editor","elmsln-custom","hardware","icons","image","maps","notification","places","social","loading"].forEach(o=>{G.registerIconset(o,`${ce}svgs/${o}/`)}),G.registerIconset("flags",`${ce}../../../node_modules/flag-icons/flags/4x3/`),G.registerIconset("flags1x1",`${ce}../../../node_modules/flag-icons/flags/1x1/`);/**
+ */const Ye=new URL("./simple-icons.js",import.meta.url).href+"/../";["av","communication","device","editor","elmsln-custom","hardware","icons","image","maps","notification","places","social","loading"].forEach(o=>{L.registerIconset(o,`${Ye}svgs/${o}/`)}),L.registerIconset("flags",`${Ye}../../../node_modules/flag-icons/flags/4x3/`),L.registerIconset("flags1x1",`${Ye}../../../node_modules/flag-icons/flags/1x1/`);/**
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
- */const V=Object.freeze({sm:600,md:900,lg:1200,xl:1440}),me=Object.freeze({sm:640,md:840,lg:960}),pe=Object.freeze({rail:56,sm:240,md:300,lg:360}),Ge=Object.freeze({md:1200,lg:1440});/**
+ */const ke=Object.freeze({sm:600,md:900,lg:1200,xl:1440}),Ve=Object.freeze({sm:640,md:840,lg:960}),Ke=Object.freeze({rail:56,sm:240,md:300,lg:360}),Dt=Object.freeze({md:1200,lg:1440});/**
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
- */h`
+ */x`
   :root,
   :host {
     /* ===========================================
@@ -1752,23 +1752,23 @@
 `;/**
  * Copyright 2024 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
- */const It={content:"Content",assessment:"Assessment",quiz:"Quiz",submission:"Submission",lesson:"Lesson",module:"Module",task:"Task",activity:"Activity",project:"Project",practice:"Practice",unit:"Unit",objectives:"Learning Objectives",takeaways:"Key Takeaways"},Ht={connection:"Connection",knowledge:"Did You Know?",strategy:"Learning Strategy",discuss:"Discuss",listen:"Listen",make:"Make",observe:"Observe",present:"Present",read:"Read",reflect:"Reflect",research:"Research",watch:"Watch",write:"Write"},Pt={...Ht,...It},Ne={content:"blue-grey",assessment:"red",quiz:"blue",submission:"deep-purple",lesson:"purple",module:"red",task:"blue-grey",activity:"orange",project:"deep-orange",practice:"brown",unit:"light-green",objectives:"indigo",takeaways:"blue",connection:"green",knowledge:"cyan",strategy:"teal",discuss:"blue",listen:"purple",make:"orange",observe:"yellow",present:"light-blue",read:"lime",reflect:"amber",research:"deep-orange",watch:"pink",write:"deep-purple"};function Gt(o){switch(o){case"content":return"lrn:page";case"assessment":return"lrn:assessment";case"quiz":return"lrn:quiz";case"submission":return"icons:move-to-inbox";case"lesson":return"hax:lesson";case"module":return"hax:module";case"unit":return"hax:unit";case"task":return"hax:task";case"activity":return"hax:ticket";case"project":return"hax:bulletin-board";case"practice":return"hax:shovel";case"connection":return"courseicons:chem-connection";case"knowledge":return"courseicons:knowledge";case"strategy":return"courseicons:strategy";case"discuss":return"courseicons:strategy";case"listen":return"courseicons:listen";case"make":return"courseicons:strategy";case"observe":return"courseicons:strategy";case"present":return"courseicons:strategy";case"read":return"courseicons:strategy";case"reflect":return"courseicons:strategy";case"research":return"courseicons:strategy";case"watch":return"courseicons:strategy";case"write":return"lrn:write";case"takeaways":return"editor:format-list-bulleted"}return"courseicons:learning-objectives"}const K={primary:{0:"Pugh blue",1:"Beaver blue",2:"Nittany navy",3:"Potential midnight",4:"Coaly gray",5:"Limestone gray",6:"Slate gray",7:"Creek teal",8:"Sky blue",9:"Shrine tan",10:"Roar golden",11:"Original 87 pink",12:"Discovery coral",13:"Wonder purple",14:"Artherton violet",15:"Invent orange",16:"Keystone yellow",17:"Opportunity green",18:"Future lime",19:"Forest green",20:"Landgrant brown",21:"Global Neon",22:"Error",23:"Warning",24:"Info",25:"Success"},accent:{0:"Sky Max",1:"Slate Max",2:"Limestone Max",3:"Shrine Max",4:"Roar Max",5:"Creek Max",6:"White",7:"Error Light",8:"Warning Light",9:"Info Light",10:"Success Light",11:"Alert Immediate",12:"Alert Urgent",13:"Alert All Clear",14:"Alert Non Emergency"},margin:{center:"Center",xs:"X-Small",s:"Small",m:"Medium",l:"Large",xl:"X-Large"},padding:{xs:"X-Small",s:"Small",m:"Medium",l:"Large",xl:"X-Large"},border:{xs:"X-Small",sm:"Small",md:"Medium",lg:"Large"},"border-radius":{xs:"Rounded",md:"Rounder",xl:"Roundest"},"box-shadow":{sm:"Drop shadow"},"design-treatment":{vert:"Vertical line","horz-10p":"Horizontal line 10%","horz-25p":"Horizontal line 25%","horz-50p":"Horizontal line 50%","horz-full":"Horizontal line 100%","horz-md":"Horizontal line Medium","horz-lg":"Horizontal line Large",bg:"Background color","dropCap-sm":"Drop Cap - Small","dropCap-md":"Drop Cap - Medium","dropCap-lg":"Drop Cap - Large"},"font-family":{primary:"Roboto",secondary:"Roboto Slab",navigation:"Roboto Condensed"},"font-weight":{light:"Light",medium:"Medium",bold:"Bold"},"font-size":{"3xs":"Smaller",s:"Large",m:"Larger",l:"Largest"},"instructional-action":Pt},qe={primary:["22","23","24","25"],accent:["6","7","8","9","10","11","12","13","14"]};function Nt(o,e){const t=K[o],a=t&&t[e]!=null?t[e]:"";if(!a||!qe[o])return a;const d=globalThis.DesignSystemManager&&globalThis.DesignSystemManager.instance,l=d&&typeof d.activeColorNames=="function"?d.activeColorNames():null;return l?l[o]&&l[o][e]?l[o][e]:qe[o].includes(String(e))?a:`${o==="primary"?"Primary":"Accent"} ${e}`:a}function qt(o){return Object.keys(K[o]).map(e=>({value:e,html:["primary","accent"].includes(o)?m`<d-d-d-sample
-            @click="${Ft}"
+ */const Qa={content:"Content",assessment:"Assessment",quiz:"Quiz",submission:"Submission",lesson:"Lesson",module:"Module",task:"Task",activity:"Activity",project:"Project",practice:"Practice",unit:"Unit",objectives:"Learning Objectives",takeaways:"Key Takeaways"},ed={connection:"Connection",knowledge:"Did You Know?",strategy:"Learning Strategy",discuss:"Discuss",listen:"Listen",make:"Make",observe:"Observe",present:"Present",read:"Read",reflect:"Reflect",research:"Research",watch:"Watch",write:"Write"},td={...ed,...Qa},Ot={content:"blue-grey",assessment:"red",quiz:"blue",submission:"deep-purple",lesson:"purple",module:"red",task:"blue-grey",activity:"orange",project:"deep-orange",practice:"brown",unit:"light-green",objectives:"indigo",takeaways:"blue",connection:"green",knowledge:"cyan",strategy:"teal",discuss:"blue",listen:"purple",make:"orange",observe:"yellow",present:"light-blue",read:"lime",reflect:"amber",research:"deep-orange",watch:"pink",write:"deep-purple"};function ad(o){switch(o){case"content":return"lrn:page";case"assessment":return"lrn:assessment";case"quiz":return"lrn:quiz";case"submission":return"icons:move-to-inbox";case"lesson":return"hax:lesson";case"module":return"hax:module";case"unit":return"hax:unit";case"task":return"hax:task";case"activity":return"hax:ticket";case"project":return"hax:bulletin-board";case"practice":return"hax:shovel";case"connection":return"courseicons:chem-connection";case"knowledge":return"courseicons:knowledge";case"strategy":return"courseicons:strategy";case"discuss":return"courseicons:strategy";case"listen":return"courseicons:listen";case"make":return"courseicons:strategy";case"observe":return"courseicons:strategy";case"present":return"courseicons:strategy";case"read":return"courseicons:strategy";case"reflect":return"courseicons:strategy";case"research":return"courseicons:strategy";case"watch":return"courseicons:strategy";case"write":return"lrn:write";case"takeaways":return"editor:format-list-bulleted"}return"courseicons:learning-objectives"}const _e={primary:{0:"Pugh blue",1:"Beaver blue",2:"Nittany navy",3:"Potential midnight",4:"Coaly gray",5:"Limestone gray",6:"Slate gray",7:"Creek teal",8:"Sky blue",9:"Shrine tan",10:"Roar golden",11:"Original 87 pink",12:"Discovery coral",13:"Wonder purple",14:"Artherton violet",15:"Invent orange",16:"Keystone yellow",17:"Opportunity green",18:"Future lime",19:"Forest green",20:"Landgrant brown",21:"Global Neon",22:"Error",23:"Warning",24:"Info",25:"Success"},accent:{0:"Sky Max",1:"Slate Max",2:"Limestone Max",3:"Shrine Max",4:"Roar Max",5:"Creek Max",6:"White",7:"Error Light",8:"Warning Light",9:"Info Light",10:"Success Light",11:"Alert Immediate",12:"Alert Urgent",13:"Alert All Clear",14:"Alert Non Emergency"},margin:{center:"Center",xs:"X-Small",s:"Small",m:"Medium",l:"Large",xl:"X-Large"},padding:{xs:"X-Small",s:"Small",m:"Medium",l:"Large",xl:"X-Large"},border:{xs:"X-Small",sm:"Small",md:"Medium",lg:"Large"},"border-radius":{xs:"Rounded",md:"Rounder",xl:"Roundest"},"box-shadow":{sm:"Drop shadow"},"design-treatment":{vert:"Vertical line","horz-10p":"Horizontal line 10%","horz-25p":"Horizontal line 25%","horz-50p":"Horizontal line 50%","horz-full":"Horizontal line 100%","horz-md":"Horizontal line Medium","horz-lg":"Horizontal line Large",bg:"Background color","dropCap-sm":"Drop Cap - Small","dropCap-md":"Drop Cap - Medium","dropCap-lg":"Drop Cap - Large"},"font-family":{primary:"Roboto",secondary:"Roboto Slab",navigation:"Roboto Condensed"},"font-weight":{light:"Light",medium:"Medium",bold:"Bold"},"font-size":{"3xs":"Smaller",s:"Large",m:"Larger",l:"Largest"},"instructional-action":td},Pt={primary:["22","23","24","25"],accent:["6","7","8","9","10","11","12","13","14"]};function dd(o,e){const t=_e[o],a=t&&t[e]!=null?t[e]:"";if(!a||!Pt[o])return a;const d=globalThis.DesignSystemManager&&globalThis.DesignSystemManager.instance,i=d&&typeof d.activeColorNames=="function"?d.activeColorNames():null;return i?i[o]&&i[o][e]?i[o][e]:Pt[o].includes(String(e))?a:`${o==="primary"?"Primary":"Accent"} ${e}`:a}function od(o){return Object.keys(_e[o]).map(e=>({value:e,html:["primary","accent"].includes(o)?m`<d-d-d-sample
+            @click="${id}"
             type="${o}"
             option="${e}"
             tooltip
-          ></d-d-d-sample>`:m`<d-d-d-sample type="${o}" option="${e}"></d-d-d-sample>`}))}function Ft(o){let e=o.target;globalThis.document.body.style.setProperty(`--ddd-sample-theme-${e.type}`,`var(--ddd-${e.type}-${e.option})`)}const Fe=Object.keys(Ne).map(o=>{let e=Ne[o];return h`
-      [data-instructional-action="${u(o)}"] {
+          ></d-d-d-sample>`:m`<d-d-d-sample type="${o}" option="${e}"></d-d-d-sample>`}))}function id(o){let e=o.target;globalThis.document.body.style.setProperty(`--ddd-sample-theme-${e.type}`,`var(--ddd-${e.type}-${e.option})`)}const It=Object.keys(Ot).map(o=>{let e=Ot[o];return x`
+      [data-instructional-action="${$(o)}"] {
         --instructional-action-color: var(
-          --simple-colors-default-theme-${u(e)}-8,
-          ${u(e)}
+          --simple-colors-default-theme-${$(e)}-8,
+          ${$(e)}
         );
       }
 
-      [data-instructional-action="${u(o)}"]::before {
-        -webkit-mask-image: url("${u(G.getIcon(Gt(o)))}");
+      [data-instructional-action="${$(o)}"]::before {
+        -webkit-mask-image: url("${$(L.getIcon(ad(o)))}");
       }
-    `}),Bt=["Roboto","Roboto Slab","Roboto Condensed"],Ut=h`
+    `}),rd=["Roboto","Roboto Slab","Roboto Condensed"],ld=x`
   :root,
   :host {
     /* base colors */
@@ -2204,10 +2204,10 @@
        unsafeCSS. Sizes are named by width, not device, so the same scale
        works for the viewport (themes) or an element's own width (grid-plate).
        =========================================== */
-    --ddd-breakpoint-sm: ${u(V.sm)}px; /* narrow, phones */
-    --ddd-breakpoint-md: ${u(V.md)}px; /* tablets, sidebar collapses below this */
-    --ddd-breakpoint-lg: ${u(V.lg)}px; /* sidebar + content column + gutters fit */
-    --ddd-breakpoint-xl: ${u(V.xl)}px; /* wide desktop */
+    --ddd-breakpoint-sm: ${$(ke.sm)}px; /* narrow, phones */
+    --ddd-breakpoint-md: ${$(ke.md)}px; /* tablets, sidebar collapses below this */
+    --ddd-breakpoint-lg: ${$(ke.lg)}px; /* sidebar + content column + gutters fit */
+    --ddd-breakpoint-xl: ${$(ke.xl)}px; /* wide desktop */
 
     /* ===========================================
        LAYOUT
@@ -2218,17 +2218,17 @@
        Usage: max-width: var(--ddd-theme-content-width);
               width: var(--ddd-theme-sidebar-width);
        =========================================== */
-    --ddd-content-width-sm: ${u(me.sm)}px;
-    --ddd-content-width-md: ${u(me.md)}px; /* de-facto theme default */
-    --ddd-content-width-lg: ${u(me.lg)}px;
+    --ddd-content-width-sm: ${$(Ve.sm)}px;
+    --ddd-content-width-md: ${$(Ve.md)}px; /* de-facto theme default */
+    --ddd-content-width-lg: ${$(Ve.lg)}px;
 
     --ddd-sidebar-width-rail: var(--ddd-spacing-14); /* collapsed, icons only */
-    --ddd-sidebar-width-sm: ${u(pe.sm)}px;
-    --ddd-sidebar-width-md: ${u(pe.md)}px; /* de-facto theme default */
-    --ddd-sidebar-width-lg: ${u(pe.lg)}px;
+    --ddd-sidebar-width-sm: ${$(Ke.sm)}px;
+    --ddd-sidebar-width-md: ${$(Ke.md)}px; /* de-facto theme default */
+    --ddd-sidebar-width-lg: ${$(Ke.lg)}px;
 
-    --ddd-container-width-md: ${u(Ge.md)}px;
-    --ddd-container-width-lg: ${u(Ge.lg)}px;
+    --ddd-container-width-md: ${$(Dt.md)}px;
+    --ddd-container-width-lg: ${$(Dt.lg)}px;
 
     --ddd-theme-content-width: var(--ddd-content-width-md);
     --ddd-theme-sidebar-width: var(--ddd-sidebar-width-md);
@@ -2615,7 +2615,7 @@
     --simple-tooltip-border-radius: 0;
     --simple-tooltip-font-size: var(--ddd-font-size-4xs);
   }
-`,jt=h`
+`,sd=x`
   :root {
     color-scheme: light dark;
     scroll-behavior: smooth;
@@ -2647,7 +2647,7 @@
   a11y-footnote:not(:defined)::after {
     content: "]";
   }
-`,Be=h`
+`,Rt=x`
   /* basic width operation, not great but not terrible */
   @media (min-width: 600px) {
     [data-width="25"] {
@@ -2711,7 +2711,7 @@
   [data-text-align="justify"] {
     text-align: justify;
   }
-`,Xt=h`
+`,nd=x`
   /* skeleton placeholders while content loads, see LOADING tokens */
   [data-skeleton] {
     display: block;
@@ -2755,7 +2755,7 @@
       background-image: none;
     }
   }
-`,Ue=h`
+`,Nt=x`
   /* eyebrow: short uppercase label above a heading, see EYEBROW tokens */
   [data-eyebrow] {
     font-family: var(--ddd-eyebrow-font-family);
@@ -3177,7 +3177,7 @@
   [data-box-shadow="xl"] {
     box-shadow: var(--ddd-boxShadow-xl);
   }
-`,Wt=[u(Be.cssText+Ue.cssText),...Fe],je=h`
+`,cd=[$(Rt.cssText+Nt.cssText),...It],Bt=x`
   /* helper class for accessibility of screen reader only content;
      lives here so every DDDSuper-based element ships it through
      super.styles without a separate styles-package import */
@@ -3451,7 +3451,7 @@
     bottom: calc(-1 * var(--ddd-spacing-1));
     left: 0px;
   }
-`,Xe=h`
+`,Ht=x`
   /* Reading list: a framed list with numbered circles (ol), dots (ul) and
      a PDF tag on links to PDF files. Two ways to apply it, sharing the
      same rules:
@@ -3586,7 +3586,7 @@
     font-weight: var(--ddd-font-weight-bold);
     vertical-align: middle;
   }
-`,We=h`
+`,qt=x`
   /* embedded media never pushes past the content column */
   iframe {
     max-width: 100%;
@@ -4267,7 +4267,7 @@
       text-align: start;
     }
   }
-`,Ye=u(je.cssText+We.cssText);h`
+`,Ft=$(Bt.cssText+qt.cssText);x`
   .breadcrumb {
     font-weight: var(--ddd-font-weight-light);
     margin: var(--ddd-spacing-6) 0;
@@ -4307,7 +4307,7 @@
     text-decoration: underline;
     pointer-events: auto;
   }
-`,h`
+`,x`
   /* Apply primary color as pulse effect using CSS variable */
   :host([data-primary="0"]) {
     --ddd-animation-pulse-color: var(--ddd-primary-0-rgb);
@@ -4414,7 +4414,7 @@
   :host([data-pulse]:not([data-primary])) {
     --ddd-animation-pulse-color: var(--ddd-primary-1-rgb);
   }
-`;const Yt=h`
+`;const pd=x`
   @keyframes pulse {
     0% {
       box-shadow: 0 0 0 0 rgba(var(--ddd-animation-pulse-color));
@@ -4426,7 +4426,7 @@
       box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); /* Same here */
     }
   }
-`,Vt=h`
+`,hd=x`
   /** Default Palette */
   html,
   :root {
@@ -6106,7 +6106,7 @@
       );
     }
   }
-`,Kt=[jt,Ut,Vt,Be,Xt,Ue,...Fe,je,Xe,We,Yt];/**
+`,md=[sd,ld,hd,Rt,nd,Nt,...It,Bt,Ht,qt,pd];/**
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  *
@@ -6114,7 +6114,7 @@
  * do not edit. The fonts HAX serves itself, by Google Fonts family name:
  * the CSS file under lib/fonts and the font's own license (each font keeps
  * its license, see the LICENSE beside its CSS).
- */const Ve={"Abril Fatface":{css:"abril-fatface/abril-fatface.css",license:"OFL-1.1"},Anton:{css:"anton/anton.css",license:"OFL-1.1"},Archivo:{css:"archivo/archivo.css",license:"OFL-1.1"},"Archivo Black":{css:"archivo-black/archivo-black.css",license:"OFL-1.1"},"Archivo Narrow":{css:"archivo-narrow/archivo-narrow.css",license:"OFL-1.1"},"Bebas Neue":{css:"bebas-neue/bebas-neue.css",license:"OFL-1.1"},"Black Ops One":{css:"black-ops-one/black-ops-one.css",license:"OFL-1.1"},Bungee:{css:"bungee/bungee.css",license:"OFL-1.1"},Caveat:{css:"caveat/caveat.css",license:"OFL-1.1"},Cinzel:{css:"cinzel/cinzel.css",license:"OFL-1.1"},Geist:{css:"geist/geist.css",license:"OFL-1.1"},"Geist Mono":{css:"geist-mono/geist-mono.css",license:"OFL-1.1"},"IBM Plex Mono":{css:"ibm-plex-mono/ibm-plex-mono.css",license:"OFL-1.1"},"IBM Plex Sans":{css:"ibm-plex-sans/ibm-plex-sans.css",license:"OFL-1.1"},Inter:{css:"inter/inter.css",license:"OFL-1.1"},Lobster:{css:"lobster/lobster.css",license:"OFL-1.1"},Manrope:{css:"manrope/manrope.css",license:"OFL-1.1"},Merriweather:{css:"merriweather/merriweather.css",license:"OFL-1.1"},"Mona Sans":{css:"mona-sans/mona-sans.css",license:"OFL-1.1"},Monoton:{css:"monoton/monoton.css",license:"OFL-1.1"},"Open Sans":{css:"open-sans/open-sans.css",license:"OFL-1.1"},Orbitron:{css:"orbitron/orbitron.css",license:"OFL-1.1"},Oswald:{css:"oswald/oswald.css",license:"OFL-1.1"},"Patrick Hand":{css:"patrick-hand/patrick-hand.css",license:"OFL-1.1"},"Permanent Marker":{css:"permanent-marker/permanent-marker.css",license:"Apache-2.0"},"Playfair Display":{css:"playfair-display/playfair-display.css",license:"OFL-1.1"},"Press Start 2P":{css:"press-start-2p/press-start-2p.css",license:"OFL-1.1"},"Red Hat Display":{css:"red-hat-display/red-hat-display.css",license:"OFL-1.1"},"Red Hat Mono":{css:"red-hat-mono/red-hat-mono.css",license:"OFL-1.1"},"Red Hat Text":{css:"red-hat-text/red-hat-text.css",license:"OFL-1.1"},Righteous:{css:"righteous/righteous.css",license:"OFL-1.1"},Roboto:{css:"roboto/roboto.css",license:"OFL-1.1"},"Roboto Condensed":{css:"roboto-condensed/roboto-condensed.css",license:"OFL-1.1"},"Roboto Mono":{css:"roboto-mono/roboto-mono.css",license:"OFL-1.1"},"Roboto Slab":{css:"roboto-slab/roboto-slab.css",license:"Apache-2.0"},"Russo One":{css:"russo-one/russo-one.css",license:"OFL-1.1"},"Source Code Pro":{css:"source-code-pro/source-code-pro.css",license:"OFL-1.1"},"Source Sans 3":{css:"source-sans-3/source-sans-3.css",license:"OFL-1.1"},"Special Elite":{css:"special-elite/special-elite.css",license:"Apache-2.0"},Staatliches:{css:"staatliches/staatliches.css",license:"OFL-1.1"},VT323:{css:"vt323/vt323.css",license:"OFL-1.1"},"Work Sans":{css:"work-sans/work-sans.css",license:"OFL-1.1"}};/**
+ */const jt={"Abril Fatface":{css:"abril-fatface/abril-fatface.css",license:"OFL-1.1"},Anton:{css:"anton/anton.css",license:"OFL-1.1"},Archivo:{css:"archivo/archivo.css",license:"OFL-1.1"},"Archivo Black":{css:"archivo-black/archivo-black.css",license:"OFL-1.1"},"Archivo Narrow":{css:"archivo-narrow/archivo-narrow.css",license:"OFL-1.1"},"Bebas Neue":{css:"bebas-neue/bebas-neue.css",license:"OFL-1.1"},"Black Ops One":{css:"black-ops-one/black-ops-one.css",license:"OFL-1.1"},Bungee:{css:"bungee/bungee.css",license:"OFL-1.1"},Caveat:{css:"caveat/caveat.css",license:"OFL-1.1"},Cinzel:{css:"cinzel/cinzel.css",license:"OFL-1.1"},Geist:{css:"geist/geist.css",license:"OFL-1.1"},"Geist Mono":{css:"geist-mono/geist-mono.css",license:"OFL-1.1"},"IBM Plex Mono":{css:"ibm-plex-mono/ibm-plex-mono.css",license:"OFL-1.1"},"IBM Plex Sans":{css:"ibm-plex-sans/ibm-plex-sans.css",license:"OFL-1.1"},Inter:{css:"inter/inter.css",license:"OFL-1.1"},Lobster:{css:"lobster/lobster.css",license:"OFL-1.1"},Manrope:{css:"manrope/manrope.css",license:"OFL-1.1"},Merriweather:{css:"merriweather/merriweather.css",license:"OFL-1.1"},"Mona Sans":{css:"mona-sans/mona-sans.css",license:"OFL-1.1"},Monoton:{css:"monoton/monoton.css",license:"OFL-1.1"},"Open Sans":{css:"open-sans/open-sans.css",license:"OFL-1.1"},Orbitron:{css:"orbitron/orbitron.css",license:"OFL-1.1"},Oswald:{css:"oswald/oswald.css",license:"OFL-1.1"},"Patrick Hand":{css:"patrick-hand/patrick-hand.css",license:"OFL-1.1"},"Permanent Marker":{css:"permanent-marker/permanent-marker.css",license:"Apache-2.0"},"Playfair Display":{css:"playfair-display/playfair-display.css",license:"OFL-1.1"},"Press Start 2P":{css:"press-start-2p/press-start-2p.css",license:"OFL-1.1"},"Red Hat Display":{css:"red-hat-display/red-hat-display.css",license:"OFL-1.1"},"Red Hat Mono":{css:"red-hat-mono/red-hat-mono.css",license:"OFL-1.1"},"Red Hat Text":{css:"red-hat-text/red-hat-text.css",license:"OFL-1.1"},Righteous:{css:"righteous/righteous.css",license:"OFL-1.1"},Roboto:{css:"roboto/roboto.css",license:"OFL-1.1"},"Roboto Condensed":{css:"roboto-condensed/roboto-condensed.css",license:"OFL-1.1"},"Roboto Mono":{css:"roboto-mono/roboto-mono.css",license:"OFL-1.1"},"Roboto Slab":{css:"roboto-slab/roboto-slab.css",license:"Apache-2.0"},"Russo One":{css:"russo-one/russo-one.css",license:"OFL-1.1"},"Source Code Pro":{css:"source-code-pro/source-code-pro.css",license:"OFL-1.1"},"Source Sans 3":{css:"source-sans-3/source-sans-3.css",license:"OFL-1.1"},"Special Elite":{css:"special-elite/special-elite.css",license:"Apache-2.0"},Staatliches:{css:"staatliches/staatliches.css",license:"OFL-1.1"},VT323:{css:"vt323/vt323.css",license:"OFL-1.1"},"Work Sans":{css:"work-sans/work-sans.css",license:"OFL-1.1"}};/**
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  *
@@ -6126,10 +6126,10 @@
  *
  * Invariant: no request goes to Google for a family listed in
  * lib/fonts/registry.js. Side-effect free: importing this loads nothing.
- */const he="fonts.googleapis.com";function Ke(o){const e=String(o||"").trim(),t=Object.prototype.hasOwnProperty.call(Ve,e)?Ve[e]:null;return t?new URL(`./fonts/${t.css}`,import.meta.url).href:null}function Jt(o,e){const t=Ke(o);if(t)return t;const a=String(o||"").trim().replace(/ /g,"+");return`https://${he}/css2?family=${a}&display=swap`}function Qt(o){const e=[];return o.searchParams.getAll("family").forEach(t=>{(o.pathname==="/css"?t.split("|"):[t]).forEach(d=>{const l=d.indexOf(":"),r=(l===-1?d:d.slice(0,l)).trim();r&&e.push([r,l===-1?"":d.slice(l+1)])})}),e}function Zt(o){const e=Array.isArray(o)?o:[],t=[],a=d=>{d&&!t.includes(d)&&t.push(d)};return e.forEach(d=>{if(typeof d=="string"&&d.indexOf("://")===-1){a(Jt(d));return}let l=null;try{l=new URL(d)}catch{l=null}if(!l||l.hostname!==he||l.pathname!=="/css2"&&l.pathname!=="/css"){a(d);return}const r=[];if(Qt(l).forEach(([s,i])=>{const n=Ke(s);n?a(n):r.push([s,i])}),r.length){const s=r.map(([n,p])=>`family=${n.replace(/ /g,"+")}${p?`:${p}`:""}`),i=l.searchParams.get("display");i&&s.push(`display=${i}`),a(`https://${he}/css2?${s.join("&")}`)}}),t}function ea(o,e){const t=globalThis.document;if(!t||typeof o!="string"||o.indexOf("/")!==-1)return!1;const a=o.trim().toLowerCase();if(!a||typeof t.querySelectorAll!="function")return!1;const d=/@font-face\s*\{[^}]*?font-family\s*:\s*["']?([^"';}]+)/gi;for(const l of t.querySelectorAll("style[data-haxcms-ssr]")){const r=l.textContent||"";let s;for(d.lastIndex=0;(s=d.exec(r))!==null;)if(s[1].trim().toLowerCase()===a)return!0}return!1}/**
+ */const Je="fonts.googleapis.com";function Gt(o){const e=String(o||"").trim(),t=Object.prototype.hasOwnProperty.call(jt,e)?jt[e]:null;return t?new URL(`./fonts/${t.css}`,import.meta.url).href:null}function fd(o,e){const t=Gt(o);if(t)return t;const a=String(o||"").trim().replace(/ /g,"+");return`https://${Je}/css2?family=${a}&display=swap`}function ud(o){const e=[];return o.searchParams.getAll("family").forEach(t=>{(o.pathname==="/css"?t.split("|"):[t]).forEach(d=>{const i=d.indexOf(":"),r=(i===-1?d:d.slice(0,i)).trim();r&&e.push([r,i===-1?"":d.slice(i+1)])})}),e}function gd(o){const e=Array.isArray(o)?o:[],t=[],a=d=>{d&&!t.includes(d)&&t.push(d)};return e.forEach(d=>{if(typeof d=="string"&&d.indexOf("://")===-1){a(fd(d));return}let i=null;try{i=new URL(d)}catch{i=null}if(!i||i.hostname!==Je||i.pathname!=="/css2"&&i.pathname!=="/css"){a(d);return}const r=[];if(ud(i).forEach(([s,l])=>{const p=Gt(s);p?a(p):r.push([s,l])}),r.length){const s=r.map(([p,n])=>`family=${p.replace(/ /g,"+")}${n?`:${n}`:""}`),l=i.searchParams.get("display");l&&s.push(`display=${l}`),a(`https://${Je}/css2?${s.join("&")}`)}}),t}function bd(o,e){const t=globalThis.document;if(!t||typeof o!="string"||o.indexOf("/")!==-1)return!1;const a=o.trim().toLowerCase();if(!a||typeof t.querySelectorAll!="function")return!1;const d=/@font-face\s*\{[^}]*?font-family\s*:\s*["']?([^"';}]+)/gi;for(const i of t.querySelectorAll("style[data-haxcms-ssr]")){const r=i.textContent||"";let s;for(d.lastIndex=0;(s=d.exec(r))!==null;)if(s[1].trim().toLowerCase()===a)return!0}return!1}/**
  * Copyright 2025 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
- */class fe extends y{constructor(){super(),this.active=null,this.systems=[],this.__loadedIntegrations={},this.__pendingIntegrations={}}static get tag(){return"design-system"}static get properties(){return{active:{type:String},systems:{type:Object}}}updated(e){super.updated&&super.updated(e),e.forEach((t,a)=>{if(a==="active"&&this[a]&&this.systems[this.active]&&globalThis.document&&globalThis.document.head){this.applyDesignSystem(t?this.resolvedSystem(t):null,this.resolvedSystem(this.active));const d=this._integrationContextFromRuntime();Promise.resolve(this.loadActiveSystemIntegrations(d)).catch(l=>{console.warn(l)}).finally(()=>{this._rehydrateHAXElementList(),globalThis.dispatchEvent(new CustomEvent("design-system-active-changed",{bubbles:!0,cancelable:!1,composed:!0,detail:{active:this.active,previous:t||null,context:d}}))})}})}addDesignSystem(e){e.name&&e.styles&&e.fonts&&(this.systems[e.name]=e)}systemChain(e){const t=[];let a=this.systems[e];for(;a&&!t.includes(a);)t.unshift(a),a=a.extends?this.systems[a.extends]:null;return t}isActiveCompatible(e){return this.active?this.systemChain(this.active).some(t=>t.name===e):!1}resolvedSystem(e){const t=this.systemChain(e);if(t.length===0)return null;const a={...t[t.length-1]};return a.styles=[],t.forEach(d=>{a.styles=[...a.styles,...d.styles||[]],d.fonts&&d.fonts.length>0&&(a.fonts=d.fonts),["hax","onload","icons","colorNames"].forEach(l=>{d[l]!==void 0&&(a[l]=d[l])})}),a.fonts||(a.fonts=[]),a}activeColorNames(){if(!this.active)return null;const e=this.systemChain(this.active);for(let t=e.length-1;t>=0;t--)if(e[t].colorNames)return e[t].colorNames;return null}_integrationContextFromRuntime(){let e=!1,t=!0;return globalThis.HaxStore&&typeof globalThis.HaxStore.requestAvailability=="function"&&(e=!!globalThis.HaxStore.requestAvailability().editMode),globalThis.HAXCMS&&globalThis.HAXCMS.instance&&globalThis.HAXCMS.instance.store&&typeof globalThis.HAXCMS.instance.store.isLoggedIn<"u"&&(t=!!globalThis.HAXCMS.instance.store.isLoggedIn),{editMode:e,isAuthenticated:t}}_integrationCacheKey(e,t){return`${e}::${t}`}async loadSystemIntegration(e,t="hax",a={}){const d=this.systems[e];if(!d||!d.integrations||!d.integrations[t])return;const l=d.integrations[t];if(!l||!l.module&&typeof l.importer!="function"||l.shouldLoad&&typeof l.shouldLoad=="function"&&!l.shouldLoad(a))return;const r=this._integrationCacheKey(e,t);if(!this.__loadedIntegrations[r]){if(this.__pendingIntegrations[r])return this.__pendingIntegrations[r];this.__pendingIntegrations[r]=this._runSystemIntegration(d,e,t,l,a,r);try{await this.__pendingIntegrations[r]}finally{delete this.__pendingIntegrations[r]}}}async _runSystemIntegration(e,t,a,d,l,r){try{const s=typeof d.importer=="function"?await d.importer():await import(d.module),i={manager:this,systemName:t,system:e,integrationName:a,integration:d,context:l,options:d.options||{}};d.exportName&&typeof s[d.exportName]=="function"?await s[d.exportName](i):typeof s.default=="function"&&await s.default(i),this.__loadedIntegrations[r]=!0}catch(s){console.warn(s)}}async loadActiveSystemIntegrations(e={},t="hax"){if(!this.active)return;const a=this.systemChain(this.active);for(const d of a)await this.loadSystemIntegration(d.name,t,e)}_rehydrateHAXElementList(){if(!globalThis.HaxStore||typeof globalThis.HaxStore.requestAvailability!="function")return;const e=globalThis.HaxStore.requestAvailability();!e||typeof e.designSystemHAXProperties!="function"||Object.keys(e.elementList||{}).forEach(t=>{e.elementList[t]&&(e.elementList[t]=e.designSystemHAXProperties(e.elementList[t],t))})}applyDesignSystem(e,t){if(e){try{globalThis.document.adoptedStyleSheets&&globalThis.document.adoptedStyleSheets.map((a,d)=>{a.ds&&globalThis.document.adoptedStyleSheets.splice(d,1)})}catch{globalThis.document.querySelectorAll('style[data-ds="style"]').forEach(a=>{a.remove()})}e.fonts&&globalThis.document.head.querySelectorAll("[data-ds]").forEach(a=>{a.remove()}),e.onload&&(globalThis.document.onload=null)}if(t){let a=t.styles.map(d=>d.cssText?d.cssText:"").join("");try{const d=new CSSStyleSheet;d.ds=!0,d.replaceSync(a),t.hax&&(d.hax=!0),globalThis.document.adoptedStyleSheets=[...globalThis.document.adoptedStyleSheets,d]}catch{const d=globalThis.document.createElement("style");d.setAttribute("data-ds","style"),d.textContent=a,globalThis.document.head.appendChild(d)}if(t.fonts){const d=t.fonts.filter(l=>!ea(l));ta(Zt(d)).forEach(l=>{const r=globalThis.document.createElement("link");r.setAttribute("href",l),r.setAttribute("rel","stylesheet"),r.setAttribute("fetchpriority","low"),r.setAttribute("data-ds","font"),globalThis.document.head.appendChild(r)})}t.onload&&(globalThis.document.onload=t.onload())}this.applyDesignSystemIcons(t)}applyDesignSystemIcons(e){const t=globalThis.SimpleIconset&&typeof globalThis.SimpleIconset.requestAvailability=="function"?globalThis.SimpleIconset.requestAvailability():null;if(!t||typeof t.setAliases!="function")return;const a=e&&e.icons?e.icons:null;a&&a.set&&a.basePath&&a.aliases?(t.registerIconset(a.set,a.basePath),t.setAliases(a.aliases)):Object.keys(t.aliases||{}).length&&t.setAliases({})}}function ta(o){const e=Array.isArray(o)?o:[],t={},a=[];e.forEach(l=>{let r=null;try{r=new URL(l)}catch{r=null}if(r&&r.protocol==="https:"&&r.hostname==="fonts.googleapis.com"&&r.pathname==="/css2"&&r.searchParams.getAll("family").length>0&&Array.from(r.searchParams.keys()).every(s=>s==="family"||s==="display")){const s=r.searchParams.get("display")||"";t[s]||(t[s]={families:[],index:a.length},a.push(null)),r.searchParams.getAll("family").forEach(i=>{t[s].families.includes(i)||t[s].families.push(i)})}else a.push(l)});const d=l=>encodeURIComponent(l).replace(/%20/g,"+").replace(/%3A/gi,":").replace(/%3B/gi,";").replace(/%2C/gi,",").replace(/%40/gi,"@");return Object.keys(t).forEach(l=>{const r=t[l].families.map(s=>`family=${d(s)}`);l&&r.push(`display=${d(l)}`),a[t[l].index]="https://fonts.googleapis.com/css2?"+r.join("&")}),a}globalThis.customElements.define(fe.tag,fe),globalThis.DesignSystemManager=globalThis.DesignSystemManager||{},globalThis.DesignSystemManager.requestAvailability=()=>{if(!globalThis.DesignSystemManager.instance&&globalThis.document&&globalThis.document.body){let o=globalThis.document.createElement("design-system");globalThis.document.body.appendChild(o),globalThis.DesignSystemManager.instance=o}else!globalThis.DesignSystemManager.instance&&globalThis.document&&(globalThis.DesignSystemManager.instance=new fe);return globalThis.DesignSystemManager.instance};const J=globalThis.DesignSystemManager.requestAvailability();/**
+ */class Ze extends A{constructor(){super(),this.active=null,this.systems=[],this.__loadedIntegrations={},this.__pendingIntegrations={}}static get tag(){return"design-system"}static get properties(){return{active:{type:String},systems:{type:Object}}}updated(e){super.updated&&super.updated(e),e.forEach((t,a)=>{if(a==="active"&&this[a]&&this.systems[this.active]&&globalThis.document&&globalThis.document.head){this.applyDesignSystem(t?this.resolvedSystem(t):null,this.resolvedSystem(this.active));const d=this._integrationContextFromRuntime();Promise.resolve(this.loadActiveSystemIntegrations(d)).catch(i=>{console.warn(i)}).finally(()=>{this._rehydrateHAXElementList(),globalThis.dispatchEvent(new CustomEvent("design-system-active-changed",{bubbles:!0,cancelable:!1,composed:!0,detail:{active:this.active,previous:t||null,context:d}}))})}})}addDesignSystem(e){e.name&&e.styles&&e.fonts&&(this.systems[e.name]=e)}systemChain(e){const t=[];let a=this.systems[e];for(;a&&!t.includes(a);)t.unshift(a),a=a.extends?this.systems[a.extends]:null;return t}isActiveCompatible(e){return this.active?this.systemChain(this.active).some(t=>t.name===e):!1}resolvedSystem(e){const t=this.systemChain(e);if(t.length===0)return null;const a={...t[t.length-1]};return a.styles=[],t.forEach(d=>{a.styles=[...a.styles,...d.styles||[]],d.fonts&&d.fonts.length>0&&(a.fonts=d.fonts),["hax","onload","icons","colorNames"].forEach(i=>{d[i]!==void 0&&(a[i]=d[i])})}),a.fonts||(a.fonts=[]),a}activeColorNames(){if(!this.active)return null;const e=this.systemChain(this.active);for(let t=e.length-1;t>=0;t--)if(e[t].colorNames)return e[t].colorNames;return null}_integrationContextFromRuntime(){let e=!1,t=!0;return globalThis.HaxStore&&typeof globalThis.HaxStore.requestAvailability=="function"&&(e=!!globalThis.HaxStore.requestAvailability().editMode),globalThis.HAXCMS&&globalThis.HAXCMS.instance&&globalThis.HAXCMS.instance.store&&typeof globalThis.HAXCMS.instance.store.isLoggedIn<"u"&&(t=!!globalThis.HAXCMS.instance.store.isLoggedIn),{editMode:e,isAuthenticated:t}}_integrationCacheKey(e,t){return`${e}::${t}`}async loadSystemIntegration(e,t="hax",a={}){const d=this.systems[e];if(!d||!d.integrations||!d.integrations[t])return;const i=d.integrations[t];if(!i||!i.module&&typeof i.importer!="function"||i.shouldLoad&&typeof i.shouldLoad=="function"&&!i.shouldLoad(a))return;const r=this._integrationCacheKey(e,t);if(!this.__loadedIntegrations[r]){if(this.__pendingIntegrations[r])return this.__pendingIntegrations[r];this.__pendingIntegrations[r]=this._runSystemIntegration(d,e,t,i,a,r);try{await this.__pendingIntegrations[r]}finally{delete this.__pendingIntegrations[r]}}}async _runSystemIntegration(e,t,a,d,i,r){try{const s=typeof d.importer=="function"?await d.importer():await import(d.module),l={manager:this,systemName:t,system:e,integrationName:a,integration:d,context:i,options:d.options||{}};d.exportName&&typeof s[d.exportName]=="function"?await s[d.exportName](l):typeof s.default=="function"&&await s.default(l),this.__loadedIntegrations[r]=!0}catch(s){console.warn(s)}}async loadActiveSystemIntegrations(e={},t="hax"){if(!this.active)return;const a=this.systemChain(this.active);for(const d of a)await this.loadSystemIntegration(d.name,t,e)}_rehydrateHAXElementList(){if(!globalThis.HaxStore||typeof globalThis.HaxStore.requestAvailability!="function")return;const e=globalThis.HaxStore.requestAvailability();!e||typeof e.designSystemHAXProperties!="function"||Object.keys(e.elementList||{}).forEach(t=>{e.elementList[t]&&(e.elementList[t]=e.designSystemHAXProperties(e.elementList[t],t))})}applyDesignSystem(e,t){if(e){try{globalThis.document.adoptedStyleSheets&&globalThis.document.adoptedStyleSheets.map((a,d)=>{a.ds&&globalThis.document.adoptedStyleSheets.splice(d,1)})}catch{globalThis.document.querySelectorAll('style[data-ds="style"]').forEach(a=>{a.remove()})}e.fonts&&globalThis.document.head.querySelectorAll("[data-ds]").forEach(a=>{a.remove()}),e.onload&&(globalThis.document.onload=null)}if(t){let a=t.styles.map(d=>d.cssText?d.cssText:"").join("");try{const d=new CSSStyleSheet;d.ds=!0,d.replaceSync(a),t.hax&&(d.hax=!0),globalThis.document.adoptedStyleSheets=[...globalThis.document.adoptedStyleSheets,d]}catch{const d=globalThis.document.createElement("style");d.setAttribute("data-ds","style"),d.textContent=a,globalThis.document.head.appendChild(d)}if(t.fonts){const d=t.fonts.filter(i=>!bd(i));yd(gd(d)).forEach(i=>{const r=globalThis.document.createElement("link");r.setAttribute("href",i),r.setAttribute("rel","stylesheet"),r.setAttribute("fetchpriority","low"),r.setAttribute("data-ds","font"),globalThis.document.head.appendChild(r)})}t.onload&&(globalThis.document.onload=t.onload())}this.applyDesignSystemIcons(t)}applyDesignSystemIcons(e){const t=globalThis.SimpleIconset&&typeof globalThis.SimpleIconset.requestAvailability=="function"?globalThis.SimpleIconset.requestAvailability():null;if(!t||typeof t.setAliases!="function")return;const a=e&&e.icons?e.icons:null;a&&a.set&&a.basePath&&a.aliases?(t.registerIconset(a.set,a.basePath),t.setAliases(a.aliases)):Object.keys(t.aliases||{}).length&&t.setAliases({})}}function yd(o){const e=Array.isArray(o)?o:[],t={},a=[];e.forEach(i=>{let r=null;try{r=new URL(i)}catch{r=null}if(r&&r.protocol==="https:"&&r.hostname==="fonts.googleapis.com"&&r.pathname==="/css2"&&r.searchParams.getAll("family").length>0&&Array.from(r.searchParams.keys()).every(s=>s==="family"||s==="display")){const s=r.searchParams.get("display")||"";t[s]||(t[s]={families:[],index:a.length},a.push(null)),r.searchParams.getAll("family").forEach(l=>{t[s].families.includes(l)||t[s].families.push(l)})}else a.push(i)});const d=i=>encodeURIComponent(i).replace(/%20/g,"+").replace(/%3A/gi,":").replace(/%3B/gi,";").replace(/%2C/gi,",").replace(/%40/gi,"@");return Object.keys(t).forEach(i=>{const r=t[i].families.map(s=>`family=${d(s)}`);i&&r.push(`display=${d(i)}`),a[t[i].index]="https://fonts.googleapis.com/css2?"+r.join("&")}),a}globalThis.customElements.define(Ze.tag,Ze),globalThis.DesignSystemManager=globalThis.DesignSystemManager||{},globalThis.DesignSystemManager.requestAvailability=()=>{if(!globalThis.DesignSystemManager.instance&&globalThis.document&&globalThis.document.body){let o=globalThis.document.createElement("design-system");globalThis.document.body.appendChild(o),globalThis.DesignSystemManager.instance=o}else!globalThis.DesignSystemManager.instance&&globalThis.document&&(globalThis.DesignSystemManager.instance=new Ze);return globalThis.DesignSystemManager.instance};const $e=globalThis.DesignSystemManager.requestAvailability();/**
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  *//**
@@ -6185,7 +6185,7 @@
  *   --ddd-motion-flow-iterations      4
  *   --ddd-motion-flow-dash            0 10 (round dots, for solid lines)
  *   --ddd-motion-flow-period          10 (the length of one dash period)
- */const aa=h`
+ */const vd=x`
   :host {
     --ddd-motion-draw-in-duration: var(--ddd-duration-slow, 600ms);
     --ddd-motion-draw-in-timing: var(--ddd-timing-enter, ease-out);
@@ -6196,7 +6196,7 @@
     --ddd-motion-flow-dash: 0 10;
     --ddd-motion-flow-period: 10;
   }
-`;h`
+`;x`
     @keyframes ddd-motion-draw-in {
       from {
         stroke-dasharray: var(--ddd-connector-length, 1);
@@ -6240,7 +6240,7 @@
         animation: none;
       }
     }
-  `;const Je=["pop","wiggle","tilt","beat","lift","spin","nudge","strike","glow"],da=h`
+  `;const Ut=["pop","wiggle","tilt","beat","lift","spin","nudge","strike","glow"],xd=x`
   @keyframes ddd-motion-pop {
     0%,
     100% {
@@ -6351,21 +6351,21 @@
         brightness(1.2);
     }
   }
-`,oa=o=>`animation: ddd-motion-${o} var(--ddd-motion-icon-duration, var(--ddd-duration-slow, 600ms)) var(--ddd-motion-icon-timing, var(--ddd-timing-ease, ease-in-out)) 1;`,la=o=>{const e=[`.ddd-motion-${o}`,`[motion="${o}"]`],t=[`.ddd-motion-${o}:hover`,`.ddd-motion-${o}:focus-visible`,`.ddd-motion-${o}.ddd-motion-play`];return e.forEach(a=>{["hover","focus-within"].forEach(d=>{t.push(`.ddd-motion-trigger:${d} ${a}`),t.push(`:host(.ddd-motion-trigger:${d}) ${a}`),t.push(`:host(.ddd-motion-trigger:${d}) ::slotted(${a})`)})}),t.join(`,
-`)},ra=o=>[`:host([motion="${o}"]:hover)`,`:host([motion="${o}"]:focus-visible)`,`:host([motion="${o}"][motion-active])`].join(`,
-`),ia=o=>Je.map(e=>`${o(e)} {
-${oa(e)}
+`,wd=o=>`animation: ddd-motion-${o} var(--ddd-motion-icon-duration, var(--ddd-duration-slow, 600ms)) var(--ddd-motion-icon-timing, var(--ddd-timing-ease, ease-in-out)) 1;`,kd=o=>{const e=[`.ddd-motion-${o}`,`[motion="${o}"]`],t=[`.ddd-motion-${o}:hover`,`.ddd-motion-${o}:focus-visible`,`.ddd-motion-${o}.ddd-motion-play`];return e.forEach(a=>{["hover","focus-within"].forEach(d=>{t.push(`.ddd-motion-trigger:${d} ${a}`),t.push(`:host(.ddd-motion-trigger:${d}) ${a}`),t.push(`:host(.ddd-motion-trigger:${d}) ::slotted(${a})`)})}),t.join(`,
+`)},_d=o=>[`:host([motion="${o}"]:hover)`,`:host([motion="${o}"]:focus-visible)`,`:host([motion="${o}"][motion-active])`].join(`,
+`),$d=o=>Ut.map(e=>`${o(e)} {
+${wd(e)}
 }`).join(`
-`),sa=h`
+`),Sd=x`
   html {
     --ddd-motion-icon-duration: var(--ddd-duration-slow, 600ms);
     --ddd-motion-icon-timing: var(--ddd-timing-ease, ease-in-out);
     --ddd-motion-icon-distance: var(--ddd-spacing-1, 4px);
   }
-`,Qe=o=>`@media (prefers-reduced-motion: no-preference) {
-${da.cssText}
-${ia(o)}
-}`,na=u(sa.cssText+Qe(la)),ca=u(Qe(ra));function ma(o){const e=ca.styleSheet;return!o||!e||!o.adoptedStyleSheets?!1:(o.adoptedStyleSheets.indexOf(e)===-1&&(o.adoptedStyleSheets=[...o.adoptedStyleSheets,e]),!0)}globalThis.document&&globalThis.dispatchEvent&&(globalThis.DDDMotion=globalThis.DDDMotion||{},globalThis.DDDMotion.names=Je,globalThis.DDDMotion.adoptHost=ma,globalThis.dispatchEvent(new CustomEvent("ddd-motion-ready"))),h`
+`,Wt=o=>`@media (prefers-reduced-motion: no-preference) {
+${xd.cssText}
+${$d(o)}
+}`,Ad=$(Sd.cssText+Wt(kd)),Td=$(Wt(_d));function Cd(o){const e=Td.styleSheet;return!o||!e||!o.adoptedStyleSheets?!1:(o.adoptedStyleSheets.indexOf(e)===-1&&(o.adoptedStyleSheets=[...o.adoptedStyleSheets,e]),!0)}globalThis.document&&globalThis.dispatchEvent&&(globalThis.DDDMotion=globalThis.DDDMotion||{},globalThis.DDDMotion.names=Ut,globalThis.DDDMotion.adoptHost=Cd,globalThis.dispatchEvent(new CustomEvent("ddd-motion-ready"))),x`
   @keyframes ddd-glyph-spread-left {
     50% {
       transform: translateX(-1.6px);
@@ -6454,7 +6454,7 @@ ${ia(o)}
 `;/**
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
- */const pa=h`
+ */const Ld=x`
   @media (prefers-reduced-motion: reduce) {
     :host,
     *,
@@ -6470,7 +6470,7 @@ ${ia(o)}
 `;/**
  * Copyright 2024 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
- */const ha=[Ye,ne],ue=function(o){return class extends o{constructor(){super(),this.isSafari=globalThis.safari!==void 0,J&&!J.systems.ddd&&(J.addDesignSystem({name:"ddd",styles:[...Kt,na],fonts:Bt,integrations:{hax:{importer:()=>Promise.resolve().then(function(){return Aa}),exportName:"registerDDDStyleGuideAuthoring",shouldLoad:e=>!!e&&!!e.editMode&&e.isAuthenticated!==!1,options:{HAXOptionSampleFactory:qt}}},templates:{importer:()=>Promise.resolve().then(function(){return Pa}),exportName:"dddTemplates"},onload:()=>{CSS.supports("initial-letter","1")||(console.warn("CSS feature: initial-letter not supported"),console.warn("Adding dropCap-noSupport class"),globalThis.document.body.classList.add("dropCap-noSupport"))},hax:!0}),J.active="ddd")}static get properties(){return{...super.properties,isSafari:{type:Boolean,reflect:!0,attribute:"is-safari"}}}static get styles(){let e=[];return super.styles&&(e=super.styles),[e,Ye,pa]}static get ssrStyles(){!this.elementStyles&&typeof this.finalize=="function"&&this.finalize();const e=this.ssrKeepsDDDReset===!0?[ne]:ha;return(this.elementStyles||[]).filter(t=>!e.includes(t))}}};class Ze extends ue(He(y)){constructor(){super()}static get tag(){return"d-d-d"}}if(globalThis.customElements.define(Ze.tag,Ze),globalThis.document&&globalThis.addEventListener){const o=()=>Promise.resolve().then(function(){return Ba}).then(({activateDesignSystemTemplates:e})=>e(),()=>{});globalThis.HaxStore&&globalThis.HaxStore.instance?o():globalThis.addEventListener("hax-store-ready",o,{once:!0})}const ge="gc_roster_map",D={NONE:"\xB7",DONE:"\u2713",WAIT:"\u23F3",RECLAIM:"\u21A9",LATE:"\u23F0",NA:"\u2013"};class et extends ue(y){static get tag(){return"gc-progress-board"}static get properties(){return{...super.properties,src:{type:String,reflect:!0},view:{type:String,reflect:!0},kkm:{type:Number,reflect:!0},data:{type:Object,state:!0},rosterMap:{type:Object,state:!0},error:{type:String,state:!0},selectedId:{type:String,state:!0}}}constructor(){super(),this.src="files/payload.json",this.view="summary",this.kkm=75,this.data=null,this.rosterMap=null,this.error="",this._loadedSrc=null,this.selectedId=""}static get haxProperties(){return{canScale:!0,canPosition:!1,canEditSource:!0,gizmo:{title:"Papan Progres Kelas",description:"Ringkasan, matriks progres, dan remidi siswa dari data Google Classroom anonim (payload.json).",icon:"icons:assignment",color:"green",tags:["pendidikan","classroom","progres"],groups:[],handles:[],meta:{author:"gc-progress-board"}},settings:{configure:[{property:"src",title:"Sumber data",description:"Path payload.json relatif akar situs",inputMethod:"textfield"},{property:"view",title:"Mode tampilan",description:"Ringkasan kelas, matriks per siswa, atau daftar remidi",inputMethod:"select",options:{summary:"Ringkasan",matrix:"Matriks siswa",remedy:"Remidi"}},{property:"kkm",title:"KKM",description:"Kriteria ketercapaian minimal (default 75)",inputMethod:"number"}],advanced:[]},demoSchema:[{tag:"gc-progress-board",properties:{src:"files/payload.json",view:"summary",kkm:75},content:""}]}}connectedCallback(){super.connectedCallback(),this.loadRoster(),this._loadedSrc!==this.src&&this.loadData()}updated(e){e.has("src")&&this._loadedSrc!==this.src&&this.loadData()}async loadData(){this.error="",this.data=null;try{const e=await fetch(this.src);if(!e.ok)throw new Error("HTTP "+e.status+" saat memuat "+this.src);this.data=await e.json(),this._loadedSrc=this.src}catch(e){this.error=String(e)}}loadRoster(){try{const e=globalThis.localStorage.getItem(ge);this.rosterMap=e?JSON.parse(e):null}catch{this.rosterMap=null}}displayName(e){return this.rosterMap&&this.rosterMap[e]?this.rosterMap[e]:""}onRosterFile(e){const t=e.target,a=t.files&&t.files[0];if(!a)return;const d=new FileReader;d.onload=()=>{try{const l=JSON.parse(String(d.result));globalThis.localStorage.setItem(ge,JSON.stringify(l)),this.loadRoster()}catch(l){this.error="Roster JSON tidak valid: "+String(l)}},d.readAsText(a)}clearRoster(){globalThis.localStorage.removeItem(ge),this.loadRoster()}toggleDetail(e){this.selectedId=this.selectedId===e?"":e}gradeFor(e,t){const a=(e.gradeByIdx||[]).find(function(d){return d.idx===t});return a?a.grade:null}renderDetail(e){return m`<table class="detail-table">
+ */const zd=[Ft,Xe],Se=function(o){return class extends o{constructor(){super(),this.isSafari=globalThis.safari!==void 0,$e&&!$e.systems.ddd&&($e.addDesignSystem({name:"ddd",styles:[...md,Ad],fonts:rd,integrations:{hax:{importer:()=>Promise.resolve().then(function(){return ei}),exportName:"registerDDDStyleGuideAuthoring",shouldLoad:e=>!!e&&!!e.editMode&&e.isAuthenticated!==!1,options:{HAXOptionSampleFactory:od}}},templates:{importer:()=>Promise.resolve().then(function(){return fi}),exportName:"dddTemplates"},onload:()=>{CSS.supports("initial-letter","1")||(console.warn("CSS feature: initial-letter not supported"),console.warn("Adding dropCap-noSupport class"),globalThis.document.body.classList.add("dropCap-noSupport"))},hax:!0}),$e.active="ddd")}static get properties(){return{...super.properties,isSafari:{type:Boolean,reflect:!0,attribute:"is-safari"}}}static get styles(){let e=[];return super.styles&&(e=super.styles),[e,Ft,Ld]}static get ssrStyles(){!this.elementStyles&&typeof this.finalize=="function"&&this.finalize();const e=this.ssrKeepsDDDReset===!0?[Xe]:zd;return(this.elementStyles||[]).filter(t=>!e.includes(t))}}};class Xt extends Se(Mt(A)){constructor(){super()}static get tag(){return"d-d-d"}}if(globalThis.customElements.define(Xt.tag,Xt),globalThis.document&&globalThis.addEventListener){const o=()=>Promise.resolve().then(function(){return vi}).then(({activateDesignSystemTemplates:e})=>e(),()=>{});globalThis.HaxStore&&globalThis.HaxStore.instance?o():globalThis.addEventListener("hax-store-ready",o,{once:!0})}const Qe="gc_roster_map",j={NONE:"\xB7",DONE:"\u2713",WAIT:"\u23F3",RECLAIM:"\u21A9",LATE:"\u23F0",NA:"\u2013"};let Yt=class extends Se(A){static get tag(){return"gc-progress-board"}static get properties(){return{...super.properties,src:{type:String,reflect:!0},view:{type:String,reflect:!0},kkm:{type:Number,reflect:!0},data:{type:Object,state:!0},rosterMap:{type:Object,state:!0},error:{type:String,state:!0},selectedId:{type:String,state:!0}}}constructor(){super(),this.src="files/payload.json",this.view="summary",this.kkm=75,this.data=null,this.rosterMap=null,this.error="",this._loadedSrc=null,this.selectedId=""}static get haxProperties(){return{canScale:!0,canPosition:!1,canEditSource:!0,gizmo:{title:"Papan Progres Kelas",description:"Ringkasan, matriks progres, dan remidi siswa dari data Google Classroom anonim (payload.json).",icon:"icons:assignment",color:"green",tags:["pendidikan","classroom","progres"],groups:[],handles:[],meta:{author:"gc-progress-board"}},settings:{configure:[{property:"src",title:"Sumber data",description:"Path payload.json relatif akar situs",inputMethod:"textfield"},{property:"view",title:"Mode tampilan",description:"Ringkasan kelas, matriks per siswa, atau daftar remidi",inputMethod:"select",options:{summary:"Ringkasan",matrix:"Matriks siswa",remedy:"Remidi"}},{property:"kkm",title:"KKM",description:"Kriteria ketercapaian minimal (default 75)",inputMethod:"number"}],advanced:[]},demoSchema:[{tag:"gc-progress-board",properties:{src:"files/payload.json",view:"summary",kkm:75},content:""}]}}connectedCallback(){super.connectedCallback(),this.loadRoster(),this._loadedSrc!==this.src&&this.loadData()}updated(e){e.has("src")&&this._loadedSrc!==this.src&&this.loadData()}async loadData(){this.error="",this.data=null;try{const e=await fetch(this.src);if(!e.ok)throw new Error("HTTP "+e.status+" saat memuat "+this.src);this.data=await e.json(),this._loadedSrc=this.src}catch(e){this.error=String(e)}}loadRoster(){try{const e=globalThis.localStorage.getItem(Qe);this.rosterMap=e?JSON.parse(e):null}catch{this.rosterMap=null}}displayName(e){return this.rosterMap&&this.rosterMap[e]?this.rosterMap[e]:""}onRosterFile(e){const t=e.target,a=t.files&&t.files[0];if(!a)return;const d=new FileReader;d.onload=()=>{try{const i=JSON.parse(String(d.result));globalThis.localStorage.setItem(Qe,JSON.stringify(i)),this.loadRoster()}catch(i){this.error="Roster JSON tidak valid: "+String(i)}},d.readAsText(a)}clearRoster(){globalThis.localStorage.removeItem(Qe),this.loadRoster()}toggleDetail(e){this.selectedId=this.selectedId===e?"":e}gradeFor(e,t){const a=(e.gradeByIdx||[]).find(function(d){return d.idx===t});return a?a.grade:null}renderDetail(e){return m`<table class="detail-table">
       <thead>
         <tr>
           <th scope="col">Tugas</th>
@@ -6485,7 +6485,7 @@ ${ia(o)}
             <td>${d===null?"\u2013":d}</td>
           </tr>`})}
       </tbody>
-    </table>`}workTitle(e){const t=this.data&&this.data.courseWork[e]||null;return t?t.title:"Tugas "+(e+1)}symbolFor(e,t){if((e.targetIdx||[]).indexOf(t)===-1)return{symbol:D.NA,title:"tidak ditugaskan"};if((e.lateIdx||[]).indexOf(t)!==-1)return{symbol:D.LATE,title:"terlambat"};const a=(e.states||[]).find(function(r){return r.idx===t}),d=a?a.state:0;if(d===2)return{symbol:D.DONE,title:"dinilai / dikembalikan"};if(d===1)return{symbol:D.WAIT,title:"menunggu review"};if(d===3)return{symbol:D.RECLAIM,title:"ditarik siswa"};const l=this.data&&this.data.courseWork[t]||{};return l.due&&new Date(l.due).getTime()<Date.now()?{symbol:D.LATE,title:"lewat tenggat, belum dikumpulkan"}:{symbol:D.NONE,title:"belum ada aksi"}}average(e){const t=(e.gradeByIdx||[]).map(function(a){return a.grade});return t.length?t.reduce(function(a,d){return a+d},0)/t.length:null}fmt(e){return Math.round(e*10)/10}missingIdx(e){const t=e.targetIdx||[],a=e.states||[];return t.filter(function(d){const l=a.find(function(r){return r.idx===d});return!l||l.state===0})}remedyDetail(e){const t=this.data&&this.data.courseWork||[],a=this.average(e),d={avg:a,lowAvg:a!==null&&a<this.kkm,kosong:[],remidi:[],tunggu:[],telat:[]};return this.missingIdx(e).forEach(function(l){d.kosong.push(t[l]?t[l].title:"Tugas "+(l+1))}),(e.gradeByIdx||[]).forEach(function(l){l.grade<this.kkm&&d.remidi.push((t[l.idx]?t[l.idx].title:"Tugas "+(l.idx+1))+" ("+l.grade+")")},this),(e.waitingReviewIdx||[]).forEach(function(l){d.tunggu.push(t[l]?t[l].title:"Tugas "+(l+1))}),(e.lateIdx||[]).forEach(function(l){d.telat.push(t[l]?t[l].title:"Tugas "+(l+1))}),d}remedyStudents(){const e=this,t=[];return(this.data.students||[]).forEach(function(a){const d=e.remedyDetail(a);(d.lowAvg||d.kosong.length)&&t.push({student:a,detail:d})}),t}waitingTotal(){return(this.data.students||[]).reduce(function(e,t){return e+(t.waitingReviewIdx||[]).length},0)}render(){if(this.error)return m`<p class="state" role="alert">Gagal memuat data: ${this.error}</p>`;if(!this.data)return m`<p class="state">Memuat data progres…</p>`;let e=m``;return this.view==="matrix"?e=this.renderMatrix():this.view==="remedy"?e=this.renderRemedy():e=this.renderSummary(),m`${this.renderLoader()}${e}`}renderLoader(){const e=this.rosterMap?Object.keys(this.rosterMap).length+" nama lokal aktif":"belum ada nama lokal";return m`<div class="loader" part="loader">
+    </table>`}workTitle(e){const t=this.data&&this.data.courseWork[e]||null;return t?t.title:"Tugas "+(e+1)}symbolFor(e,t){if((e.targetIdx||[]).indexOf(t)===-1)return{symbol:j.NA,title:"tidak ditugaskan"};if((e.lateIdx||[]).indexOf(t)!==-1)return{symbol:j.LATE,title:"terlambat"};const a=(e.states||[]).find(function(r){return r.idx===t}),d=a?a.state:0;if(d===2)return{symbol:j.DONE,title:"dinilai / dikembalikan"};if(d===1)return{symbol:j.WAIT,title:"menunggu review"};if(d===3)return{symbol:j.RECLAIM,title:"ditarik siswa"};const i=this.data&&this.data.courseWork[t]||{};return i.due&&new Date(i.due).getTime()<Date.now()?{symbol:j.LATE,title:"lewat tenggat, belum dikumpulkan"}:{symbol:j.NONE,title:"belum ada aksi"}}average(e){const t=(e.gradeByIdx||[]).map(function(a){return a.grade});return t.length?t.reduce(function(a,d){return a+d},0)/t.length:null}fmt(e){return Math.round(e*10)/10}missingIdx(e){const t=e.targetIdx||[],a=e.states||[];return t.filter(function(d){const i=a.find(function(r){return r.idx===d});return!i||i.state===0})}remedyDetail(e){const t=this.data&&this.data.courseWork||[],a=this.average(e),d={avg:a,lowAvg:a!==null&&a<this.kkm,kosong:[],remidi:[],tunggu:[],telat:[]};return this.missingIdx(e).forEach(function(i){d.kosong.push(t[i]?t[i].title:"Tugas "+(i+1))}),(e.gradeByIdx||[]).forEach(function(i){i.grade<this.kkm&&d.remidi.push((t[i.idx]?t[i.idx].title:"Tugas "+(i.idx+1))+" ("+i.grade+")")},this),(e.waitingReviewIdx||[]).forEach(function(i){d.tunggu.push(t[i]?t[i].title:"Tugas "+(i+1))}),(e.lateIdx||[]).forEach(function(i){d.telat.push(t[i]?t[i].title:"Tugas "+(i+1))}),d}remedyStudents(){const e=this,t=[];return(this.data.students||[]).forEach(function(a){const d=e.remedyDetail(a);(d.lowAvg||d.kosong.length)&&t.push({student:a,detail:d})}),t}waitingTotal(){return(this.data.students||[]).reduce(function(e,t){return e+(t.waitingReviewIdx||[]).length},0)}render(){if(this.error)return m`<p class="state" role="alert">Gagal memuat data: ${this.error}</p>`;if(!this.data)return m`<p class="state">Memuat data progres…</p>`;let e=m``;return this.view==="matrix"?e=this.renderMatrix():this.view==="remedy"?e=this.renderRemedy():e=this.renderSummary(),m`${this.renderLoader()}${e}`}renderLoader(){const e=this.rosterMap?Object.keys(this.rosterMap).length+" nama lokal aktif":"belum ada nama lokal";return m`<div class="loader" part="loader">
       <label>
         Muat roster lokal (JSON {"AY-01": "Nama"}):
         <input type="file" accept=".json,application/json" @change="${this.onRosterFile}" />
@@ -6502,14 +6502,14 @@ ${ia(o)}
       <thead>
         <tr>
           <th scope="col">Kode</th>
-          ${e.map(function(d,l){return m`<th scope="col" title="${d.title||""}">${a.workTitle(l)}</th>`})}
+          ${e.map(function(d,i){return m`<th scope="col" title="${d.title||""}">${a.workTitle(i)}</th>`})}
           <th scope="col">Nilai</th>
           <th scope="col">Selesai</th>
           <th scope="col">Rata-rata</th>
         </tr>
       </thead>
       <tbody>
-        ${t.map(function(d){const l=a.average(d),r=a.displayName(d.id);return m`<tr>
+        ${t.map(function(d){const i=a.average(d),r=a.displayName(d.id);return m`<tr>
             <td class="code">
               <button
                 class="code"
@@ -6520,20 +6520,20 @@ ${ia(o)}
               </button>
               ${r?m`<span class="name"> ${r}</span>`:m``}
             </td>
-            ${e.map(function(s,i){const n=a.symbolFor(d,i);return m`<td class="cell-${n.symbol}"
-                title="${n.title}">${n.symbol}</td>`})}
+            ${e.map(function(s,l){const p=a.symbolFor(d,l);return m`<td class="cell-${p.symbol}"
+                title="${p.title}">${p.symbol}</td>`})}
             <td>
               ${(d.gradeByIdx||[]).map(function(s){return s.grade}).join(", ")||"\u2013"}
             </td>
             <td>${a.fmt(d.completionRate||0)}%</td>
-            <td>${l===null?"\u2013":a.fmt(l)}</td>
+            <td>${i===null?"\u2013":a.fmt(i)}</td>
           </tr>
           ${a.selectedId===d.id?m`<tr class="detail">
                 <td colspan="${e.length+4}">${a.renderDetail(d)}</td>
               </tr>`:m``}`})}
       </tbody>
     </table>`}renderRemedy(){const e=this.remedyStudents();if(!e.length)return m`<p class="state">Tidak ada siswa yang perlu remidi.</p>`;const t=this;return m`<ul class="remedy-list">
-      ${e.map(function(a){const d=a.student,l=a.detail,r=t.displayName(d.id);return m`<li>
+      ${e.map(function(a){const d=a.student,i=a.detail,r=t.displayName(d.id);return m`<li>
           <div class="code">
             <button
               class="code"
@@ -6546,17 +6546,17 @@ ${ia(o)}
           </div>
           ${t.selectedId===d.id?t.renderDetail(d):m``}
           <p class="reason">
-            ${l.lowAvg?m`<span>Rata-rata ${t.fmt(l.avg)} &lt; KKM ${t.kkm}</span>`:m``}
-            ${l.kosong.length?m`<span>${l.kosong.length} tugas kosong</span>`:m``}
+            ${i.lowAvg?m`<span>Rata-rata ${t.fmt(i.avg)} &lt; KKM ${t.kkm}</span>`:m``}
+            ${i.kosong.length?m`<span>${i.kosong.length} tugas kosong</span>`:m``}
           </p>
           <ul class="fix">
-            ${l.kosong.length?m`<li>Tugas kosong: ${l.kosong.join("; ")}</li>`:m``}
-            ${l.remidi.length?m`<li>Nilai di bawah KKM: ${l.remidi.join("; ")}</li>`:m``}
-            ${l.tunggu.length?m`<li>Menunggu review: ${l.tunggu.join("; ")}</li>`:m``}
-            ${l.telat.length?m`<li>Terlambat: ${l.telat.join("; ")}</li>`:m``}
+            ${i.kosong.length?m`<li>Tugas kosong: ${i.kosong.join("; ")}</li>`:m``}
+            ${i.remidi.length?m`<li>Nilai di bawah KKM: ${i.remidi.join("; ")}</li>`:m``}
+            ${i.tunggu.length?m`<li>Menunggu review: ${i.tunggu.join("; ")}</li>`:m``}
+            ${i.telat.length?m`<li>Terlambat: ${i.telat.join("; ")}</li>`:m``}
           </ul>
         </li>`})}
-    </ul>`}static get styles(){return[super.styles,h`
+    </ul>`}static get styles(){return[super.styles,x`
         :host {
           display: block;
           font-family: var(--ddd-font-primary, sans-serif);
@@ -6739,14 +6739,2542 @@ ${ia(o)}
             display: none;
           }
         }
-      `]}}globalThis.customElements.define(et.tag,et);/**
+      `]}};globalThis.customElements.define(Yt.tag,Yt);/**
+ * @license
+ * Copyright 2017 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */const Md={CHILD:2},Ed=o=>(...e)=>({_$litDirective$:o,values:e});let Dd=class{constructor(e){}get _$AU(){return this._$AM._$AU}_$AT(e,t,a){this._$Ct=e,this._$AM=t,this._$Ci=a}_$AS(e,t){return this.update(e,t)}update(e,t){return this.render(...t)}};/**
+ * @license
+ * Copyright 2020 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */const{I:Od}=Va,Vt=o=>o,Kt=()=>document.createComment(""),se=(o,e,t)=>{const a=o._$AA.parentNode,d=e===void 0?o._$AB:e._$AA;if(t===void 0){const i=a.insertBefore(Kt(),d),r=a.insertBefore(Kt(),d);t=new Od(i,r,o,o.options)}else{const i=t._$AB.nextSibling,r=t._$AM,s=r!==o;if(s){let l;t._$AQ?.(o),t._$AM=o,t._$AP!==void 0&&(l=o._$AU)!==r._$AU&&t._$AP(l)}if(i!==d||s){let l=t._$AA;for(;l!==i;){const p=Vt(l).nextSibling;Vt(a).insertBefore(l,d),l=p}}}return t},G=(o,e,t=o)=>(o._$AI(e,t),o),Pd={},Id=(o,e=Pd)=>o._$AH=e,Rd=o=>o._$AH,et=o=>{o._$AR(),o._$AA.remove()};/**
+ * @license
+ * Copyright 2017 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */const Jt=(o,e,t)=>{const a=new Map;for(let d=e;d<=t;d++)a.set(o[d],d);return a},Ae=Ed(class extends Dd{constructor(o){if(super(o),o.type!==Md.CHILD)throw Error("repeat() can only be used in text expressions")}dt(o,e,t){let a;t===void 0?t=e:e!==void 0&&(a=e);const d=[],i=[];let r=0;for(const s of o)d[r]=a?a(s,r):r,i[r]=t(s,r),r++;return{values:i,keys:d}}render(o,e,t){return this.dt(o,e,t).values}update(o,[e,t,a]){const d=Rd(o),{values:i,keys:r}=this.dt(e,t,a);if(!Array.isArray(d))return this.ut=r,i;const s=this.ut??=[],l=[];let p,n,c=0,f=d.length-1,h=0,u=i.length-1;for(;c<=f&&h<=u;)if(d[c]===null)c++;else if(d[f]===null)f--;else if(s[c]===r[h])l[h]=G(d[c],i[h]),c++,h++;else if(s[f]===r[u])l[u]=G(d[f],i[u]),f--,u--;else if(s[c]===r[u])l[u]=G(d[c],i[u]),se(o,l[u+1],d[c]),c++,u--;else if(s[f]===r[h])l[h]=G(d[f],i[h]),se(o,d[c],d[f]),f--,h++;else if(p===void 0&&(p=Jt(r,h,u),n=Jt(s,c,f)),p.has(s[c]))if(p.has(s[f])){const g=n.get(r[h]),y=g!==void 0?d[g]:null;if(y===null){const _=se(o,d[c]);G(_,i[h]),l[h]=_}else l[h]=G(y,i[h]),se(o,d[c],y),d[g]=null;h++}else et(d[f]),f--;else et(d[c]),c++;for(;h<=u;){const g=se(o,l[u+1]);G(g,i[h]),l[h++]=g}for(;c<=f;){const g=d[c++];g!==null&&et(g)}return this.ut=r,Id(o,l),H}});/**
+ * Copyright 2026 The Pennsylvania State University
+ * @license Apache-2.0, see LICENSE for full text.
+ *
+ * One place for every setting a browser remembers (haxtheweb/issues#3454).
+ *
+ * Settings live in the user-scaffold learner profile, in
+ * `profile.preferences` inside long-term memory (localStorage key
+ * `user-scaffold-ltMemory`). When the user-scaffold element is on the page
+ * every read and write goes through it, so its in-memory copy never writes a
+ * stale profile over a change; without it, this module reads and writes the
+ * same storage itself. Either way it is synchronous, so first paint can read
+ * a setting.
+ *
+ * HAX_PREFERENCES names every setting and the old localStorage keys it
+ * replaces. The first time a setting is read on a page its old key's value
+ * is copied in (when the profile has none yet) and the old key removed, so
+ * nobody loses a choice and nothing is left behind.
+ *
+ * Every change is announced on globalThis as `hax-preference-changed`
+ * (detail: { key, value, source }), also when another tab changed it
+ * (source "storage") or it was cleared (value undefined, source "clear"),
+ * so one setting is read the same everywhere it overlaps.
+ *
+ * Kept elsewhere on purpose: the sign-in token, learner progress and
+ * checklist ticks (they clear with My learning), wizard state and editor
+ * data. `yarn lint:rules` (preference-keys) stops new code from adding its
+ * own localStorage key for a preference.
+ */const tt="user-scaffold-ltMemory",at=1,Nd="hax-preference-changed",Te="profile",Bd="media.transcriptPlacement",z=o=>({key:o,read:e=>JSON.parse(e)}),U=o=>({key:o,read:e=>e||void 0}),Ce=o=>({key:o,read:e=>e==="1"}),Hd=o=>({key:o,read:e=>e==="true"}),Le=(o,e)=>({key:o,read:t=>e[JSON.parse(t)]}),ne=(o,e=t=>t)=>({profile:o,read:e}),qd=(o,e)=>({match:t=>t.indexOf(o)===0?t.slice(o.length):null,entry:t=>o+t,read:e}),M={type:"boolean"},dt={type:"string",pattern:"^[a-z0-9][a-z0-9-]*$",maxLength:64},T=(...o)=>({type:"string",enum:o}),ce=o=>({type:"object",additionalProperties:o,maxProperties:200}),pe={"hax.darkMode":{group:"display",sync:"person",default:null,schema:M,preferLegacy:!0,legacy:[z("app-hax-darkMode"),ne("darkMode")]},"hax.sound":{group:"display",sync:"person",default:null,schema:M,preferLegacy:!0,legacy:[z("app-hax-soundStatus"),ne("soundStatus"),Hd("awesome-explosion-sound-enabled")]},"hax.travelerEra":{group:"display",sync:"person",default:"now",schema:dt,legacy:[U("hax-future-traveler-era")]},"reading.size":{group:"reading",sync:"person",default:1,schema:{type:"integer",minimum:0,maximum:3},legacy:[{key:"haxcms-userPref-fontSize",read:o=>Math.min(3,JSON.parse(o))},{key:"haxcms-bootstrap-userPref-fontSize",read:o=>Math.min(3,JSON.parse(o))}]},"reading.font":{group:"reading",sync:"person",default:"",schema:T("","serif","sans"),legacy:[Le("haxcms-userPref-fontFamily",["serif","sans"]),Le("haxcms-bootstrap-userPref-fontFamily",["sans","sans"])]},"reading.width":{group:"reading",sync:"person",default:"medium",schema:T("narrow","medium","wide")},"reading.spacing":{group:"reading",sync:"person",default:"normal",schema:T("normal","relaxed")},"reading.page":{group:"reading",sync:"person",default:"light",schema:T("light","paper","sepia"),legacy:[Le("haxcms-userPref-colorTheme",["light","sepia",void 0]),Le("haxcms-bootstrap-userPref-colorTheme",["light",void 0,void 0])]},"reading.dim":{group:"reading",sync:"person",default:0,schema:{type:"number",minimum:0,maximum:1}},"reading.texture":{group:"reading",sync:"person",default:!1,schema:M},"reading.textureStrength":{group:"reading",sync:"person",default:1,schema:{type:"number",minimum:.25,maximum:1.5}},"media.audioDescription":{group:"media",sync:"person",default:null,schema:M,legacy:[ne("audioDescription",o=>o&&typeof o=="object"?Object.values(o).some(e=>e===!0):o===!0),{prefix:"video-player-ad-",read:o=>o.some(e=>e==="true")}]},[Bd]:{group:"media",sync:"person",default:null,schema:{type:"object",properties:{layout:T("side","below","hidden"),side:T("left","right")},required:["layout"],additionalProperties:!1},legacy:[z("a11y-media-transcript-layout"),ne("a11y-media-transcript-layout"),{key:"slide-deck-narration",keep:!0,read:o=>{const e=JSON.parse(o);return e&&e.layout?{layout:e.layout,side:e.side==="left"?"left":"right"}:void 0}}]},"slide-deck.narrationSpeed":{group:"media",sync:"person",default:1,schema:{type:"number",minimum:.25,maximum:4},legacy:[{key:"slide-deck-narration",read:o=>{const e=Number((JSON.parse(o)||{}).speed);return e>0&&e!==1?e:void 0}}]},"retro-tv.power":{group:"media",sync:"device",default:null,schema:ce(T("on","off")),map:!0,entries:{match:()=>null,entry:o=>o,read:o=>o}},"hax-tray.align":{group:"editor",sync:"person",default:null,schema:T("left","right"),legacy:[z("hax-tray-elementAlign")]},"hax-body.blockBarMore":{group:"editor",sync:"person",default:!1,schema:M,legacy:[Ce("hax-block-bar-more")]},"hax-view-source.format":{group:"editor",sync:"person",default:"html",schema:T("html","markdown"),legacy:[U("hax-view-source-format")]},"admin.listDensity":{group:"layout",sync:"person",default:"default",schema:T("compact","default","roomy"),legacy:[U("outline-designer-density"),U("haxcms-site-reports-density")]},"admin.railCollapsed":{group:"layout",sync:"device",default:!1,schema:M,legacy:[Ce("haxcms-system-settings-rail-collapsed"),Ce("haxcms-site-admin-rail-collapsed")]},"haxcms-site-admin.railGroupsOpen":{group:"layout",sync:"device",default:null,schema:{type:"array",items:dt,maxItems:50},legacy:[z("haxcms-site-admin-rail-open")]},"haxcms-mobile-menu.open":{group:"layout",sync:"device",default:null,schema:M,legacy:[z("hax-mobile-menu-menuOpen")]},"hax-app-installer.tvMinimized":{group:"layout",sync:"device",default:null,schema:M,legacy:[Ce("hax-app-installer-tv-min")]},"hax-app-installer.kit":{group:"layout",sync:"person",default:null,schema:T("helmet","goggle","bulb"),legacy:[U("hax-app-installer-kit")]},"ecosystem-web.layout":{group:"layout",sync:"device",default:"side",schema:T("side","below"),legacy:[U("ecosystem-web-layout")]},"goggles.developerMode":{group:"goggles",sync:"person",default:!1,schema:M,legacy:[z("haxcms-developer-mode")]},"goggles.lens":{group:"goggles",sync:"person",default:null,schema:{type:"object",properties:{lens:dt,person:{type:["string","null"],maxLength:64}},required:["lens"],additionalProperties:!1},legacy:[z("haxcms-goggles-lens")]},"goggles.language":{group:"goggles",sync:"person",default:null,schema:{type:"string",pattern:"^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$"},legacy:[z("haxcms-goggles-translate-lang")]},"goggles.panels":{group:"goggles",sync:"device",default:null,schema:ce({type:["object","null"],properties:{x:{type:"number"},y:{type:"number"}},additionalProperties:!1}),map:!0,entries:{match:o=>{const e=/^(ecosystem-connect|site-lost-page-lens|haxcms-goggles-[a-z0-9-]+)-place$/.exec(o);return e?e[1]:null},entry:o=>o+"-place",read:o=>JSON.parse(o)}},"rpg-character.avatars":{group:"people",sync:"device",default:null,schema:ce({type:"string",maxLength:200}),map:!0,entries:qd("rpg-character-avatar:",o=>o||void 0)},"app-hax.gettingStarted":{group:"seen",sync:"device",default:null,schema:ce(T("done","skipped")),legacy:[ne("gettingStarted")]},"page-break.pageDetailsIntro":{group:"seen",sync:"person",default:!1,schema:M,legacy:[{key:"haxcms-page-details-intro",read:o=>o==="seen"}]},"haxcms-system-settings.versionSeen":{group:"seen",sync:"person",default:null,schema:{type:"string",maxLength:64},legacy:[U("haxcms-system-settings-last-version")]},"hax.consent":{group:"privacy",sync:"device",default:null,schema:ce(T("allow","deny")),legacy:[z("hax-consent")]}},Fd=o=>o===null?"null":Array.isArray(o)?"array":Number.isInteger(o)?"integer":typeof o;function W(o,e){if(!e||typeof e!="object")return!0;const t=Fd(o);if(e.type&&(![].concat(e.type).some(i=>i===t||i==="number"&&t==="integer")||t==="number"&&!Number.isFinite(o))||e.enum&&!e.enum.some(a=>X(a,o))||(t==="number"||t==="integer")&&(e.minimum!==void 0&&o<e.minimum||e.maximum!==void 0&&o>e.maximum)||t==="string"&&(e.maxLength!==void 0&&o.length>e.maxLength||e.pattern&&!new RegExp(e.pattern).test(o))||t==="array"&&(e.maxItems!==void 0&&o.length>e.maxItems||e.items&&!o.every(a=>W(a,e.items))))return!1;if(t==="object"){const a=Object.keys(o),d=e.properties||{};if(e.maxProperties!==void 0&&a.length>e.maxProperties||(e.required||[]).some(i=>!(i in o)))return!1;for(const i of a)if(d[i]){if(!W(o[i],d[i]))return!1}else{if(e.additionalProperties===!1)return!1;if(e.additionalProperties&&!W(o[i],e.additionalProperties))return!1}}return!0}function jd(o,e){const t=pe[o];return!!t&&(e===void 0||W(e,t.schema))}function ot(){try{return globalThis.localStorage||null}catch{return null}}function Zt(){const o=globalThis.UserScaffold,e=o&&o.instance;return e&&typeof e.readProfile=="function"&&typeof e.writePreference=="function"?e:null}const J=o=>o==null||typeof o!="object"?o:JSON.parse(JSON.stringify(o)),X=(o,e)=>JSON.stringify(o)===JSON.stringify(e);let it=null,ze={};function Qt(){const o=ot();let e=null;try{e=o?o.getItem(tt):null}catch{e=null}if(e!==it){it=e;try{const t=e?JSON.parse(e):{};ze=t&&typeof t=="object"?t:{}}catch{ze={}}}return ze}function Gd(o){const e=ot();if(!e)return!1;try{const t=JSON.stringify(o);return e.setItem(tt,t),it=t,ze=o,!0}catch{return!1}}function Ud(){return{v:at,preferences:{},session:{},sites:{},migrations:{readingProgress:new Date().toISOString()}}}function Me(){const o=Zt();if(o)try{const t=o.readProfile();return t&&t.preferences||{}}catch{return{}}const e=Qt()[Te];return e&&e.v===at&&e.preferences?J(e.preferences):{}}function rt(o,e){const t=Zt();if(t){const i=Me()[o];return X(i,e)?!1:(e===void 0?typeof t.deletePreference=="function"?t.deletePreference(o):t.writePreference(o,void 0):t.writePreference(o,J(e)),!0)}const a=J(Qt())||{};let d=a[Te];if(!d||typeof d!="object"||d.v!==at){if(e===void 0)return!1;d=a[Te]=Ud()}return d.preferences=d.preferences||{},X(d.preferences[o],e)?!1:(e===void 0?delete d.preferences[o]:d.preferences[o]=J(e),Gd(a),!0)}function ea(o,e,t){try{globalThis.dispatchEvent(new CustomEvent(Nd,{detail:{key:o,value:J(e),source:t}}))}catch{}}function Wd(o,e){try{o.removeItem(e)}catch{}}function ta(o){const e=[];try{for(let t=0;t<o.length;t++){const a=o.key(t);a&&e.push(a)}}catch{}return e}const Ee=new Set;function Xd(o,e,t){const a=pe[e],d={changed:!1,remove:[],drop:[]};if(!a||!t)return d;const i=s=>{try{return t.getItem(s)}catch{return null}};if(a.map&&a.entries){const s=ta(t).map(l=>[l,a.entries.match(l)]).filter(([,l])=>l);if(s.length){const l={...o[e]&&typeof o[e]=="object"?o[e]:{}};s.forEach(([p,n])=>{if(!(n in l))try{const c=a.entries.read(i(p)),f=!a.schema||!a.schema.additionalProperties||W(c,a.schema.additionalProperties);c!==void 0&&f&&(l[n]=c,d.changed=!0)}catch{}d.remove.push(p)}),d.changed&&(o[e]=l)}return d}let r=!1;return(a.legacy||[]).forEach(s=>{let l=null;if(s.profile){if(!(s.profile in o)||s.profile===e)return;l=o[s.profile],delete o[s.profile],d.drop.push(s.profile)}else if(s.prefix){const n=ta(t).filter(c=>c.indexOf(s.prefix)===0);if(!n.length)return;l=n.map(i),d.remove.push(...n)}else{if(l=i(s.key),l===null)return;s.keep||d.remove.push(s.key)}if((!(e in o&&o[e]!==void 0)||a.preferLegacy)&&!r){r=!0;try{const n=s.read(l);n!==void 0&&W(n,a.schema)&&!X(o[e],n)&&!X(n,a.default)&&(o[e]=n,d.changed=!0)}catch{}}}),d}function aa(o){const e=ot(),t=pe[o];if(!e||!t||!t.legacy&&!t.entries)return;if(t.map){if(Ee.has(o))return;Ee.add(o)}else{const s=t.legacy.some(n=>n.prefix)&&!Ee.has(o);Ee.add(o);let l=null;if(!(s||t.legacy.some(n=>{if(n.profile)return l=l||Me(),n.profile in l;if(n.prefix)return!1;try{return e.getItem(n.key)!==null}catch{return!1}})))return}const a=Me(),{changed:d,remove:i,drop:r}=Xd(a,o,e);d&&rt(o,a[o]),r.forEach(s=>rt(s,void 0)),i.forEach(s=>Wd(e,s))}function Yd(o,e=null){aa(o);const t=Me();if(!(o in t)||t[o]===void 0)return e;const a=pe[o];return a&&!W(t[o],a.schema)?e:J(t[o])}function Vd(o,e){const t=pe[o];let a=e===null?void 0:e;return t?(a!==void 0&&X(a,t.default)&&(a=void 0),jd(o,a)?(aa(o),rt(o,a)&&ea(o,a,"write"),!0):(globalThis.console?.warn?.(`writePreference: value for "${o}" does not fit its schema`),!1)):(globalThis.console?.warn?.(`writePreference: "${o}" is not registered (registerPreference)`),!1)}function da(o){try{const e=o?JSON.parse(o):{},t=e&&e[Te];return t&&t.preferences||{}}catch{return{}}}globalThis.addEventListener&&!globalThis.__haxPreferencesStorage&&(globalThis.__haxPreferencesStorage=!0,globalThis.addEventListener("storage",o=>{if(!o||o.key!==tt)return;const e=da(o.oldValue),t=da(o.newValue);Promise.resolve().then(()=>new Set([...Object.keys(e),...Object.keys(t)]).forEach(a=>{X(e[a],t[a])||ea(a,t[a],"storage")}))}));/**
  * Copyright 2020 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
- */class M extends y{static get ssrStyles(){return[h`
+ */const Kd=function(o){return class extends o{static get styles(){return[super.styles||[],x`
+          :host {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            vertical-align: middle;
+            height: var(--simple-icon-height, 24px);
+            width: var(--simple-icon-width, 24px);
+            color: var(--simple-icon-color, currentColor);
+          }
+          /* icons are drawn the same in every direction on purpose: most
+             glyphs (media controls, checkmarks, logos, clocks) must not
+             mirror. An element whose arrow means "next in reading order"
+             flips that icon itself, for example
+             :host(:dir(rtl)) simple-icon-lite[icon="arrow-forward"] with
+             transform: scaleX(-1) */
+          :host([dir="rtl"]) svg {
+            direction: rtl;
+          }
+          :host([hidden]) {
+            display: none;
+          }
+          #svg-polyfill {
+            background-color: var(--simple-icon-color, currentColor);
+            height: var(--simple-icon-height, 24px);
+            width: var(--simple-icon-width, 24px);
+          }
+          svg {
+            height: var(--simple-icon-height, 24px);
+            width: var(--simple-icon-width, 24px);
+            max-height: var(--simple-icon-height, 24px);
+            max-width: var(--simple-icon-width, 24px);
+            filter: var(--simple-icon-color, initial);
+            pointer-events: none;
+          }
+          feFlood {
+            flood-color: var(--simple-icon-color, currentColor);
+          }
+        `]}render(){return this.useSafariPolyfill?m`
+            <div
+              id="svg-polyfill"
+              style="mask:${this.safariMask};-webkit-mask:${this.safariMask}"
+            ></div>
+          `:v`
+        <svg xmlns="http://www.w3.org/2000/svg" part="simple-icon-svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet">
+          <filter
+            color-interpolation-filters="sRGB"
+            x="0"
+            y="0"
+            height="24px"
+            width="24px"
+          >
+            ${this.feFlood}
+            <feComposite operator="in" in="COLOR" in2="SourceAlpha" />
+          </filter>
+          <image
+            xlink:href=""
+            href="${this.src||""}"
+            width="24px"
+            height="24px"
+            focusable="false"
+            preserveAspectRatio="xMidYMid meet"
+          ></image>
+        </svg>
+      `}get feFlood(){return this.noColorize?"":v`<feFlood result="COLOR"/>`}static get properties(){return{...super.properties,dir:{type:String,reflect:!0},src:{type:String},noColorize:{type:Boolean,attribute:"no-colorize"},icon:{type:String,attribute:"icon",reflect:!0},motion:{type:String,reflect:!0},motionActive:{type:Boolean,attribute:"motion-active",reflect:!0}}}constructor(){super(),this.noColorize=!1,this.dir=this.documentDir}get documentDir(){return globalThis.document&&globalThis.document.body&&(globalThis.document.body.getAttribute("xml:dir")||globalThis.document.body.getAttribute("dir")||globalThis.document.documentElement.getAttribute("xml:dir")||globalThis.document.documentElement.getAttribute("dir"))||"ltr"}get useSafariPolyfill(){let e=globalThis.navigator&&globalThis.navigator.userAgent;return e&&e.indexOf("Safari")>-1&&e.indexOf("Chrome")===-1&&e.indexOf("Chromium")===-1&&e.indexOf("Edg")===-1}get safariMask(){return this.src&&this.useSafariPolyfill?`url("${String(this.src).replace(/["\\\n\r]/g,e=>e===`
+`?"\\a ":e==="\r"?"\\d ":"\\"+e)}") no-repeat center / contain`:""}willUpdate(e){if(super.willUpdate&&super.willUpdate(e),e.has("icon")&&this.icon){const t=L.getIcon(this.icon,this);t&&(this.src=t)}}firstUpdated(e){if(super.firstUpdated&&super.firstUpdated(e),this.useSafariPolyfill)return;const t="f-"+Math.random().toString().slice(2,10);this.shadowRoot.querySelector("image").style.filter=`url(#${t})`,this.shadowRoot.querySelector("filter").setAttribute("id",t)}__adoptMotion(){const e=globalThis.DDDMotion;return e&&typeof e.adoptHost=="function"?(this.__stopWaitingForMotion(),e.adoptHost(this.shadowRoot)):(this.__onMotionReady||(this.__onMotionReady=()=>{this.__adoptMotion()},globalThis.addEventListener("ddd-motion-ready",this.__onMotionReady)),!1)}__stopWaitingForMotion(){this.__onMotionReady&&(globalThis.removeEventListener("ddd-motion-ready",this.__onMotionReady),this.__onMotionReady=null)}connectedCallback(){super.connectedCallback&&super.connectedCallback(),this.__onAliases||(this.__onAliases=()=>{this.icon&&this.setSrcByIcon(this)}),globalThis.addEventListener("simple-iconset-aliases",this.__onAliases),this.hasUpdated&&this.icon&&!this.src&&this.setSrcByIcon(this),this.hasUpdated&&this.motion&&this.__adoptMotion()}disconnectedCallback(){this.__stopWaitingForMotion(),this.__onAliases&&globalThis.removeEventListener("simple-iconset-aliases",this.__onAliases),L&&L.cancelHydration&&L.cancelHydration(this),super.disconnectedCallback&&super.disconnectedCallback()}setSrcByIcon(e){return this.src=L.getIcon(this.icon,e),this.src}updated(e){super.updated&&super.updated(e),e.has("motion")&&this.motion&&this.__adoptMotion(),e.forEach((t,a)=>{a==="icon"&&(this[a]?Promise.resolve().then(()=>{this.setSrcByIcon(this)}):Promise.resolve().then(()=>{this.src=null})),a==="src"&&this[a]&&!this.useSafariPolyfill&&this.shadowRoot.querySelector("image").setAttribute("xlink:href",`${this[a]}`)})}}};class oa extends Kd(A){static get tag(){return"simple-icon-lite"}}globalThis.customElements.define(oa.tag,oa);/**
+ * Copyright 2026 The Pennsylvania State University
+ * @license Apache-2.0, see LICENSE for full text.
+ *//**
+ * Copyright 2026 haxtheweb
+ * @license Apache-2.0, see LICENSE for full text.
+ *
+ * DDD block anatomy: the shared frame and block header used by
+ * instructional and content blocks (quizzes, notes, players, embeds,
+ * references). One stylesheet and one header helper so every block looks
+ * and reads the same; Lit adopts the same CSSStyleSheet into every shadow
+ * root, so it is parsed and held in memory once however many blocks are on
+ * the page.
+ *
+ * This file is standalone on purpose: it adds no exports to d-d-d.js or
+ * DDDStyles.js, so nothing that imports those today changes. Import it
+ * directly:
+ *
+ *   import {
+ *     DDDBlockStyles,
+ *     renderDDDBlockHeader,
+ *   } from "@haxtheweb/d-d-d/lib/DDDBlock.js";
+ *
+ *   static get styles() { return [super.styles, DDDBlockStyles, css`...`]; }
+ *
+ *   render() {
+ *     return html`<div class="ddd-block" role="group" aria-labelledby="hdr">
+ *       ${renderDDDBlockHeader({
+ *         id: "hdr",
+ *         icon: "av:play-arrow",
+ *         label: "Video · interactive",
+ *         title: this.mediaTitle,
+ *         actions: html`<button class="ddd-block-action" ...>...</button>`,
+ *       })}
+ *       <div class="ddd-block-body">...</div>
+ *     </div>`;
+ *   }
+ *
+ * CSS parts: the header is "block-header" (plus o.part), its chip
+ * "block-chip" and its label / title column "block-text".
+ *
+ * Parts (see the anatomy): .ddd-block (frame), .ddd-block-header,
+ * .ddd-block-chip, .ddd-block-text, .ddd-block-label, .ddd-block-title,
+ * .ddd-block-actions, .ddd-block-action (round 40px icon button or link),
+ * .ddd-block-body, .ddd-block-footer.
+ *
+ * Custom properties: --ddd-block-background (frame surface, transparent by
+ * default so the block sits on the page colour), --ddd-block-chip-background,
+ * --ddd-block-chip-color, --ddd-block-accent (optional top rule colour, shown with data-block-accent on the frame; not data-accent, which DDD already styles).
+ *
+ * Completion (haxtheweb/issues#3267): a block whose activity is done shows
+ * it on its own header chip. Pass done (and doneLabel, spoken and shown on
+ * hover) to renderDDDBlockHeader / renderDDDBlockChip and the chip swaps its
+ * icon for a check box (data-done). The first time the learner finishes it
+ * (never on a revisit, a reload or a wrong answer), call
+ * celebrateDDDCompletion(chip) after the update: a short burst of sparks
+ * radiates from the chip and its icon pops in. With reduced motion nothing
+ * moves; the chip simply shows its done state. DDDCompletionTracker decides
+ * "first time" for values watched over time (a page percent), and
+ * DDDCompletionStyles carries the burst for surfaces that are not blocks
+ * (DDDBlockStyles already includes it).
+ *
+ *   renderDDDBlockHeader({ icon: "av:play-arrow", label, title,
+ *     done: this.watched, doneLabel: this.t.watched });
+ *   // when the learner just finished it
+ *   await this.updateComplete;
+ *   celebrateDDDCompletion(this.shadowRoot.querySelector(".ddd-block-chip"));
+ */const Jd=x`
+  .ddd-burst {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .ddd-burst-spark {
+    --ddd-burst-angle: 0deg;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--ddd-spacing-1);
+    height: var(--ddd-spacing-1);
+    margin: calc(var(--ddd-spacing-1) / -2) 0 0 calc(var(--ddd-spacing-1) / -2);
+    border-radius: var(--ddd-radius-circle);
+    background-color: var(
+      --ddd-component-burst-color,
+      light-dark(
+        var(--ddd-theme-default-skyBlue),
+        var(--ddd-theme-default-keystoneYellow)
+      )
+    );
+    opacity: 0;
+    transform: rotate(var(--ddd-burst-angle));
+  }
+  .ddd-burst-spark:nth-child(2) {
+    --ddd-burst-angle: 45deg;
+  }
+  .ddd-burst-spark:nth-child(3) {
+    --ddd-burst-angle: 90deg;
+  }
+  .ddd-burst-spark:nth-child(4) {
+    --ddd-burst-angle: 135deg;
+  }
+  .ddd-burst-spark:nth-child(5) {
+    --ddd-burst-angle: 180deg;
+  }
+  .ddd-burst-spark:nth-child(6) {
+    --ddd-burst-angle: 225deg;
+  }
+  .ddd-burst-spark:nth-child(7) {
+    --ddd-burst-angle: 270deg;
+  }
+  .ddd-burst-spark:nth-child(8) {
+    --ddd-burst-angle: 315deg;
+  }
+  [data-ddd-celebrate] .ddd-burst-spark {
+    animation: ddd-burst-spark var(--ddd-duration-slow, 600ms)
+      var(--ddd-timing-enter, ease-out) 1;
+  }
+  [data-ddd-celebrate] > simple-icon-lite,
+  [data-ddd-celebrate] .ddd-burst-pop {
+    animation: ddd-burst-pop var(--ddd-duration-normal, 300ms)
+      var(--ddd-timing-enter, ease-out) 1;
+  }
+  @keyframes ddd-burst-spark {
+    0% {
+      opacity: 1;
+      transform: rotate(var(--ddd-burst-angle)) translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: rotate(var(--ddd-burst-angle))
+        translateY(calc(-1 * var(--ddd-spacing-6)));
+    }
+  }
+  @keyframes ddd-burst-pop {
+    0% {
+      transform: scale(0.4);
+    }
+    70% {
+      transform: scale(1.15);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-ddd-celebrate] .ddd-burst-spark,
+    [data-ddd-celebrate] > simple-icon-lite,
+    [data-ddd-celebrate] .ddd-burst-pop {
+      animation: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .ddd-burst-spark {
+      background-color: Highlight;
+    }
+  }
+`;x`
+  ${Jd}
+  .ddd-block {
+    box-sizing: border-box;
+    border: var(--ddd-border-xs);
+    border-color: light-dark(
+      var(--ddd-theme-default-limestoneLight),
+      var(--ddd-theme-default-slateGray)
+    );
+    border-radius: var(--ddd-radius-md);
+    background-color: var(--ddd-block-background, transparent);
+    font-family: var(--ddd-font-primary);
+    overflow: clip;
+  }
+  .ddd-block[data-block-accent] {
+    border-top: var(--ddd-border-size-md) solid
+      var(
+        --ddd-block-accent,
+        var(--ddd-palette-chip, var(--ddd-theme-default-beaverBlue))
+      );
+  }
+  .ddd-block-header {
+    display: flex;
+    align-items: center;
+    gap: var(--ddd-spacing-3);
+    padding-block: var(--ddd-spacing-2);
+    /* the end padding can be widened by a container that lays controls
+       over the header, such as the pager of stop-note-group */
+    padding-inline: var(--ddd-surface-padding, var(--ddd-spacing-4))
+      var(--ddd-block-header-end, var(--ddd-spacing-2));
+    min-height: var(--ddd-control-height-sm);
+    border-bottom: var(--ddd-border-xs);
+    border-color: light-dark(
+      var(--ddd-theme-default-limestoneLight),
+      var(--ddd-theme-default-slateGray)
+    );
+  }
+  .ddd-block-header:last-child {
+    border-bottom: none;
+  }
+  .ddd-block-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: var(--ddd-icon-xs);
+    height: var(--ddd-icon-xs);
+    border-radius: var(--ddd-radius-circle);
+    /* an element's own chip colour wins, then the palette chip
+       (data-palette), then the DDD default */
+    background-color: var(
+      --ddd-block-chip-background,
+      var(
+        --ddd-palette-chip,
+        light-dark(
+          var(--ddd-theme-default-beaverBlue),
+          var(--ddd-theme-default-skyBlue)
+        )
+      )
+    );
+    color: var(
+      --ddd-block-chip-color,
+      var(
+        --ddd-palette-chip-ink,
+        light-dark(
+          var(--ddd-theme-default-white),
+          var(--ddd-theme-default-potentialMidnight)
+        )
+      )
+    );
+    --simple-icon-color: currentColor;
+    --simple-icon-width: var(--ddd-icon-3xs);
+    --simple-icon-height: var(--ddd-icon-3xs);
+  }
+  .ddd-block-chip-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (forced-colors: active) {
+    .ddd-block-chip[data-done] {
+      background-color: CanvasText;
+      color: Canvas;
+    }
+  }
+  .ddd-block-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .ddd-block-label {
+    font-family: var(--ddd-font-navigation);
+    font-size: var(--ddd-font-size-4xs);
+    font-weight: var(--ddd-font-weight-medium);
+    letter-spacing: var(--ddd-label-letter-spacing, 0.06em);
+    text-transform: uppercase;
+    line-height: var(--ddd-lh-120);
+    /* a long (translated) word breaks instead of spilling under the actions */
+    overflow-wrap: anywhere;
+    color: light-dark(
+      var(--ddd-theme-default-slateGray),
+      var(--ddd-theme-default-limestoneLight)
+    );
+  }
+  :host(:lang(ar)) .ddd-block-label,
+  :host(:lang(fa)) .ddd-block-label,
+  :host(:lang(he)) .ddd-block-label,
+  :host(:lang(ur)) .ddd-block-label {
+    letter-spacing: 0;
+  }
+  :host(:lang(zh)) .ddd-block-label,
+  :host(:lang(ja)) .ddd-block-label,
+  :host(:lang(ko)) .ddd-block-label {
+    letter-spacing: 0.02em;
+  }
+  .ddd-block-title {
+    margin: 0;
+    font-family: var(--ddd-font-heading, var(--ddd-font-primary));
+    font-size: var(--ddd-font-size-xs);
+    font-weight: var(--ddd-font-weight-bold);
+    line-height: var(--ddd-lh-120);
+    overflow-wrap: anywhere;
+    color: light-dark(
+      var(--ddd-theme-default-nittanyNavy),
+      var(--ddd-theme-default-white)
+    );
+  }
+  .ddd-block-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--ddd-spacing-1);
+    flex: none;
+  }
+  .ddd-block-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    box-sizing: border-box;
+    min-width: var(--ddd-control-height-sm);
+    height: var(--ddd-control-height-sm);
+    margin: 0;
+    padding: 0;
+    border: var(--ddd-border-xs);
+    border-color: light-dark(
+      var(--ddd-theme-default-limestoneLight),
+      var(--ddd-theme-default-slateGray)
+    );
+    border-radius: var(--ddd-radius-rounded);
+    background-color: transparent;
+    color: light-dark(
+      var(--ddd-theme-default-nittanyNavy),
+      var(--ddd-theme-default-linkLight)
+    );
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    --simple-icon-color: currentColor;
+    --simple-icon-width: var(--ddd-icon-3xs);
+    --simple-icon-height: var(--ddd-icon-3xs);
+  }
+  /* hover ring and the pressed fill take the palette accent
+     (data-palette) when there is one */
+  .ddd-block-action:hover {
+    border-color: var(
+      --ddd-palette-accent,
+      light-dark(
+        var(--ddd-theme-default-nittanyNavy),
+        var(--ddd-theme-default-linkLight)
+      )
+    );
+  }
+  .ddd-block-action:focus-visible {
+    outline: var(--ddd-focus-ring);
+    outline-offset: var(--ddd-focus-offset);
+  }
+  /* held down: a state layer of the action's own color (the DDD pressed
+     opacity, which design system bridges map) and a 1px drop, so a push
+     is confirmed before it is let go; never on a disabled action */
+  .ddd-block-action:active:not([disabled], [aria-disabled="true"]) {
+    transform: translateY(1px);
+    box-shadow: inset 0 0 0 999px
+      color-mix(
+        in srgb,
+        currentColor calc(var(--ddd-state-pressed-opacity, 0.12) * 100%),
+        transparent
+      );
+  }
+  .ddd-block-action[aria-pressed="true"],
+  .ddd-block-action[aria-expanded="true"] {
+    border-color: var(
+      --ddd-palette-accent,
+      light-dark(
+        var(--ddd-theme-default-nittanyNavy),
+        var(--ddd-theme-default-linkLight)
+      )
+    );
+    background-color: var(
+      --ddd-palette-accent,
+      light-dark(
+        var(--ddd-theme-default-nittanyNavy),
+        var(--ddd-theme-default-linkLight)
+      )
+    );
+    color: var(
+      --ddd-palette-accent-ink,
+      light-dark(
+        var(--ddd-theme-default-white),
+        var(--ddd-theme-default-potentialMidnight)
+      )
+    );
+  }
+  .ddd-block-action[disabled],
+  .ddd-block-action[aria-disabled="true"] {
+    border-style: dashed;
+    opacity: 0.6;
+    cursor: default;
+  }
+  .ddd-block-action[disabled]:hover,
+  .ddd-block-action[aria-disabled="true"]:hover {
+    border-color: light-dark(
+      var(--ddd-theme-default-limestoneLight),
+      var(--ddd-theme-default-slateGray)
+    );
+  }
+  .ddd-block-action.has-text {
+    padding-inline: var(--ddd-spacing-3);
+    gap: var(--ddd-spacing-1);
+    font-family: var(--ddd-font-navigation);
+    font-size: var(--ddd-font-size-4xs);
+  }
+  .ddd-block-body {
+    display: block;
+  }
+  .ddd-block-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ddd-spacing-3);
+    padding-block: var(--ddd-spacing-2);
+    padding-inline: var(--ddd-surface-padding, var(--ddd-spacing-4))
+      var(--ddd-spacing-2);
+    border-top: var(--ddd-border-xs);
+    border-color: light-dark(
+      var(--ddd-theme-default-limestoneLight),
+      var(--ddd-theme-default-slateGray)
+    );
+    font-size: var(--ddd-font-size-4xs);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ddd-block,
+    .ddd-block * {
+      transition: none;
+    }
+  }
+`;function Zd(o,e,t){let a=o?o.fullscreenElement:null;return!!(e&&a&&a===e)}/**
+ * Copyright 2021 The Pennsylvania State University
+ * @license Apache-2.0, see LICENSE for full text.
+ */globalThis.I18NManagerStore=globalThis.I18NManagerStore||{},globalThis.I18NManagerStore.requestAvailability=()=>(!globalThis.I18NManagerStore.instance&&globalThis.document&&(globalThis.document&&globalThis.document.body?(globalThis.I18NManagerStore.instance=globalThis.document.createElement("i18n-manager"),globalThis.document.body.appendChild(globalThis.I18NManagerStore.instance)):globalThis.I18NManagerStore.instance=new lt),globalThis.I18NManagerStore.instance);const Qd="en",eo="ltr";function to(o){const e=o&&o.manifest?o.manifest:{},t=o&&Array.isArray(o.languageSets)?o.languageSets:null;if(!t)return e;const a={};return Object.keys(e).forEach(d=>{const i=e[d];a[d]=typeof i=="number"?t[i]||[]:i}),a}class lt extends A{constructor(){super(),this.windowControllers=new AbortController,this.fetchTargets={},this.elements=[],this.locales=new Set([]),this.translationManifest=null,this.manifestLoaded=!1,this.manifestLoading=!1}get documentLang(){return globalThis.document.body.getAttribute("xml:lang")||globalThis.document.body.getAttribute("lang")||globalThis.document.documentElement.getAttribute("xml:lang")||globalThis.document.documentElement.getAttribute("lang")||globalThis.navigator.language||Qd}get documentDir(){return globalThis.document.body.getAttribute("xml:dir")||globalThis.document.body.getAttribute("dir")||globalThis.document.documentElement.getAttribute("xml:dir")||globalThis.document.documentElement.getAttribute("dir")||eo}connectedCallback(){super.connectedCallback(),this.__ready=!0,this.getAttribute("lang")||(this.lang=this.documentLang),this.getAttribute("dir")||(this.dir=this.documentDir),globalThis.addEventListener("i18n-manager-register-element",this.registerLocalizationEvent.bind(this),{signal:this.windowControllers.signal}),globalThis.addEventListener("languagechange",this.changeLanguageEvent.bind(this),{signal:this.windowControllers.signal});try{this._docObserver=new MutationObserver(t=>{let a=null,d=null;t.forEach(i=>{if(i.type==="attributes"){const r=i.attributeName;(r==="lang"||r==="xml:lang")&&(a=this.documentLang),(r==="dir"||r==="xml:dir")&&(d=this.documentDir)}}),a&&a!==this.lang&&(this.lang=a),d&&d!==this.dir&&(this.dir=d)});const e={attributes:!0,attributeFilter:["lang","xml:lang","dir","xml:dir"]};globalThis.document&&globalThis.document.documentElement&&this._docObserver.observe(globalThis.document.documentElement,e),globalThis.document&&globalThis.document.body&&this._docObserver.observe(globalThis.document.body,e)}catch(e){console.warn("i18n-manager: Failed to start document observer",e)}}disconnectedCallback(){if(this.windowControllers.abort(),this._docObserver){try{this._docObserver.disconnect()}catch{}this._docObserver=null}super.disconnectedCallback()}changeLanguageEvent(e){const t=e&&e.detail?e.detail:this.documentLang;t&&(this.lang=t)}registerLocalizationEvent(e){let t=this.detailNormalize(e.detail);t.namespace&&t.localesPath&&this.registerLocalization(t)}detailNormalize(e){if(!e.namespace&&e.context&&(e.namespace=e.context.tagName.toLowerCase()),!e.updateCallback&&e.context&&(e.context.requestUpdate?e.updateCallback="requestUpdate":e.context.render&&(e.updateCallback="render")),!e.localesPath&&e.basePath&&(e.localesPath=`${decodeURIComponent(e.basePath)}/../locales`),e.context&&e.namespace){if(e.context.t&&!e.context._t)e.context._t={...e.context.t};else if(e.context.t&&e.context._t)for(const a of Object.keys(e.context.t))a in e.context._t||(e.context._t[a]=e.context.t[a]);let t=this.elements.filter(a=>{if(a.namespace==e.namespace&&a.localesPath)return!0});t&&t.length&&t[0]&&(e.localesPath=t[0].localesPath,t[0].locales&&(e.locales=t[0].locales))}return e}registerLocalization(e){(!e.context&&this.elements.filter(t=>t.namespace===e.namespace).length===0||this.elements.filter(t=>t.context===e.context).length===0)&&(e=this.detailNormalize(e),this.elements.push(e),this.__registrationsSincePrune=(this.__registrationsSincePrune||0)+1,this.__registrationsSincePrune>=100&&(this.__registrationsSincePrune=0,this.pruneDisconnected()),e&&e.locales&&e.locales.forEach(this.locales.add,this.locales),this.lang&&this.__ready&&(e.locales&&e.locales.includes(this.lang)||!e.locales&&this.lang!=="en"&&!this.lang.startsWith("en-"))&&(clearTimeout(this._debounce),this._debounce=setTimeout(()=>{this.updateLanguage(this.lang)},0)))}deregisterLocalization(e){e&&(this.elements=this.elements.filter(t=>t.context!==e))}pruneDisconnected(){this.elements=this.elements.filter(e=>!(e.context&&e.context.__i18nMixinManaged===!0&&e.context.nodeType===1&&!e.context.isConnected))}async loadTranslationManifest(){if(this.manifestLoaded||this.manifestLoading)return this.translationManifest;this.manifestLoading=!0;try{const e=new URL("./lib/translation-manifest.json",import.meta.url).href,t=await fetch(e);if(t.ok){const a=await t.json();this.translationManifest=to(a),this.manifestLoaded=!0}else console.warn("Translation manifest not found, falling back to component locales"),this.translationManifest={},this.manifestLoaded=!0}catch(e){console.warn("Failed to load translation manifest:",e.message),this.translationManifest={},this.manifestLoaded=!0}finally{this.manifestLoading=!1}return this.translationManifest}hasTranslation(e,t){return!this.manifestLoaded||!this.translationManifest?!1:this.translationManifest[e]&&this.translationManifest[e].includes(t)}needsManifest(e){return e&&e!=="en"&&!e.startsWith("en-")}async _fetchJsonTarget(e){try{const t=await fetch(e);if(t&&t.ok&&t.json)return await t.json()}catch{}return!1}static get tag(){return"i18n-manager"}async loadNamespaceFile(e,t=this.lang){const a=t.split("-");let d=this.elements.filter(i=>i.namespace===e);if(d&&d.length>=1){const i=d[0];this.needsManifest(t)&&!this.manifestLoaded&&await this.loadTranslationManifest();const r=this.hasTranslation(e,t),s=this.hasTranslation(e,a[0]),l=i.locales&&i.locales.includes(t),p=i.locales&&i.locales.includes(a[0]),n=r||!this.manifestLoaded&&l,c=s||!this.manifestLoaded&&p,f=!i.locales,h=f&&this.needsManifest(t)&&(r||s||!this.manifestLoaded);if(!n&&!c&&!h)return{};let u="";return n||f&&r?u=`${i.localesPath}/${i.namespace}.${t}.json`:c||f&&s?u=`${i.localesPath}/${i.namespace}.${a[0]}.json`:f&&!this.manifestLoaded&&this.needsManifest(t)&&(u=`${i.localesPath}/${i.namespace}.${t}.json`),u==""?{}:(this.fetchTargets[u]||(this.fetchTargets[u]=await this._fetchJsonTarget(u)),this.fetchTargets[u])}}async updateLanguage(e){if(e){const t=e.split("-");this.needsManifest(e)&&!this.manifestLoaded&&await this.loadTranslationManifest();const a=this.elements.filter(i=>{try{const r=this.hasTranslation(i.namespace,e),s=this.hasTranslation(i.namespace,t[0]),l=i.locales&&i.locales.includes(e),p=i.locales&&i.locales.includes(t[0]),n=!i.locales&&(this.manifestLoaded&&(r||s)||!this.manifestLoaded&&this.needsManifest(e));return r||s||l||p||n}catch(r){console.error("i18n registration incorrect in:",i,r)}}),d=this.elements.filter(i=>{try{const r=this.hasTranslation(i.namespace,e),s=this.hasTranslation(i.namespace,t[0]),l=i.locales&&i.locales.includes(e),p=i.locales&&i.locales.includes(t[0]),n=!i.locales&&(this.manifestLoaded&&(r||s)||!this.manifestLoaded&&this.needsManifest(e));return!r&&!s&&!l&&!p&&!n}catch{return!0}});if(d.length!==0)for(let i in d){let r=d[i];r.context&&(r.context.t={...r.context._t},r.updateCallback&&r.context[r.updateCallback]())}for(let i in a){let r=a[i],s="";const l=this.hasTranslation(r.namespace,e),p=this.hasTranslation(r.namespace,t[0]),n=r.locales&&r.locales.includes(e),c=r.locales&&r.locales.includes(t[0]),f=!r.locales;if(l||n||f&&l?s=`${r.localesPath}/${r.namespace}.${e}.json`:p||c||f&&p?s=`${r.localesPath}/${r.namespace}.${t[0]}.json`:f&&!this.manifestLoaded&&this.needsManifest(e)&&(s=`${r.localesPath}/${r.namespace}.${e}.json`),!!s){if(this.fetchTargets[s]){if(r.context){let h=this.fetchTargets[s];if(h)for(let u in h)r.context.t[u]=h[u];r.context.t={...r.context.t},r.updateCallback&&r.context[r.updateCallback]()}}else if(this.fetchTargets[s]=await this._fetchJsonTarget(s),r.context){let h=this.fetchTargets[s];if(h)for(let u in h)r.context.t[u]=h[u];r.context.t={...r.context.t},r.updateCallback&&r.context&&r.context[r.updateCallback]()}}}}}static get observedAttributes(){return["lang","dir"]}attributeChangedCallback(e,t,a){(e==="lang"||e==="dir")&&this.dispatchEvent(new CustomEvent(`${e}-changed`,{detail:{value:a}})),e==="lang"&&a&&this.__ready&&this.updateLanguage(a)}get lang(){return this.getAttribute("lang")}set lang(e){e?this.setAttribute("lang",e):this.removeAttribute("lang")}get dir(){return this.getAttribute("dir")}set dir(e){e?this.setAttribute("dir",e):this.removeAttribute("dir")}}globalThis.customElements.define(lt.tag,lt);const D=globalThis.I18NManagerStore.requestAvailability();/**
+ * Copyright 2021 The Pennsylvania State University
+ * @license Apache-2.0, see LICENSE for full text.
+ */const ao=function(o){return class extends o{constructor(){super(),this.t||(this.t={})}connectedCallback(){if(super.connectedCallback&&super.connectedCallback(),this.__i18nDetail&&D&&!D.elements.some(e=>e.context===this)){const e=D.lang||"";this._t&&e!==this.__i18nLangAtDisconnect&&(e==="en"||e.startsWith("en-"))&&(this.t={...this._t}),D.registerLocalization(this.__i18nDetail)}}disconnectedCallback(){this.__i18nDetail&&D&&(this.__i18nLangAtDisconnect=D.lang,D.deregisterLocalization(this)),super.disconnectedCallback&&super.disconnectedCallback()}static get properties(){return{...super.properties,t:{type:Object}}}i18nDefault(e,t){return this.i18nBind(this,e,t)}i18nBind(e,t,a,d){this.__i18nBindings||(this.__i18nBindings=[]);const i=this._i18nValue(a);return e[t]=i,this.__i18nBindings.push({obj:e,field:t,key:a,value:i,onChange:d}),i}_i18nValue(e){const t=this.t||{};return typeof e=="function"?e(t):t[e]}_syncI18nBindings(){!this.__i18nBindings||this.__i18nBindings.length===0||(this.__i18nBindings=this.__i18nBindings.filter(e=>{if(e.obj[e.field]!==e.value)return!1;const t=this._i18nValue(e.key);return t!==void 0&&!this._i18nSame(t,e.value)&&(e.obj[e.field]=t,e.value=t,e.onChange&&e.onChange(e.obj)),!0}))}_i18nSame(e,t){if(e===t)return!0;const a=d=>d&&typeof d=="object"&&(Array.isArray(d)||Object.getPrototypeOf(d)===Object.prototype);if(a(e)&&a(t))try{return JSON.stringify(e)===JSON.stringify(t)}catch{return!1}return!1}attributeChangedCallback(e,t,a){super.attributeChangedCallback&&super.attributeChangedCallback(e,t,a),!(this.__i18nInUpdate||!this.__i18nBindings||!this.constructor.elementProperties)&&(this.__i18nBindings=this.__i18nBindings.filter(d=>{if(d.obj!==this)return!0;const i=this.constructor.elementProperties.get(d.field);return!i||i.attribute===!1?!0:(typeof i.attribute=="string"?i.attribute:String(d.field).toLowerCase())!==e}))}update(e){this.__i18nInUpdate=!0;try{super.update&&super.update(e)}finally{this.__i18nInUpdate=!1}}willUpdate(e){super.willUpdate&&super.willUpdate(e),e.has("t")&&this._syncI18nBindings()}registerLocalization(e){!e.namespace&&e.context&&e.context.tagName&&e.context.tagName&&(e.namespace=e.context.tagName.toLowerCase()),e.updateCallback||(e.context.requestUpdate?e.updateCallback="requestUpdate":e.context.render&&(e.updateCallback="render")),!e.localesPath&&e.basePath&&(e.localesPath=`${decodeURIComponent(e.basePath)}/../locales`),D&&(e.context===this&&!this.__i18nDetail&&(this.__i18nDetail=e,this.__i18nMixinManaged=!0),D.registerLocalization(e))}}};/**
+ * Copyright 2026 haxtheweb
+ * @license Apache-2.0, see LICENSE for full text.
+ */const ia={pughBlue:"#96bee6",beaverBlue:"#1e407c",nittanyNavy:"#001e44",slateGray:"#314d64",creekTeal:"#3ea39e",skyBlue:"#009cde",shrineTan:"#b88965",roarGolden:"#bf8226",original87Pink:"#bc204b",discoveryCoral:"#f2665e",wonderPurple:"#491d70",athertonViolet:"#ac8dce",inventOrange:"#e98300",keystoneYellow:"#ffd100",opportunityGreen:"#008755",futureLime:"#99cc00",forestGreen:"#4a7729",landgrantBrown:"#6a3028",limestoneGray:"#a2aaad",coalyGray:"#262626"},oo=["pop","wiggle","tilt","beat","lift","spin","nudge","strike","glow"],io={pulse:"beat"},ro={"((":"circle","{{":"hex","[[":"org","[(":"cyl","([":"pill","[":"box",">":"talk"},lo=["((","{{","[[","[(","([","[",">"],so=["))","}}","]]",")]","])","]"],no=["-.->","-->","---","--o","==>"],st=/^\w+$/;function ra(o){let e=String(o).trim();return e.startsWith('"')&&(e=e.slice(1)),e.endsWith('"')&&(e=e.slice(0,-1)),e.trim()}const co={"-->":"rel","==>":"pillar","-.->":"schema","--o":"org","---":"contrib"},la=["pillar","contrib","org","schema","rel"],po=[0,182,440,640,880],ho=[92,62,50,46,40],O=Math.PI*2,Z=o=>(o%=O,o<0?o+O:o),mo=(o,e)=>{const t=Z(o-e);return t>Math.PI?t-O:t};function sa(o){const e={};return(o||"").split(/\s+/).filter(Boolean).forEach(t=>{const a=t.indexOf("=");a<0?e[t]=!0:e[t.slice(0,a)]=t.slice(a+1)}),e}function fo(o){const e=[1,3,5].map(t=>parseInt(o.substr(t,2),16)/255).map(t=>t<=.03928?t/12.92:Math.pow((t+.055)/1.055,2.4));return .2126*e[0]+.7152*e[1]+.0722*e[2]}function uo(o){const e=fo(o);return(e+.05)/.05>=1.05/(e+.05)?"#000":"#fff"}function go(o){const e=[],t=new Map,a=[],d=[],i=[],r={};let s=null;return String(o||"").split(/\r?\n/).forEach((l,p)=>{const n=l.split(/\s/).filter(Boolean).join(" "),c=p+1;if(!n)return;if(n.startsWith("%%@")){const h=n.slice(3).trim().split(" ");if((h[0]==="group"||h[0]==="node")&&st.test(h[1]||""))i.push({t:h[0],id:h[1],a:sa(h.slice(2).join(" ")),ln:c});else if(h[0]==="layout"){const u=sa(h.slice(1).join(" "));u.rings&&(r.rings=String(u.rings).split(",").map(Number)),u.sizes&&(r.sizes=String(u.sizes).split(",").map(Number))}else h[0]!=="scene"&&d.push(`Line ${c}: unknown annotation "${h[0]}"`);return}if(n.startsWith("%%")||n.startsWith("flowchart")||n.startsWith("graph"))return;if(n.startsWith("subgraph ")){const h=n.slice(9),u=[h.indexOf(" "),h.indexOf("[")].filter(k=>k>=0),g=u.length?h.slice(0,Math.min(...u)):h,y=h.indexOf("["),_=h.lastIndexOf("]"),w=y>=0&&_>y?ra(h.slice(y+1,_)):"";if(st.test(g)){s={id:g,label:w||g,tier:2},e.push(s);return}}if(n==="end"){s=null;return}const f=n.match(/^\w+/);if(f){const h=f[0],u=n.slice(h.length).trim(),g=no.find(w=>u.startsWith(w));if(g){let w=u.slice(g.length).trim(),k="";if(w.startsWith("|")){const S=w.indexOf("|",1);S>0&&(k=w.slice(1,S).trim(),w=w.slice(S+1).trim())}if(st.test(w)){a.push({from:h,to:w,kind:co[g],label:k,ln:c});return}}const y=lo.find(w=>u.startsWith(w)),_=so.find(w=>u.endsWith(w));if(y&&_&&u.length>=y.length+_.length){if(t.has(h)){d.push(`Line ${c}: "${h}" is declared twice`);return}t.set(h,{id:h,label:ra(u.slice(y.length,u.length-_.length)),shape:ro[y],group:s,tier:2,color:ia.limestoneGray,motion:"pop"});return}}d.push(`Line ${c}: couldn't read "${n.slice(0,40)}"`)}),i.forEach(l=>{if(l.t==="group"){const n=e.find(c=>c.id===l.id);n?l.a.tier!=null&&(n.tier=+l.a.tier):d.push(`Line ${l.ln}: no subgraph "${l.id}"`);return}const p=t.get(l.id);if(!p){d.push(`Line ${l.ln}: no node "${l.id}"`);return}if(l.a.icon&&(p.icon=l.a.icon),l.a.image&&(p.image=l.a.image),l.a.motion&&(p.motion=io[l.a.motion]||l.a.motion),l.a.new&&(p.isNew=!0),l.a.mono&&(p.mono=String(l.a.mono).slice(0,5)),l.a.logo&&(p.logo=l.a.logo),l.a.web&&(p.web=l.a.web),l.a.portal&&(p.portal=l.a.portal===!0?!0:String(l.a.portal)),l.a.color){const n=ia[l.a.color]||(/^#[0-9a-f]{6}$/i.test(l.a.color)?l.a.color:null);n?(p.color=n,p.colorName=l.a.color):d.push(`Line ${l.ln}: unknown DDD color "${l.a.color}"`)}oo.indexOf(p.motion)<0&&d.push(`Line ${l.ln}: unknown motion "${p.motion}"`)}),t.forEach(l=>{l.tier=l.group?l.group.tier:2}),a.forEach(l=>[l.from,l.to].forEach(p=>{t.has(p)||d.push(`Line ${l.ln}: edge uses undeclared node "${p}"`)})),{groups:e,nodes:t,edges:a,errors:d,rings:r.rings,sizes:r.sizes}}function bo(o,e,t){o.D=e||{},o.meta=o.D.meta||{};const a=o.D.nodes||{};return Object.keys(a).forEach(d=>{o.nodes.has(d)||o.errors.push(`JSON: details for unknown node "${d}"`)}),o.nodes.forEach(d=>{if(d.doc=a[d.id]||{},!d.portal)return;const i=t?t(d.portal===!0?"main":d.portal):null,r=i&&i.nodes.get(d.id);if(!r){o.errors.push(`Portal "${d.id}" has no node in its home web`);return}["icon","image","mono","logo","color","colorName","motion","isNew","shape","web"].forEach(s=>{r[s]!=null&&!(s==="web"&&d.web)&&(d[s]=r[s])}),d.label===d.id&&(d.label=r.label),d.doc=Object.assign({},r.doc||{},d.doc)}),o.evidence=o.D.evidence||{},o.tours=(o.D.tours||[]).map(d=>({...d,scenes:(d.scenes||[]).map(i=>({caption:i.caption,ids:(i.nodes||[]).filter(r=>o.nodes.has(r))}))})),o.tours.length||(o.tours=[{id:"everyone",label:"Everyone",message:"",scenes:[{caption:"Everything at once.",ids:[]}]}]),o}function yo(o){const e=o.rings&&o.rings.length?o.rings:po,t=o.sizes&&o.sizes.length?o.sizes:ho;let a=0;o.nodes.forEach(h=>{a=Math.max(a,h.tier)});const d=2*((e[a]!=null?e[a]:e[e.length-1])+80),i=d/2,r=[[],[],[],[],[]];o.nodes.forEach(h=>r[Math.min(4,Math.max(0,h.tier))].push(h));const s=new Map;o.nodes.forEach(h=>s.set(h.id,[])),o.edges.forEach(h=>{s.has(h.from)&&s.has(h.to)&&(s.get(h.from).push(h.to),s.get(h.to).push(h.from))}),r[0].forEach((h,u)=>{h.x=i+(u-(r[0].length-1)/2)*118,h.y=i,h.a=null});let l=0,p=null;const n=[];r[2].forEach(h=>{p&&h.group!==p&&(l+=.7),n.push(l),l+=1,p=h.group}),l+=.7,r[2].forEach((h,u)=>{h.a=Z(-Math.PI/2+n[u]/l*O)}),[1,3,4].forEach(h=>r[h].forEach((u,g,y)=>{u.a=Z(-Math.PI/2+g/y.length*O)}));const c=(h,u)=>{r[h].forEach(k=>{let S=0,C=0;s.get(k.id).forEach(Y=>{const P=o.nodes.get(Y);if(P.a==null||P.tier>u)return;const ae=P.tier===2?1:P.tier===h?.5:.7;S+=Math.cos(P.a)*ae,C+=Math.sin(P.a)*ae}),k.want=S||C?Z(Math.atan2(C,S)):k.a});const g=r[h].slice().sort((k,S)=>k.want-S.want),y=g.length;if(!y)return;let _=0,w=1e9;for(let k=0;k<240;k++){const S=k/240*O/y;let C=0;g.forEach((Y,P)=>{const ae=mo(S+P/y*O,Y.want);C+=ae*ae}),C<w&&(w=C,_=S)}g.forEach((k,S)=>{k.a=Z(_+S/y*O)})},f=o.meta&&o.meta.timelineTier;if(f!=null){const h=r[f].slice().sort((g,y)=>(g.doc.year||9999)-(y.doc.year||9999)||g.label.localeCompare(y.label));h.forEach((g,y)=>{g.a=Z(-Math.PI/2+y/h.length*O)});const u=[1,2,3,4].filter(g=>g!==f&&r[g].length);for(let g=0;g<5;g++)u.forEach(y=>c(y,4))}else{for(let h=0;h<4;h++)c(1,3),c(3,3);for(let h=0;h<3;h++)c(4,4)}return[1,2,3,4].forEach(h=>r[h].forEach(u=>{const g=e[h]!=null?e[h]:e[e.length-1];u.x=i+g*Math.cos(u.a),u.y=i+g*Math.sin(u.a)})),{width:d,center:i,rings:e,sizes:t,neighbours:s}}function na(o,e,t){const a=o.nodes.get(e.from),d=o.nodes.get(e.to),i=(a.x+d.x)/2,r=(a.y+d.y)/2,s=d.x-a.x,l=d.y-a.y,p=Math.hypot(s,l)||1;let n,c;if(a.tier===d.tier&&a.tier>0){const f=t-i,h=t-r,u=Math.hypot(f,h)||1;n=i+f/u*p*.28,c=r+h/u*p*.28}else{const f=(a.a||0)>(d.a||0)?1:-1;n=i-l*.1*f,c=r+s*.1*f}return`M${a.x.toFixed(1)} ${a.y.toFixed(1)}Q${n.toFixed(1)} ${c.toFixed(1)} ${d.x.toFixed(1)} ${d.y.toFixed(1)}`}function vo(o,e){const t=[];let a="";return String(o||"").split(" ").forEach(d=>{(a+" "+d).trim().length>e&&a?(t.push(a),a=d):a=(a+" "+d).trim()}),t.push(a),t}function xo(o,e){return o.shape==="talk"?18:e===0?20:e===1||e===2?11:13}function nt(o,e,t,a,d){let i=1e9,r=1e9,s=-1e9,l=-1e9;if(e.forEach(n=>{const c=o.nodes.get(n);c&&(i=Math.min(i,c.x),r=Math.min(r,c.y),s=Math.max(s,c.x),l=Math.max(l,c.y))}),i>s)return{x:0,y:0,w:d};const p=Math.max(a||0,s-i+t*2,l-r+t*2);return{x:(i+s)/2-p/2,y:(r+l)/2-p/2+10,w:p}}function wo(o,e){const t=o.tours.find(a=>a.id===e)||o.tours[0];return t.scenes.map(a=>({caption:a.caption,ids:a.ids,label:t.label}))}function De(o,e){if(e<0||!o.length)return null;const t=o[Math.min(e,o.length-1)];return e>=o.length-1&&!t.ids.length?null:new Set(o.slice(0,e+1).flatMap(a=>a.ids))}function Oe(o){return/^https?:\/\//i.test(o||"")?o:"#"}function ct(o){return/^data:image\/(png|jpeg|gif|webp|svg\+xml)[;,]/i.test(o||"")?o:Oe(o)}function ko(o){const e=o&&o.webs||{},t=o&&o.order||Object.keys(e),a={},d=i=>{if(a[i])return a[i];const r=e[i];if(!r)return null;const s=go(r.mmd);return a[i]=s,bo(s,r.json,d),s.geo=yo(s),s.id=i,s};return e.main&&d("main"),t.forEach(i=>d(i)),a}const _o={path:["d","fill-rule","clip-rule"],circle:["cx","cy","r"],ellipse:["cx","cy","rx","ry"],rect:["x","y","width","height","rx","ry"],polygon:["points"],polyline:["points"],line:["x1","y1","x2","y2"]},$o=["transform","opacity","fill","stroke","stroke-width"],So="mask, text, linearGradient, radialGradient, pattern, clipPath";function ca(o,e){if(!o||typeof globalThis.DOMParser>"u")return null;const a=o.trim().startsWith("<svg")||o.includes("<svg ")?o:`<svg xmlns="http://www.w3.org/2000/svg">${o}</svg>`,i=new globalThis.DOMParser().parseFromString(a,"image/svg+xml").documentElement;if(!i||i.nodeName!=="svg")return null;const r=e||i.getAttribute("viewBox")||"0 0 24 24";if(i.querySelector(So)){i.querySelectorAll("script, foreignObject, style").forEach(p=>p.remove()),i.setAttribute("viewBox",r);const l=new globalThis.XMLSerializer().serializeToString(i);return{vb:r,art:`data:image/svg+xml;charset=utf-8,${encodeURIComponent(l)}`}}const s=[];return i.querySelectorAll("*").forEach(l=>{const p=_o[l.nodeName];if(!p)return;const n={};p.concat($o).forEach(c=>{const f=l.getAttribute(c);if(f!=null){if((c==="fill"||c==="stroke")&&f!=="none"){n[c]="currentColor";return}n[c]=f}}),s.push({tag:l.nodeName,a:n})}),s.length?{vb:r,shapes:s}:null}function Ao(o){return 1-Math.pow(1-o,3)}function To(o,e,t){return{x:o.x+(e.x-o.x)*t,y:o.y+(e.y-o.y)*t,w:o.w+(e.w-o.w)*t}}const pa=["fresh","bus","impact","evidence","parity","reuse","weight"],ha=[10240,40960];function Co(o){return o.portal===!0?"main":o.portal}function he(o,e,t,a){const d=o&&o[e]||{};let i=(d[t]||{})[a.id];return i==null&&a.portal&&(i=(d[Co(a)]||{})[a.id]),i}function Lo(o){const e=o.doc||{},t=e.links||{};return!!(t.repo||t.npm||t.code||e.release)}function ma(o,e){return o.edges.filter(t=>t.from===e||t.to===e)}function zo(o){const e={},t={};Object.keys(o||{}).forEach(d=>{o[d].edges.forEach(i=>{[[i.from,i.to],[i.to,i.from]].forEach(([r,s])=>{(e[r]=e[r]||new Set).add(s),(t[r]=t[r]||new Set).add(d)})})});const a={};return Object.keys(e).forEach(d=>{a[d]={n:e[d].size,webs:t[d].size,ids:e[d]}}),a}function Mo(o,e){const t=[...o.nodes.values()].map(i=>(e[i.id]||{n:0}).n).sort((i,r)=>i-r),a=t[Math.floor(t.length/3)]||0;let d=t[Math.floor(2*t.length/3)]||0;return d<=a&&(d=a+1),[a,d]}function Eo(o,e){const t=e.doc||{};let a=(t.source?1:0)+Object.keys(t.links||{}).filter(d=>d!=="growth").length+(t.yearSource?1:0);return ma(o,e.id).forEach(d=>{a+=(o.evidence[`${d.from}>${d.to}`]||[]).length}),a}function Do(o,e,t){const d=(o&&o.parity||{}).features;return!d||e==="openapi"?null:d.features&&d.features[t.id]?{kind:"feature",f:d.features[t.id]}:(d.surfaces||[]).indexOf(t.id)>=0?{kind:"surface"}:(d.planned||[]).indexOf(t.id)>=0?{kind:"planned"}:null}function Oo(o,e){return Math.floor(((e||Date.now())-Date.parse(o))/864e5)}function fa(o,e,t){const{M:a,web:d,layers:i}=t;if(o==="fresh"){const r=he(i,"fresh",d,e);if(!r)return null;const s=Oo(r,t.now),l=he(i,"released",d,e),p=(e.doc||{}).status==="legacy",n=!!(l&&!p&&(Date.parse(r)-Date.parse(l))/864e5>14);return{band:s<=90?"a":s<=365?"b":"c",date:r,days:s,released:l||"",due:n}}if(o==="bus"){const r=t.maintainers||new Set;if(!Lo(e)||r.has(e.id))return null;const s=(t.impact[e.id]||{ids:new Set}).ids,l=t.people||new Set,p=[...s].filter(n=>l.has(n)&&!r.has(n));return{band:p.length>=2?"a":p.length===1?"b":"c",badge:String(p.length),who:p}}if(o==="impact"){const r=t.impact[e.id]||{n:0,webs:0},s=t.cut||[0,0];return{band:r.n>=s[1]?"a":r.n>=s[0]?"b":"c",count:r.n,webs:r.webs}}if(o==="evidence"){const r=Eo(a,e);return{band:r>=3?"a":r>=1?"b":"c",count:r}}if(o==="parity"){if(d==="openapi"){const n=he(i,"parity",d,e);if(!n)return null;const c=n.php&&n.nodejs;return{band:c&&n.cli&&n.mcp?"a":c?"b":"c",op:{php:!!n.php,nodejs:!!n.nodejs,cli:!!n.cli,mcp:!!n.mcp}}}const r=Do(i,d,e);if(!r)return null;if(r.kind==="surface")return{band:"s"};if(r.kind==="planned")return{band:"p"};const s=[r.f.api,r.f.cli,r.f.agent],l=s.filter(Boolean),p=l.filter(n=>n==="gap").length;return{band:p===0?"a":p===l.length?"c":"b",dots:s,why:r.f.why||[]}}if(o==="reuse"){const r=he(i,"reuse",d,e);if(!r)return null;const s=i&&i.themeCount||0,l=s>0&&r.themes>=s*.8;return{band:r.usedBy>=5||l?"a":r.usedBy>=1||r.themes>=1?"b":"c",badge:String(r.usedBy),usedBy:r.usedBy,themes:r.themes,total:s,package:r.package}}if(o==="weight"){const r=he(i,"weight",d,e);return r?{band:r.adds<=ha[0]?"a":r.adds<=ha[1]?"b":"c",gz:r.gz,load:r.load,adds:r.adds,package:r.package}:null}return null}function Po(o,e){const t=o.geo.neighbours,a=[...o.nodes.values()],d=a.filter(n=>n.doc.always).map(n=>n.id),i=o.meta&&o.meta.timelineTier;if(i!=null){const n=a.filter(g=>g.tier===i),c={};n.forEach(g=>{g.doc.year&&(c[g.doc.year]=c[g.doc.year]||[]).push(g)});const f=g=>g.flatMap(y=>[y.id].concat(t.get(y.id)||[])),u=Object.keys(c).map(Number).sort((g,y)=>g-y).map((g,y)=>({label:c[g][0].doc.yearLabel||String(g),caption:`${c[g].map(_=>{const w=(t.get(_.id)||[]).map(k=>o.nodes.get(k)).filter(k=>k&&k.tier===i+1).map(k=>k.label);return w.length&&_.doc.kind==="semester"?`${_.label}: ${w.slice(0,4).join(", ")}${w.length>4?` ${e.andMore.replace("{n}",w.length-4)}`:""}`:_.label}).join("; ")}.`,ids:(y===0?d:[]).concat(f(c[g]))}));return u.push({label:e.everythingElse,caption:e.everythingElseCaption,ids:f(n.filter(g=>!g.doc.year))}),u}const r={};a.forEach(n=>{n.doc.year&&!n.doc.always&&(r[n.doc.year]=r[n.doc.year]||[]).push(n)});const l=Object.keys(r).map(Number).sort((n,c)=>n-c).map((n,c)=>{const f=r[n],h=[...new Set(f.filter(y=>y.tier!==4).map(y=>y.doc.yearNote).filter(Boolean))],u=f.filter(y=>y.tier===4).length;let g=h.slice(0,3).join(". ");return h.length>3&&(g+=`, ${e.andMore.replace("{n}",h.length-3)}`),u&&(g+=(g?". ":"")+(u===1?e.personJoins:e.peopleJoin.replace("{n}",u))),{label:String(n),caption:`${g}.`,ids:(c===0?d:[]).concat(f.map(y=>y.id))}});l.push({label:e.today,caption:e.todayCaption,ids:a.filter(n=>!n.doc.year&&!n.doc.always).map(n=>n.id)});const p=a.filter(n=>n.doc.status==="planned");return p.length&&l.push({label:e.next,caption:`${e.nextCaption} ${p.map(n=>n.label).join(", ")}.`,ids:p.map(n=>n.id)}),l}function Io(o,e){return o.edges.reduce((t,a)=>t+(a.from===e||a.to===e?1:0),0)}function Ro(o,e){if(e=String(e||"").trim().toLowerCase(),!e)return[];const t=a=>{const d=a.label.toLowerCase(),i=a.doc||{},r=[a.id,a.group?a.group.label:"",a.icon||"",a.mono||"",i.role||"",i.github||"",i.desc||""].join(" ").toLowerCase();return d.startsWith(e)?0:d.split(/[\s\-:]+/).some(s=>s.startsWith(e))?1:d.includes(e)?2:r.includes(e)?3:ma(o,a.id).some(s=>(s.label||"").toLowerCase().includes(e))?4:9};return[...o.nodes.values()].map(a=>({n:a,s:t(a)})).filter(a=>a.s<9).sort((a,d)=>a.s-d.s||a.n.label.localeCompare(d.n.label)).map(a=>a.n)}/**
+ * Copyright 2026 haxtheweb
+ * @license Apache-2.0, see LICENSE for full text.
+ */const me=new Map,No=460,Bo=160,R="_time",ua=14;function Pe(){return!!(globalThis.matchMedia&&globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches)}const Ho={repo:"Repo",npm:"npm",docs:"Docs",site:"Site",profile:"Profile",issue:"Issue",demo:"Try it",example:"Example",recording:"Recording",slides:"Slides"},ga="ecosystem-web.layout";function qo(){return Yd(ga,"side")==="below"?"below":"side"}function Fo(o){return String(o||"").split(/\s+/).filter(Boolean).slice(0,3).map(e=>e[0].toUpperCase()).join("")}function jo(o){const e=o.a,t=a=>e[a]==null?b:e[a];switch(o.tag){case"path":return v`<path d="${t("d")}" fill-rule="${t("fill-rule")}" clip-rule="${t("clip-rule")}" transform="${t("transform")}" opacity="${t("opacity")}" fill="${t("fill")}" stroke="${t("stroke")}" stroke-width="${t("stroke-width")}"></path>`;case"circle":return v`<circle cx="${t("cx")}" cy="${t("cy")}" r="${t("r")}" transform="${t("transform")}" opacity="${t("opacity")}" fill="${t("fill")}" stroke="${t("stroke")}" stroke-width="${t("stroke-width")}"></circle>`;case"ellipse":return v`<ellipse cx="${t("cx")}" cy="${t("cy")}" rx="${t("rx")}" ry="${t("ry")}" transform="${t("transform")}" opacity="${t("opacity")}" fill="${t("fill")}" stroke="${t("stroke")}" stroke-width="${t("stroke-width")}"></ellipse>`;case"rect":return v`<rect x="${t("x")}" y="${t("y")}" width="${t("width")}" height="${t("height")}" rx="${t("rx")}" ry="${t("ry")}" transform="${t("transform")}" opacity="${t("opacity")}" fill="${t("fill")}" stroke="${t("stroke")}" stroke-width="${t("stroke-width")}"></rect>`;case"polygon":return v`<polygon points="${t("points")}" transform="${t("transform")}" opacity="${t("opacity")}" fill="${t("fill")}" stroke="${t("stroke")}" stroke-width="${t("stroke-width")}"></polygon>`;case"polyline":return v`<polyline points="${t("points")}" transform="${t("transform")}" opacity="${t("opacity")}" fill="${t("fill")}" stroke="${t("stroke")}" stroke-width="${t("stroke-width")}"></polyline>`;case"line":return v`<line x1="${t("x1")}" y1="${t("y1")}" x2="${t("x2")}" y2="${t("y2")}" transform="${t("transform")}" opacity="${t("opacity")}" stroke="${t("stroke")}" stroke-width="${t("stroke-width")}"></line>`;default:return b}}class ba extends Se(ao(A)){static get tag(){return"ecosystem-web"}constructor(){super(),this.src="",this.web="main",this.node="",this.tour="",this.step=-1,this.listView=!1,this.siteNav=!1,this._menuOpen=!1,this._layout=qo(),this.playing=!1,this.compact=!1,this.lens="",this._toursOpen=!1,this._hidden=new Set,this._panel="",this._q="",this._qAct=0,this._editing=!1,this._presenting=!1,this._srcTab="mmd",this._key=this._key.bind(this),this._fsChange=this._fsChange.bind(this),this._bundle=null,this._models=null,this._error="",this._cam=null,this._raf=0,this._edgePrev=null,this._drag=null,this._timer=null,this.t=this.t||{},this.t={...this.t,interactiveWeb:"Interactive web",ecosystemWeb:"Ecosystem web",loading:"Loading the web",loadError:"The web could not be loaded.",tours:"Tours",tourFor:"Tour for",followAStory:"Follow a story",overview:"Overview",pressPlay:"Press Play for the tour",play:"Play",pause:"Pause",replay:"Replay",previous:"Previous step",next:"Next step",showAll:"Show all",stepOf:"of",zoomIn:"Zoom in",zoomOut:"Zoom out",fit:"Reset zoom",listView:"List view",webView:"Web view",open:"Open the",web:"web",showIn:"Show in the",backTo:"Back to the",clear:"Clear selection",howToRead:"How to read the web",howToReadText:"Rings run from the center out. Select any tile to see what it is and what it connects to; tiles with a corner badge open their own web.",source:"Source",whenContributing:"When they contributed",newTab:"(opens in a new tab)",connects:"connects to",pillar:"Pillars",contrib:"People",org:"Organizations and ecosystems",schema:"Schema contracts",rel:"Relationships",dragHint:"Drag to pan \xB7 pinch or Ctrl + scroll to zoom",prerelease:"Pre-release",planned:"Planned",gap:"Gap",inProgress:"In progress",overTime:"Over time",growTheWeb:"Press Play to grow the web year by year.",today:"Today",todayCaption:"The whole web as it stands today.",nextYear:"Next",nextCaption:"Planned next:",everythingElse:"Everything else",everythingElseCaption:"The rest of the web.",personJoins:"1 person joins",peopleJoin:"{n} people join",andMore:"and {n} more",layers:"Layers",show:"Connections",readBy:"Layer",connectionsOnly:"None",tour:"Tour",endTour:"End tour",layer:"Layer",prevLayer:"Previous layer",nextLayer:"Next layer",layerOff:"Turn the layer off",aboutLayer:"What this layer shows",siteMenu:"Site menu",search:"Search",webs:"Webs",websLabel:"Jump to a web",websFromHere:"Opens from here",websAll:"All webs",searchLabel:"Search the web",searchPlaceholder:"Search people, parts, verbs",searchMatches:"matches",searchMatch:"match",searchNone:'Nothing matches. Try a person, a group, an icon or a verb like "styles".',searchHelp:'Type a name, a group, an icon or a verb like "styles".',links:"links",present:"Full screen",layout:"Layout",layoutSide:"Side",layoutBelow:"Below",exitPresent:"Exit full screen",notMeasured:"Not measured for this tile.",faded:"faded: not measured",lensFresh:"Freshness",lensBus:"Bus factor",lensImpact:"Impact",lensEvidence:"Evidence",lensParity:"Parity",lensReuse:"Reuse",lensWeight:"Weight",freshAbout:"How recently the code behind a tile changed: the last commit on main to its path. A filled corner dot means main has changed more than 14 days after the last release, so a release is due. Faded tiles have no code path to check.",freshA:"Changed in the last 90 days",freshB:"Changed this year",freshC:"Quiet for over a year",freshText:"Last change on main {date}, {ago}.",freshReleased:"Last release {date}.",freshDue:"Main has changed since the last release.",freshDueKey:"with a release due: main changed 14+ days after the last release",today0:"today",dayAgo:"a day ago",daysAgo:"{n} days ago",monthsAgo:"{n} months ago",busAbout:"How many people besides the maintainers are connected to each code part, by any kind of connection in any web. Only code parts count (a repo or npm link, or a release); other tiles are faded. The corner badge shows the count.",busA:"Two or more others",busB:"One other person",busC:"Only the maintainers",busText:"Besides the maintainers: {who}.",busNone:"Only the maintainers are connected to it.",impactAbout:"How much else touches a tile: its distinct connections across every web it appears in. Bands split this web into thirds.",impactA:"Most connected third",impactB:"Middle third",impactC:"Least connected third",impactText:"{n} distinct connections across {w} webs.",impactText1:"{n} distinct connections across 1 web.",evidenceAbout:"How well a tile is backed up: a cited source, links, and evidence on its connections.",evidenceA:"Strong: three or more",evidenceB:"Some: one or two",evidenceC:"None yet",evidenceText:"{n} pieces of evidence: sources, links and connection evidence.",evidenceNone:"No source, links or connection evidence yet.",parityAbout:"From the parity run: three dots per feature, left to right: API pair (Node.js and PHP), CLI, Agent. A filled dot matches; an open dot has a gap to close. The surfaces compared get a plain ring; planned parts a dashed one.",parityApiAbout:"For each API operation: whether the PHP and Node.js backends both implement it, and whether the CLI and the MCP server call it. Faded tiles are not API operations.",parityA:"Matches everywhere measured",parityB:"Matches in part",parityC:"Gaps on every surface measured",parityS:"A surface being compared",parityP:"Planned: will need parity",paritySurface:"One of the surfaces the parity run compares: the same seeded operations go to each, and the sites they write are compared.",parityPlanned:"Planned. When it lands it joins the parity run on every surface.",parityDots:["API pair (Node.js and PHP)","CLI","Agent"],parityMatch:"matches",parityGap:"gap",parityNone:"not measured",parityDotsKey:"filled matches, open has a gap, small not measured",parityOp:"PHP backend: {php}. Node.js backend: {nodejs}. CLI calls it: {cli}. MCP calls it: {mcp}.",reuseAbout:"How much of HAX builds on a tile's code: how many other element packages import its package, and how many themes load any of its files. Only tiles that are element packages are measured; other tiles are faded. The corner badge shows the package count.",reuseA:"Built on widely: 5+ packages or most themes",reuseB:"Used by a few packages or themes",reuseC:"Nothing imports it yet",reuseText:"{package} is imported by {n} other packages and loaded by {themes} of {total} themes.",weightAbout:"What a tile's code costs a visitor: everything its package's main file loads, gzipped, with third-party code left out, and the part of that a site with the shared theme core does not already have. Bands go by that added part. Only tiles that are element packages are measured; other tiles are faded.",weightA:"Adds 10 KB or less",weightB:"Adds 10 to 40 KB",weightC:"Adds over 40 KB",weightText:"{package}: its own file is {gz}; it loads {load} in all, {adds} of it beyond the shared core.",kb:"{n} KB",yes:"yes",no:"no",authorSource:"Web source",authorHelp:"The web is two files in PRAW: Mermaid for its structure and JSON for descriptions, links, evidence, tours and years. Edit them there; this view shows what the element read.",copy:"Copy this file",copied:"Copied",problems:"Problems in this web",noProblems:"No problems found in this web."},this.registerLocalization({context:this,localesPath:new URL("./locales/ecosystem-web.en.json",import.meta.url).href+"/../"})}static get properties(){return{...super.properties,src:{type:String},web:{type:String,reflect:!0},node:{type:String,reflect:!0},tour:{type:String,reflect:!0},step:{type:Number,reflect:!0},listView:{type:Boolean,reflect:!0,attribute:"list-view"},playing:{type:Boolean,reflect:!0},compact:{type:Boolean,reflect:!0},siteNav:{type:Boolean,reflect:!0,attribute:"site-nav"},_menuOpen:{type:Boolean,state:!0},_layout:{type:String,state:!0},_models:{type:Object,state:!0},_error:{type:String,state:!0},lens:{type:String,reflect:!0},_toursOpen:{type:Boolean,state:!0},_hidden:{type:Object,state:!0},_panel:{type:String,state:!0},_q:{type:String,state:!0},_qAct:{type:Number,state:!0},_editing:{type:Boolean,state:!0},_presenting:{type:Boolean,state:!0},_srcTab:{type:String,state:!0}}}static get styles(){return[super.styles,x`
+        :host {
+          display: block;
+          color-scheme: light dark;
+          --surface: light-dark(
+            var(--ddd-theme-default-white),
+            var(--ddd-theme-default-coalyGray)
+          );
+          --fg: light-dark(
+            var(--ddd-theme-default-coalyGray),
+            var(--ddd-theme-default-white)
+          );
+          --heading: light-dark(
+            var(--ddd-theme-default-nittanyNavy),
+            var(--ddd-theme-default-white)
+          );
+          --muted: light-dark(
+            var(--ddd-theme-default-slateGray),
+            var(--ddd-theme-default-limestoneLight)
+          );
+          --line: light-dark(
+            var(--ddd-theme-default-limestoneLight),
+            var(--ddd-theme-default-slateGray)
+          );
+          --chip: light-dark(
+            var(--ddd-theme-default-limestoneMaxLight),
+            var(--ddd-theme-default-potentialMidnight)
+          );
+          --accent: light-dark(
+            var(--ddd-theme-default-nittanyNavy),
+            var(--ddd-theme-default-linkLight)
+          );
+          --accent-ink: light-dark(
+            var(--ddd-theme-default-white),
+            var(--ddd-theme-default-potentialMidnight)
+          );
+          --link: light-dark(
+            var(--ddd-theme-default-link),
+            var(--ddd-theme-default-linkLight)
+          );
+          --edge: light-dark(
+            var(--ddd-theme-default-slateGray),
+            var(--ddd-theme-default-limestoneGray)
+          );
+          --pillar: light-dark(
+            var(--ddd-theme-default-roarGolden),
+            var(--ddd-theme-default-inventOrange)
+          );
+          --schema: var(--ddd-theme-default-creekTeal);
+          --org: light-dark(
+            var(--ddd-theme-default-original87Pink),
+            var(--ddd-theme-default-discoveryCoral)
+          );
+          --person: var(--ddd-theme-default-skyBlue);
+          --signal-revealed: light-dark(
+            var(--ddd-theme-default-link),
+            var(--ddd-theme-default-linkLight)
+          );
+          --signal-disabled: var(--ddd-theme-default-limestoneGray);
+          background: var(--surface);
+          color: var(--fg);
+          font-family: var(--ddd-font-primary);
+          font-size: var(--ddd-font-size-4xs);
+          line-height: var(--ddd-lh-150);
+          border: var(--ddd-border-xs);
+          border-color: var(--line);
+          border-radius: var(--ddd-radius-md);
+          overflow: clip;
+        }
+        [hidden] {
+          display: none !important;
+        }
+        header {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--ddd-spacing-3);
+          padding: var(--ddd-spacing-3) var(--ddd-spacing-4);
+          border-bottom: var(--ddd-border-xs);
+          border-color: var(--line);
+        }
+        .titles {
+          flex: 1 1 280px;
+          min-width: 0;
+        }
+        .eyebrow {
+          margin: 0;
+          font-family: var(--ddd-font-navigation);
+          font-size: var(--ddd-font-size-4xs);
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: var(--muted);
+        }
+        .eyebrow button {
+          font: inherit;
+          letter-spacing: inherit;
+          text-transform: inherit;
+          color: var(--link);
+          background: none;
+          border: 0;
+          padding: 0;
+          cursor: pointer;
+          text-decoration: underline;
+        }
+        h2 {
+          margin: 0;
+          font-size: var(--ddd-font-size-s);
+          color: var(--heading);
+        }
+        .actions,
+        .chips,
+        .bar .btns {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--ddd-spacing-2);
+          align-items: center;
+        }
+        button.act {
+          font-family: var(--ddd-font-navigation);
+          font-size: var(--ddd-font-size-4xs);
+          min-height: 40px;
+          padding: 0 var(--ddd-spacing-4);
+          border-radius: var(--ddd-radius-rounded);
+          border: var(--ddd-border-xs);
+          border-color: var(--line);
+          background: var(--surface);
+          color: var(--fg);
+          cursor: pointer;
+        }
+        button.act[aria-pressed="true"],
+        button.act[aria-expanded="true"],
+        button.act.primary {
+          background: var(--accent);
+          color: var(--accent-ink);
+          border-color: var(--accent);
+        }
+        button:focus-visible,
+        a:focus-visible,
+        .node:focus-visible {
+          outline: var(--ddd-focus-ring);
+          outline-offset: var(--ddd-focus-offset);
+        }
+        .tours {
+          display: grid;
+          gap: var(--ddd-spacing-2);
+          padding: var(--ddd-spacing-3) var(--ddd-spacing-4);
+          border-bottom: var(--ddd-border-xs);
+          border-color: var(--line);
+        }
+        .tours .lab {
+          color: var(--muted);
+          margin-inline-end: var(--ddd-spacing-1);
+        }
+        .body {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) 360px;
+          min-width: 0;
+        }
+        @media (max-width: 980px) {
+          .body {
+            grid-template-columns: minmax(0, 1fr);
+          }
+        }
+        /* the details below the drawing, by choice (Layout: Below) */
+        :host([data-layout="below"]) .body {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        :host([data-layout="below"]) .rail {
+          border-inline-start: 0;
+          border-top: var(--ddd-border-xs);
+          border-color: var(--line);
+          max-height: none;
+        }
+        /* Layout: Side and Below, like a video's transcript; a narrow
+           screen always has the details below, so the choice is not offered */
+        .layoutpick {
+          display: inline-flex;
+          gap: var(--ddd-spacing-1);
+        }
+        @media (max-width: 980px) {
+          .layoutpick {
+            display: none;
+          }
+        }
+        .stage {
+          position: relative;
+          min-width: 0;
+          cursor: grab;
+        }
+        .stage[data-dragging] {
+          cursor: grabbing;
+        }
+        :host([compact]) svg.net {
+          aspect-ratio: 16 / 9;
+          max-height: none;
+        }
+        :host([compact]) .zoomhint {
+          display: none;
+        }
+        svg.net {
+          display: block;
+          width: 100%;
+          height: auto;
+          aspect-ratio: 1 / 1;
+          max-height: 80vh;
+          touch-action: none;
+          user-select: none;
+        }
+        .mapctl {
+          position: absolute;
+          inset-inline-end: var(--ddd-spacing-2);
+          bottom: var(--ddd-spacing-2);
+          display: flex;
+          flex-direction: column;
+          gap: var(--ddd-spacing-1);
+        }
+        .mapctl button {
+          width: var(--ddd-target-comfortable, 44px);
+          height: var(--ddd-target-comfortable, 44px);
+          border-radius: var(--ddd-radius-circle);
+          border: var(--ddd-border-xs);
+          border-color: var(--line);
+          background: var(--surface);
+          color: var(--fg);
+          cursor: pointer;
+        }
+        .hint {
+          margin: 0;
+          color: var(--muted);
+        }
+        .zoomhint {
+          position: absolute;
+          inset-inline-start: var(--ddd-spacing-2);
+          bottom: var(--ddd-spacing-2);
+          background: var(--surface);
+          padding: var(--ddd-spacing-1) var(--ddd-spacing-3);
+          border-radius: var(--ddd-radius-rounded);
+          border: var(--ddd-border-xs);
+          border-color: var(--line);
+        }
+        .edge {
+          fill: none;
+          stroke-linecap: round;
+        }
+        .edge.k-rel {
+          stroke: var(--edge);
+          stroke-width: 1.3;
+          opacity: 0.5;
+        }
+        .edge.k-pillar {
+          stroke: var(--pillar);
+          stroke-width: 1.6;
+          opacity: 0.5;
+        }
+        .edge.k-schema {
+          stroke: var(--schema);
+          stroke-width: 1.6;
+          stroke-dasharray: 6 4;
+          opacity: 0.65;
+        }
+        .edge.k-org {
+          stroke: var(--org);
+          stroke-width: 2.4;
+          stroke-dasharray: 0.1 6;
+          opacity: 0.7;
+        }
+        .edge.k-contrib {
+          stroke: var(--person);
+          stroke-width: 1.1;
+          opacity: 0.3;
+        }
+        .lift .edge {
+          opacity: 1;
+          stroke-width: 3;
+        }
+        .scrim {
+          fill: var(--surface);
+          opacity: 0;
+          pointer-events: none;
+        }
+        .net.focus .scrim {
+          opacity: 0.84;
+        }
+        .lift {
+          pointer-events: none;
+        }
+        .edge.off {
+          opacity: 0 !important;
+        }
+        /* a larger, invisible hit area around each tile; any tile can
+           also be reached through search (WCAG 2.5.8 equivalent) */
+        .node .hit {
+          fill: transparent;
+          stroke: none;
+        }
+        .node {
+          cursor: pointer;
+        }
+        .node .tl {
+          fill: var(--tile);
+          stroke: light-dark(transparent, var(--ddd-theme-default-slateGray));
+          stroke-width: 1.5;
+        }
+        .node.t4 .tl {
+          stroke: var(--surface);
+          stroke-width: 2;
+        }
+        .node.st-planned .tl {
+          stroke: var(--signal-revealed);
+          stroke-dasharray: 5 4;
+          stroke-width: 2;
+          fill-opacity: 0.35;
+        }
+        .node.st-gap .tl {
+          stroke: var(--signal-disabled);
+          stroke-dasharray: 2 4;
+          stroke-width: 2.5;
+          fill-opacity: 0.25;
+        }
+        .node.st-planned .ic,
+        .node.st-gap .ic {
+          opacity: 0.55;
+        }
+        .node .rim,
+        .node .inset {
+          fill: none;
+          stroke: var(--glyph);
+          stroke-opacity: 0.4;
+          stroke-width: 1.5;
+        }
+        .node .halo {
+          fill: none;
+          stroke: var(--accent);
+          stroke-width: 3;
+          opacity: 0;
+        }
+        .node.sel .halo,
+        .node:focus-visible .halo {
+          opacity: 1;
+        }
+        .node .lb {
+          font-family: var(--ddd-font-primary);
+          font-weight: var(--ddd-font-weight-medium);
+          font-size: 13px;
+          fill: var(--fg);
+          text-anchor: middle;
+          paint-order: stroke;
+          stroke: var(--surface);
+          stroke-width: 4px;
+          stroke-linejoin: round;
+        }
+        .node.t0 .lb {
+          font-family: var(--ddd-font-secondary);
+          font-weight: var(--ddd-font-weight-bold);
+          font-size: 15px;
+        }
+        .node.t1 .lb {
+          font-weight: var(--ddd-font-weight-bold);
+        }
+        .node.t2 .lb,
+        .node.t4 .lb {
+          font-size: 12px;
+        }
+        .node .mono {
+          font-family: var(--ddd-font-primary);
+          font-weight: var(--ddd-font-weight-bold);
+          fill: var(--glyph);
+          text-anchor: middle;
+          dominant-baseline: central;
+        }
+        .node .badge {
+          stroke: var(--surface);
+          stroke-width: 2;
+        }
+        .node .badge.pre {
+          fill: var(--signal-revealed);
+        }
+        .node .badge.web {
+          fill: var(--accent);
+        }
+        .node .badge-ic {
+          stroke: var(--surface);
+          stroke-width: 2;
+          pointer-events: none;
+        }
+        .node .gl {
+          fill: var(--glyph);
+          stroke: none;
+          overflow: visible;
+          pointer-events: none;
+        }
+        .node .gl [stroke] {
+          stroke: var(--glyph);
+        }
+        .node .gl [fill="none"] {
+          fill: none;
+        }
+        .node .art-fb {
+          display: none;
+        }
+
+        .node.off {
+          opacity: 0 !important;
+          pointer-events: none;
+        }
+        .net[data-zoom="far"] .node.t2 .lb,
+        .net[data-zoom="far"] .node.t3 .lb,
+        .net[data-zoom="far"] .node.t4 .lb,
+        .net[data-zoom="mid"] .node.t4 .lb {
+          display: none;
+        }
+        .node.sel .lb,
+        .lift .node .lb {
+          display: block !important;
+        }
+        @media (forced-colors: active) {
+          .node .tl {
+            fill: Canvas;
+            stroke: CanvasText;
+          }
+          .node .rim,
+          .node .inset {
+            stroke: CanvasText;
+          }
+          .node .gl {
+            fill: CanvasText;
+          }
+          .node image.art {
+            display: none;
+          }
+          .node .art-fb {
+            display: block;
+          }
+          .node .gl [stroke] {
+            stroke: CanvasText;
+          }
+          .mapctl simple-icon-lite {
+            /* the glyph is an image tinted by an SVG flood, which forced
+               colors drops: keep the tint and give it a system color */
+            forced-color-adjust: none;
+            color: CanvasText;
+          }
+          .node .mono,
+          .node .lb {
+            fill: CanvasText;
+          }
+          .node .halo {
+            stroke: Highlight;
+          }
+          .node .badge.pre,
+          .node .badge.web {
+            fill: CanvasText;
+          }
+          .edge {
+            stroke: CanvasText;
+          }
+          .scrim {
+            fill: Canvas;
+          }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          .node,
+          .edge,
+          .scrim {
+            transition: opacity var(--ddd-duration-normal, 300ms)
+              var(--ddd-timing-ease, ease);
+          }
+          svg.net {
+            transition: opacity 160ms ease-out;
+          }
+          svg.net[data-swap] {
+            opacity: 0;
+          }
+          /* connections draw in from the tile they leave */
+          .edge.enter {
+            stroke-dasharray: 1 !important;
+            stroke-dashoffset: 1;
+            animation: ew-draw 0.9s var(--ddd-timing-enter, ease-out) forwards;
+          }
+          .edge.enter.rev {
+            stroke-dashoffset: -1;
+          }
+          @keyframes ew-draw {
+            to {
+              stroke-dashoffset: 0;
+            }
+          }
+        }
+        .rail {
+          border-inline-start: var(--ddd-border-xs);
+          border-color: var(--line);
+          padding: var(--ddd-spacing-4);
+          display: grid;
+          gap: var(--ddd-spacing-3);
+          align-content: start;
+          max-height: 80vh;
+          overflow: auto;
+          min-width: 0;
+        }
+        @media (max-width: 980px) {
+          .rail {
+            border-inline-start: 0;
+            border-top: var(--ddd-border-xs);
+            border-color: var(--line);
+            max-height: none;
+          }
+        }
+        .rail h3 {
+          margin: 0;
+          font-size: var(--ddd-font-size-xxs);
+          color: var(--heading);
+          overflow-wrap: anywhere;
+        }
+        .rail .grp {
+          color: var(--muted);
+          font-family: var(--ddd-font-navigation);
+        }
+        .rail p {
+          margin: 0;
+        }
+        .st {
+          font-family: var(--ddd-font-navigation);
+          padding: 0 var(--ddd-spacing-2);
+          border-radius: var(--ddd-radius-rounded);
+          border: var(--ddd-border-size-sm) solid var(--signal-revealed);
+          color: var(--fg);
+          justify-self: start;
+        }
+        .st.gap,
+        .st.planned {
+          border-style: dashed;
+          border-color: var(--signal-disabled);
+        }
+        .note {
+          padding: var(--ddd-spacing-2) var(--ddd-spacing-3);
+          border-radius: var(--ddd-radius-xs);
+          background: var(--chip);
+        }
+        .lnks {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--ddd-spacing-1);
+        }
+        .lnks a,
+        .rail a {
+          color: var(--link);
+          font-weight: var(--ddd-font-weight-bold);
+        }
+        .relhead {
+          margin: var(--ddd-spacing-1) 0 0;
+          font-family: var(--ddd-font-navigation);
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          color: var(--muted);
+        }
+        .rels,
+        .list ul {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: grid;
+          gap: 2px;
+        }
+        .rels button,
+        .list button {
+          display: block;
+          width: 100%;
+          min-height: 40px;
+          text-align: start;
+          padding: var(--ddd-spacing-1) var(--ddd-spacing-2);
+          border: 0;
+          border-radius: var(--ddd-radius-xs);
+          background: transparent;
+          color: var(--fg);
+          font: inherit;
+          cursor: pointer;
+        }
+        .rels button:hover,
+        .list button:hover {
+          background: var(--chip);
+        }
+        .rels .v {
+          color: var(--muted);
+        }
+        .list {
+          padding: var(--ddd-spacing-4);
+          display: grid;
+          gap: var(--ddd-spacing-4);
+          grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+        .list h3 {
+          margin: 0 0 var(--ddd-spacing-2);
+          font-size: var(--ddd-font-size-4xs);
+          color: var(--heading);
+        }
+        .bar {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--ddd-spacing-3);
+          padding: var(--ddd-spacing-3) var(--ddd-spacing-4);
+          border-top: var(--ddd-border-xs);
+          border-color: var(--line);
+          background: var(--chip);
+        }
+        .cap {
+          flex: 1 1 320px;
+          min-width: 0;
+        }
+        .cap .n {
+          font-family: var(--ddd-font-navigation);
+          color: var(--muted);
+        }
+        .progress {
+          height: 4px;
+          background: var(--line);
+          border-radius: var(--ddd-radius-rounded);
+          overflow: hidden;
+          margin-top: var(--ddd-spacing-1);
+        }
+        .progress b {
+          display: block;
+          height: 100%;
+          background: var(--accent);
+        }
+        .msg {
+          padding: var(--ddd-spacing-4);
+        }
+        :host {
+          --lens-a: light-dark(
+            var(--ddd-theme-default-forestGreen),
+            var(--ddd-theme-default-futureLime)
+          );
+          --lens-b: light-dark(
+            var(--ddd-theme-default-roarGolden),
+            var(--ddd-theme-default-keystoneYellow)
+          );
+          --lens-c: light-dark(
+            var(--ddd-theme-default-original87Pink),
+            var(--ddd-theme-default-discoveryCoral)
+          );
+          --match: light-dark(
+            var(--ddd-theme-default-inventOrange),
+            var(--ddd-theme-default-keystoneYellow)
+          );
+        }
+        /* the strips under the header: layers and lenses, search */
+        /* the header and what opens from it: the panels lie over the
+           drawing instead of pushing it down */
+        .top {
+          position: relative;
+          z-index: 3;
+        }
+        button.act.menu {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--ddd-spacing-1);
+        }
+        button.act.menu b {
+          font-weight: var(--ddd-font-weight-bold);
+        }
+        button.act.menu .chev {
+          width: 16px;
+          height: 16px;
+          flex: none;
+          transition: transform 0.15s;
+        }
+        button.act.menu[aria-expanded="true"] .chev {
+          transform: rotate(180deg);
+        }
+        button.act[data-on]:not([aria-expanded="true"]) {
+          border: var(--ddd-border-sm);
+          border-color: var(--accent);
+        }
+        .panel {
+          position: absolute;
+          top: 100%;
+          inset-inline: var(--ddd-spacing-3);
+          max-height: min(60vh, 420px);
+          overflow: auto;
+          overscroll-behavior: contain;
+          background: var(--surface);
+          border: var(--ddd-border-xs);
+          border-color: var(--line);
+          border-radius: var(--ddd-radius-md);
+          box-shadow: var(--ddd-boxShadow-md);
+        }
+        .tours.panel {
+          border-bottom: var(--ddd-border-xs);
+          border-color: var(--line);
+        }
+        .panel .strip {
+          border-bottom: 0;
+        }
+        /* the Webs menu: sub-webs first, then every web as a tree */
+        .webs.panel {
+          display: grid;
+          gap: var(--ddd-spacing-3);
+          padding: var(--ddd-spacing-3);
+        }
+        .websec h3 {
+          margin: 0 0 var(--ddd-spacing-1);
+          font-family: var(--ddd-font-navigation);
+          font-size: var(--ddd-font-size-4xs);
+          font-weight: var(--ddd-font-weight-bold);
+          color: var(--muted);
+        }
+        .webjumps {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: var(--ddd-spacing-1);
+        }
+        .webjumps li {
+          margin: 0;
+          padding: 0;
+        }
+        .webjumps.tree {
+          display: block;
+          columns: 16rem auto;
+          column-gap: var(--ddd-spacing-4);
+        }
+        .webjumps.tree li {
+          break-inside: avoid;
+          padding-inline-start: calc(var(--depth, 0) * var(--ddd-spacing-4));
+        }
+        button.webjump {
+          font-family: var(--ddd-font-navigation);
+          font-size: var(--ddd-font-size-4xs);
+          min-height: var(--ddd-spacing-8);
+          padding: var(--ddd-spacing-1) var(--ddd-spacing-2);
+          border: var(--ddd-border-xs);
+          border-color: transparent;
+          border-radius: var(--ddd-radius-xs);
+          background: transparent;
+          color: var(--fg);
+          text-align: start;
+          cursor: pointer;
+        }
+        .webjumps:not(.tree) button.webjump {
+          border-color: var(--line);
+        }
+        button.webjump:hover {
+          border-color: var(--accent);
+        }
+        button.webjump[aria-current="page"] {
+          font-weight: var(--ddd-font-weight-bold);
+          border-color: var(--accent);
+        }
+        /* the layer shown, on the drawing */
+        .layercard {
+          position: absolute;
+          top: var(--ddd-spacing-3);
+          inset-inline-start: var(--ddd-spacing-3);
+          z-index: 2;
+          box-sizing: border-box;
+          width: min(380px, calc(100% - var(--ddd-spacing-6)));
+          max-height: calc(100% - var(--ddd-spacing-16));
+          overflow: auto;
+          padding: var(--ddd-spacing-2) var(--ddd-spacing-3)
+            var(--ddd-spacing-3);
+          background: var(--surface);
+          border: var(--ddd-border-xs);
+          border-color: var(--line);
+          border-radius: var(--ddd-radius-md);
+          box-shadow: var(--ddd-boxShadow-sm);
+        }
+        .lc-head {
+          display: flex;
+          align-items: center;
+          gap: var(--ddd-spacing-1);
+        }
+        .lc-head p {
+          flex: 1;
+          margin: 0;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: baseline;
+          gap: 0 var(--ddd-spacing-2);
+        }
+        .lc-head b {
+          color: var(--heading);
+        }
+        .lc-head .lab {
+          color: var(--muted);
+          font-size: var(--ddd-font-size-4xs);
+        }
+        .lc-btn {
+          flex: none;
+          width: 36px;
+          height: 36px;
+          border-radius: var(--ddd-radius-rounded);
+          border: var(--ddd-border-xs);
+          border-color: var(--edge);
+          background: var(--surface);
+          color: var(--fg);
+          font-size: var(--ddd-font-size-xs);
+          line-height: 1;
+          cursor: pointer;
+        }
+        .lc-btn[disabled] {
+          cursor: default;
+          opacity: 0.5;
+        }
+        .layercard .lenskey {
+          padding: 0;
+          border: 0;
+          margin-top: var(--ddd-spacing-2);
+        }
+        /* the design system's disclosure, at the size of the card */
+        .lenskey details.about {
+          max-width: none;
+        }
+        .lenskey details.about summary,
+        .lenskey details.about[open] > summary,
+        .lenskey details.about summary:hover,
+        .lenskey details.about summary:focus {
+          color: var(--heading);
+          background-color: var(--chip);
+          filter: none;
+        }
+        .lenskey details.about summary:hover {
+          text-decoration: underline;
+        }
+        .lenskey details.about summary {
+          font-size: var(--ddd-font-size-4xs);
+          padding: var(--ddd-spacing-1) var(--ddd-spacing-2);
+          min-height: 32px;
+        }
+        .lenskey details.about summary::after {
+          font-size: var(--ddd-font-size-xs);
+        }
+        .lenskey details.about p {
+          margin: var(--ddd-spacing-1) 0 0;
+        }
+        .lenskey details.about {
+          flex: 0 0 100%;
+        }
+        /* on a phone the card would cover most of the drawing: it sits
+           above it instead */
+        @media (max-width: 600px) {
+          .layercard {
+            position: static;
+            width: auto;
+            max-height: none;
+            margin: var(--ddd-spacing-2);
+            box-shadow: none;
+          }
+        }
+        /* under site-nav the web's title is the site's menu */
+        header.withmenu {
+          justify-content: flex-start;
+        }
+        header.withmenu .actions {
+          flex: 1;
+        }
+        button.act.menubtn {
+          width: 44px;
+          height: 44px;
+          padding: 0;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex: none;
+        }
+        button.act.menubtn simple-icon-lite,
+        button.act.withicon simple-icon-lite {
+          --simple-icon-width: 24px;
+          --simple-icon-height: 24px;
+          --simple-icon-color: currentColor;
+          color: inherit;
+        }
+        button.act.withicon {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--ddd-spacing-1);
+        }
+        .top {
+          scroll-margin-top: var(--ddd-spacing-4);
+        }
+        .panel.menu {
+          inset-inline-end: auto;
+          width: min(420px, calc(100% - var(--ddd-spacing-6)));
+          max-height: min(70vh, 640px);
+          padding: var(--ddd-spacing-2);
+          box-sizing: border-box;
+        }
+        .sr-only {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          margin: -1px;
+          padding: 0;
+          overflow: hidden;
+          clip: rect(0 0 0 0);
+          white-space: nowrap;
+          border: 0;
+        }
+        /* map controls: icons the size of the buttons */
+        .mapctl button {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .mapctl simple-icon-lite {
+          --simple-icon-width: 24px;
+          --simple-icon-height: 24px;
+          --simple-icon-color: currentColor;
+          color: inherit;
+        }
+        /* each kind of connection has a colour, a line style and an icon:
+           pillar, person, organization, schema, relationship */
+        [data-k] {
+          --kind: var(--edge);
+        }
+        [data-k="pillar"] {
+          --kind: var(--pillar);
+        }
+        [data-k="schema"] {
+          --kind: var(--schema);
+        }
+        [data-k="org"] {
+          --kind: var(--org);
+        }
+        [data-k="contrib"] {
+          --kind: var(--person);
+        }
+        .relhead {
+          display: flex;
+          align-items: center;
+          gap: var(--ddd-spacing-2);
+        }
+        .relhead simple-icon-lite,
+        button.act.layer simple-icon-lite {
+          flex: none;
+          --simple-icon-width: 18px;
+          --simple-icon-height: 18px;
+          --simple-icon-color: var(--kind);
+          color: var(--kind);
+          vertical-align: middle;
+          margin-inline-end: var(--ddd-spacing-1);
+        }
+        /* on a chip the icon sits on its own disc, so its kind's colour reads
+           the same whether the chip is pressed (dark) or not */
+        button.act.layer simple-icon-lite {
+          box-sizing: content-box;
+          padding: 3px;
+          border-radius: 50%;
+          background: var(--surface);
+        }
+        /* a connection is a way to go, not something that opens in place:
+           its kind's icon and line on the left, the tile it leads to as a
+           link, and an arrow in a round button on the right */
+        .rels {
+          gap: var(--ddd-spacing-2);
+        }
+        .rels button.rel {
+          display: flex;
+          align-items: center;
+          gap: var(--ddd-spacing-3);
+          min-height: 48px;
+          padding-block: var(--ddd-spacing-2);
+          padding-inline: var(--ddd-spacing-3) var(--ddd-spacing-2);
+          border: var(--ddd-border-xs);
+          border-color: var(--edge);
+          border-inline-start: 4px solid var(--kind);
+          border-radius: var(--ddd-radius-md);
+          background: var(--surface);
+          box-shadow: var(--ddd-boxShadow-sm);
+          text-align: start;
+        }
+        .rels button.rel[data-k="schema"] {
+          border-inline-start-style: dashed;
+        }
+        .rels button.rel[data-k="org"] {
+          border-inline-start-style: dotted;
+        }
+        .rels button.rel simple-icon-lite.kind {
+          flex: none;
+          --simple-icon-width: 22px;
+          --simple-icon-height: 22px;
+          --simple-icon-color: var(--kind);
+          color: var(--kind);
+        }
+        .rels button.rel .said {
+          flex: 1;
+          min-width: 0;
+        }
+        .rels button.rel .to {
+          color: var(--link);
+          font-weight: var(--ddd-font-weight-bold);
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+        .rels button.rel .go {
+          flex: none;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          background: var(--link);
+        }
+        .rels button.rel .go simple-icon-lite {
+          --simple-icon-width: 18px;
+          --simple-icon-height: 18px;
+          --simple-icon-color: var(--surface);
+          color: var(--surface);
+        }
+        .rels button.rel:hover,
+        .rels button.rel:focus-visible {
+          background: var(--chip);
+        }
+        .rels button.rel:hover .to {
+          text-decoration-thickness: 2px;
+        }
+        .rail h3:focus {
+          outline: none;
+        }
+        .rail h3:focus-visible {
+          outline: var(--ddd-border-md);
+          outline-color: var(--link);
+        }
+        .stage {
+          scroll-margin-top: var(--ddd-spacing-4);
+        }
+        /* a link that leaves the web is a button: what it is, and an icon
+           that says it opens somewhere else */
+        .lnks {
+          gap: var(--ddd-spacing-2);
+        }
+        .lnks a.out {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--ddd-spacing-2);
+          min-height: 40px;
+          padding: var(--ddd-spacing-1) var(--ddd-spacing-3);
+          border: var(--ddd-border-sm);
+          border-color: var(--link);
+          border-radius: var(--ddd-radius-md);
+          background: var(--surface);
+          color: var(--link);
+          font-family: var(--ddd-font-navigation);
+          font-size: var(--ddd-font-size-4xs);
+          font-weight: var(--ddd-font-weight-bold);
+          text-decoration: none;
+          max-width: 100%;
+        }
+        .lnks a.out span {
+          overflow-wrap: anywhere;
+        }
+        .lnks a.out simple-icon-lite {
+          flex: none;
+          --simple-icon-width: 18px;
+          --simple-icon-height: 18px;
+          --simple-icon-color: currentColor;
+          color: inherit;
+        }
+        .lnks a.out simple-icon-lite.away {
+          --simple-icon-width: 14px;
+          --simple-icon-height: 14px;
+        }
+        .lnks a.out:hover,
+        .lnks a.out:focus-visible {
+          background: var(--chip);
+          text-decoration: underline;
+        }
+        /* on a phone the menu sits in the page under the header, so it is
+           never cut off by the bottom of the web or covered by what follows */
+        @media (max-width: 600px) {
+          .panel.menu {
+            position: static;
+            width: auto;
+            max-height: 60dvh;
+            margin: 0 var(--ddd-spacing-3) var(--ddd-spacing-3);
+            box-shadow: none;
+          }
+        }
+        .strip {
+          display: grid;
+          gap: var(--ddd-spacing-2);
+          padding: var(--ddd-spacing-3) var(--ddd-spacing-4);
+          border-bottom: var(--ddd-border-xs);
+          border-color: var(--line);
+        }
+        .strip .lab {
+          color: var(--muted);
+          margin-inline-end: var(--ddd-spacing-1);
+        }
+        button.act.layer::before {
+          content: "";
+          display: inline-block;
+          width: 18px;
+          margin-inline-end: var(--ddd-spacing-2);
+          vertical-align: middle;
+          border-top: 3px solid var(--edge);
+        }
+        button.act.layer[data-k="pillar"]::before {
+          border-top-color: var(--pillar);
+        }
+        button.act.layer[data-k="schema"]::before {
+          border-top: 3px dashed var(--schema);
+        }
+        button.act.layer[data-k="org"]::before {
+          border-top: 3px dotted var(--org);
+        }
+        button.act.layer[data-k="contrib"]::before {
+          border-top-color: var(--person);
+        }
+        .lenskey {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--ddd-spacing-2) var(--ddd-spacing-4);
+          align-items: center;
+          color: var(--muted);
+        }
+        .lenskey p {
+          margin: 0;
+          flex: 0 0 100%;
+        }
+        .lenskey .k {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--ddd-spacing-2);
+          color: var(--fg);
+        }
+        .lenskey svg {
+          width: 22px;
+          height: 22px;
+          flex: none;
+        }
+        .lenskey svg.dots {
+          width: 54px;
+        }
+        .lenskey circle {
+          fill: none;
+          stroke-width: 3;
+        }
+        .node .lring,
+        .node .ldots,
+        .node .lbadge {
+          display: none;
+        }
+        .node .lring {
+          fill: none;
+          stroke-width: 3;
+        }
+        .net.lensing .node .lring,
+        .net.lensing .node .ldots,
+        .net.lensing .node .lbadge {
+          display: inline;
+        }
+        .net.lensing .node.lens-a .lring,
+        .lenskey .a circle {
+          stroke: var(--lens-a);
+        }
+        .net.lensing .node.lens-b .lring,
+        .lenskey .b circle {
+          stroke: var(--lens-b);
+          stroke-dasharray: 9 5;
+        }
+        .net.lensing .node.lens-c .lring,
+        .lenskey .c circle {
+          stroke: var(--lens-c);
+          stroke-dasharray: 2 5;
+          stroke-linecap: round;
+        }
+        .net.lensing .node.lens-s .lring,
+        .lenskey .s circle {
+          stroke: var(--accent);
+        }
+        .net.lensing .node.lens-p .lring,
+        .lenskey .p circle {
+          stroke: var(--signal-revealed);
+          stroke-dasharray: 5 5;
+        }
+        .net.lensing .node.lens-na .lring {
+          display: none;
+        }
+        .net.lensing .node.lens-na .body {
+          opacity: 0.28;
+        }
+        .net.lensing .node.lens-na .lb {
+          opacity: 0.45;
+        }
+        .ldots circle,
+        .lenskey .dots circle {
+          stroke-width: 2.5;
+        }
+        .ldots .m,
+        .lenskey .dots .m {
+          fill: var(--lens-a);
+          stroke: var(--lens-a);
+        }
+        .ldots .g,
+        .lenskey .dots .g {
+          fill: var(--surface);
+          stroke: var(--lens-c);
+        }
+        .ldots .n,
+        .lenskey .dots .n {
+          fill: var(--line);
+          stroke: var(--line);
+        }
+        .lbadge circle {
+          fill: var(--surface);
+          stroke: var(--fg);
+          stroke-width: 1.5;
+        }
+        .lbadge text {
+          font-family: var(--ddd-font-navigation);
+          font-weight: var(--ddd-font-weight-bold);
+          font-size: 12px;
+          fill: var(--fg);
+          text-anchor: middle;
+          dominant-baseline: central;
+        }
+        .lbadge circle.due,
+        .lenskey circle.due {
+          fill: var(--lens-b);
+          stroke: var(--surface);
+          stroke-width: 2;
+        }
+        .lensnote {
+          border-inline-start: var(--ddd-border-size-md) solid var(--accent);
+          padding: var(--ddd-spacing-2) var(--ddd-spacing-3);
+          background: var(--chip);
+        }
+        .lensnote b {
+          display: block;
+          font-family: var(--ddd-font-navigation);
+        }
+        .lensnote ul {
+          margin: var(--ddd-spacing-1) 0 0;
+          padding-inline-start: var(--ddd-spacing-5);
+        }
+        /* layers: a hidden kind of connection goes, and People takes the
+           person tiles with it */
+        .net.hide-rel .k-rel,
+        .net.hide-pillar .k-pillar,
+        .net.hide-schema .k-schema,
+        .net.hide-org .k-org,
+        .net.hide-contrib .k-contrib,
+        .net.hide-contrib .node.t4 {
+          display: none;
+        }
+        /* search: matches stay, the rest fall back */
+        .net.searching .edges .edge {
+          opacity: 0.06;
+        }
+        .net.searching .nodes .node:not(.match) {
+          opacity: 0.16;
+        }
+        .node.match .halo {
+          opacity: 1;
+          stroke: var(--match);
+          stroke-width: 4;
+        }
+        .net.searching .node.match .lb {
+          display: block !important;
+        }
+        .search {
+          position: relative;
+          max-width: 520px;
+        }
+        .search input {
+          box-sizing: border-box;
+          width: 100%;
+          min-height: var(--ddd-target-comfortable, 44px);
+          padding: 0 var(--ddd-spacing-3);
+          font: inherit;
+          font-size: var(--ddd-font-size-4xs);
+          color: var(--fg);
+          background: var(--surface);
+          border: var(--ddd-border-sm);
+          border-color: var(--edge);
+          border-radius: var(--ddd-radius-sm);
+        }
+        .search input:focus-visible {
+          outline: var(--ddd-focus-ring);
+          outline-offset: var(--ddd-focus-offset);
+        }
+        .lensnote li,
+        .qres li,
+        .author li {
+          font-size: var(--ddd-font-size-4xs);
+          line-height: var(--ddd-lh-150);
+        }
+        .qres {
+          position: absolute;
+          inset-inline: 0;
+          top: 100%;
+          z-index: 2;
+          box-shadow: var(--ddd-boxShadow-sm);
+          list-style: none;
+          margin: var(--ddd-spacing-1) 0 0;
+          padding: var(--ddd-spacing-1);
+          max-height: 320px;
+          overflow: auto;
+          border: var(--ddd-border-xs);
+          border-color: var(--line);
+          border-radius: var(--ddd-radius-sm);
+          background: var(--surface);
+        }
+        .qres li[role="option"] {
+          display: flex;
+          gap: var(--ddd-spacing-2);
+          align-items: baseline;
+          min-height: 40px;
+          padding: var(--ddd-spacing-1) var(--ddd-spacing-2);
+          border-radius: var(--ddd-radius-xs);
+          cursor: pointer;
+        }
+        .qres li[aria-selected="true"],
+        .qres li[role="option"]:hover {
+          background: var(--chip);
+          outline: var(--ddd-border-xs);
+          outline-color: var(--accent);
+        }
+        .qres .ql {
+          flex: 1 1 auto;
+          min-width: 0;
+        }
+        .qres .qg,
+        .qres .qc,
+        .qres .qe,
+        .qres .qh {
+          color: var(--muted);
+        }
+        .qres .qg {
+          display: block;
+        }
+        .qres .qe,
+        .qres .qh {
+          padding: var(--ddd-spacing-1) var(--ddd-spacing-2);
+        }
+        /* presenting: the web fills the screen */
+        :host([data-presenting]) {
+          position: fixed;
+          inset: 0;
+          z-index: var(--ddd-z-modal, 10000);
+          border-radius: 0;
+          border: 0;
+          display: flex;
+          flex-direction: column;
+          overflow: auto;
+          padding-block: env(safe-area-inset-top, 0px)
+            env(safe-area-inset-bottom, 0px);
+        }
+        :host([data-presenting]) .body {
+          flex: 1 1 auto;
+          min-height: 0;
+        }
+        :host([data-presenting]) .stage {
+          display: grid;
+          min-height: 0;
+        }
+        :host([data-presenting]) svg.net {
+          height: 100%;
+          max-height: none;
+          aspect-ratio: auto;
+        }
+        :host([data-presenting]) .rail {
+          max-height: none;
+        }
+        /* author view, in the HAX editor */
+        .author {
+          display: grid;
+          gap: var(--ddd-spacing-2);
+          padding: var(--ddd-spacing-3) var(--ddd-spacing-4);
+          border-top: var(--ddd-border-xs);
+          border-color: var(--line);
+        }
+        .author h3 {
+          margin: 0;
+          font-size: var(--ddd-font-size-4xs);
+          color: var(--heading);
+        }
+        .author textarea {
+          box-sizing: border-box;
+          width: 100%;
+          min-height: 220px;
+          font-family: var(--ddd-font-secondary);
+          font-size: var(--ddd-font-size-4xs);
+          color: var(--fg);
+          background: var(--chip);
+          border: var(--ddd-border-xs);
+          border-color: var(--line);
+          border-radius: var(--ddd-radius-xs);
+          padding: var(--ddd-spacing-2);
+        }
+        .author ul {
+          margin: 0;
+          padding-inline-start: var(--ddd-spacing-5);
+        }
+        @media (forced-colors: active) {
+          .net.lensing .node .lring,
+          .lenskey circle {
+            stroke: CanvasText;
+          }
+          .node.match .halo {
+            stroke: Highlight;
+          }
+        }
+      `]}updated(e){super.updated&&super.updated(e),e.has("_layout")&&this.setAttribute("data-layout",this._layout),e.has("src")&&this.src&&this._load(),e.has("playing")&&this._schedule(),["web","node","tour","step","lens"].some(t=>e.has(t))&&this._models&&this._announce(),["web","node","tour"].some(t=>e.has(t))&&this._menuOpen&&(this._menuOpen=!1),["web","node","tour","_models"].some(t=>e.has(t))&&this._models&&this.dispatchEvent(new CustomEvent("ecosystem-web-trail",{bubbles:!0,composed:!0,detail:{trail:this.trail()}})),this._applyCam(),this._drawIn()}connectedCallback(){super.connectedCallback(),this.addEventListener("keydown",this._key),globalThis.document.addEventListener("fullscreenchange",this._fsChange)}disconnectedCallback(){this.removeEventListener("keydown",this._key),globalThis.document.removeEventListener("fullscreenchange",this._fsChange),clearInterval(this._timer),this._timer=null,clearTimeout(this._swapTimer),globalThis.cancelAnimationFrame(this._raf),super.disconnectedCallback()}async _load(){this._error="";try{const e=await fetch(this.src);if(!e.ok)throw new Error(String(e.status));this.loadBundle(await e.json())}catch{this._error=this.t.loadError}}loadBundle(e){this._bundle=e||{},this._models=ko(this._bundle);const t=this._bundle.webs||{};this._images=Object.assign({},...Object.values(t).map(a=>a&&a.json&&a.json.images||{}),this._bundle.images||{}),this._models[this.web]||(this.web="main"),this._layers=this._bundle.layers||{},this._impact=null,this._edgePrev=null,this._cam=null,this._fit(!1)}get _M(){return this._models?this._models[this.web]:null}_webTitle(e){if(e==="main")return this.t.ecosystemWeb;const t=this._models&&this._models[e];return t&&t.meta.name||e}_webName(e){const t=this._webTitle(e),a=this.t.web;return t.toLowerCase().endsWith(a.toLowerCase())?t:`${t} ${a}`}_parentOf(e){if(e==="main")return null;const t=this._models&&this._models[e],a=t&&t.meta.parent;return a&&a!==e&&this._models[a]?a:"main"}_canOpen(e){return!!(e&&e.web&&this._models[e.web]&&e.web!==this.web)}pathFor(e,t,a,d){const i=this._bundle&&this._bundle.slugs||{};if(a){const r=i[`tour:${e}:${a}`];return r?`/${r}${d>=0?`/step-${d+1}`:""}`:""}return t&&i[`tile:${e}:${t}`]?`/${i[`tile:${e}:${t}`]}`:i[`web:${e}`]?`/${i[`web:${e}`]}`:""}trail(){const e=this._M;if(!e)return[];const t=[];let a=this.web;for(;a;)t.unshift(a),a=this._parentOf(a);const d=t.map(i=>({label:this._webTitle(i),path:this.pathFor(i,"","",-1)}));return this.tour?d.push({label:`${this.t.tour}: ${this._tourLabel()}`,path:this.pathFor(this.web,"",this.tour,-1)}):this.node&&e.nodes.has(this.node)&&d.push({label:e.nodes.get(this.node).label,path:this.pathFor(this.web,this.node,"",-1)}),d}_announce(){this.dispatchEvent(new CustomEvent("ecosystem-web-changed",{bubbles:!0,composed:!0,detail:{web:this.web,node:this.node,tour:this.tour,step:this.step,lens:this.lens,path:this.pathFor(this.web,this.node,this.tour,this.step)}}))}openWeb(e,t){if(!this._models||!this._models[e])return;this.playing=!1;const a=this._net(),d=()=>{this.web=e,this._q="",this.tour="",this.step=-1,this.node=t||"",this.updateComplete.then(()=>{const i=this._target(t);if(!i)return;const r=this._net();if(r&&!Pe()){const s=i.w*.72;this._cam={x:i.x+(i.w-s)/2,y:i.y+(i.w-s)/2,w:s},this._applyCam(),r.removeAttribute("data-swap")}this._camTo(i)})};clearTimeout(this._swapTimer),a&&e!==this.web&&!Pe()?(a.setAttribute("data-swap",""),this._swapTimer=setTimeout(d,Bo)):d()}select(e){this.node=e&&e!==this.node?e:"",this.node&&this._focusOn(this.node)}_target(e){const t=this._M;if(!t)return null;if(e&&t.nodes.has(e)){const i=new Set([e]);return t.edges.forEach(r=>{r.from===e&&i.add(r.to),r.to===e&&i.add(r.from)}),nt(t,[...i],110,620,t.geo.width)}const a=De(this._steps(),this.step),d=[...t.nodes.keys()].filter(i=>!a||a.has(i));return nt(t,d,90,600,t.geo.width)}_focusOn(e){const t=this._target(e);t&&this._camTo(t)}_fit(e){const t=this._target("");t&&this._camTo(t,e!==!1)}_net(){return this.shadowRoot?this.shadowRoot.querySelector("svg.net"):null}_clampW(e){const t=this._M,a=t?t.geo.width*1.15:e;return Math.max(260,Math.min(a,e))}_applyCam(){const e=this._net(),t=this._cam;if(!e||!t)return;e.setAttribute("viewBox",`${t.x.toFixed(1)} ${t.y.toFixed(1)} ${t.w.toFixed(1)} ${t.w.toFixed(1)}`);const a=800/t.w,d=a<.5?"far":a<.8?"mid":"near";e.getAttribute("data-zoom")!==d&&e.setAttribute("data-zoom",d)}_camTo(e,t){globalThis.cancelAnimationFrame(this._raf);const a={x:e.x,y:e.y,w:this._clampW(e.w)};if(a.x=e.x+(e.w-a.w)/2,a.y=e.y+(e.w-a.w)/2,t===!1||!this._cam||Pe()){this._cam=a,this._applyCam();return}const d={...this._cam},i=globalThis.performance.now(),r=s=>{const l=Math.min(1,(s-i)/No);this._cam=To(d,a,Ao(l)),this._applyCam(),l<1&&(this._raf=globalThis.requestAnimationFrame(r))};this._raf=globalThis.requestAnimationFrame(r)}_queueCam(){this._queued||(this._queued=!0,globalThis.requestAnimationFrame(()=>{this._queued=!1,this._applyCam()}))}_metrics(){const t=this._net().getBoundingClientRect(),a=Math.min(t.width,t.height)/this._cam.w;return{r:t,k:a,ox:(t.width-this._cam.w*a)/2,oy:(t.height-this._cam.w*a)/2}}_zoomAt(e,t,a,d){if(!this._cam||!this._net())return;const{r:i,k:r,ox:s,oy:l}=this._metrics(),p=(t??i.left+i.width/2)-i.left-s,n=(a??i.top+i.height/2)-i.top-l,c=this._cam.x+p/r,f=this._cam.y+n/r,h=this._clampW(this._cam.w*e),u=r*this._cam.w/h,g={x:c-p/u,y:f-n/u,w:h};d?this._camTo(g):(globalThis.cancelAnimationFrame(this._raf),this._cam=g,this._queueCam())}_steps(){const e=this._M;return!e||!this.tour?[]:this.tour===R?(e._time||(e._time=Po(e,this.t)),e._time):wo(e,this.tour)}_tourLabel(){const e=this._M;if(this.tour===R)return this.t.overTime;const t=e.tours.find(a=>a.id===this.tour)||e.tours[0];return t?t.label:""}pickTour(e){this._toursOpen=!1,this.playing=!1,this.node="",this.tour=e,this.step=-1,this._fit()}goStep(e){const t=this._steps();if(!t.length)return;this.node="",this.step=Math.max(0,Math.min(t.length-1,e));const a=De(t,this.step),d=this._M;a?this._camTo(nt(d,t[this.step].ids.length?t[this.step].ids:[...a],100,560,d.geo.width)):this._fit(),this.step>=t.length-1&&((this.playing||this._lastStep!==this.step)&&this._engage(),this.playing=!1),this._lastStep=this.step}_engage(){const e=`${this._webTitle(this.web)}: ${this._tourLabel()}`;this.dispatchEvent(new CustomEvent("user-engagement",{bubbles:!0,composed:!0,detail:{activityDisplay:"experienced",objectName:e,objectId:`ecosystem-web:${this.web}:${this.tour}`,resultCompletion:!0}}))}togglePlay(){if(this._q="",!this.tour){const t=this._M;this.tour=t&&t.tours.length?t.tours[0].id:""}const e=this._steps();!this.playing&&this.step>=e.length-1&&(this.step=-1),this.playing=!this.playing,this.playing&&this.goStep(this.step+1)}showAll(){this.playing=!1,this.step=-1,this.node="",this._q="",this._fit()}_schedule(){clearInterval(this._timer),this._timer=null,this.playing&&(this._timer=setInterval(()=>this.goStep(this.step+1),this.tour===R?2600:3200))}_zoom(e){this._zoomAt(e,null,null,!0)}_down(e){if(this._cam){if(this._ptrs=this._ptrs||new Map,this._ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}),globalThis.cancelAnimationFrame(this._raf),this._ptrs.size===1)this._moved=!1,this._drag={x:e.clientX,y:e.clientY,v:{...this._cam}};else if(this._ptrs.size===2){const[t,a]=[...this._ptrs.values()];this._moved=!0,this._drag={pinch:Math.hypot(t.x-a.x,t.y-a.y)||1,w:this._cam.w}}}}_move(e){if(!this._drag||!this._ptrs||!this._ptrs.has(e.pointerId))return;if(this._ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}),this._drag.pinch){if(this._ptrs.size<2)return;const[i,r]=[...this._ptrs.values()],s=Math.hypot(i.x-r.x,i.y-r.y)||1,l=this._drag.w*(this._drag.pinch/s);this._zoomAt(l/this._cam.w,(i.x+r.x)/2,(i.y+r.y)/2);return}const t=e.clientX-this._drag.x,a=e.clientY-this._drag.y;if(!this._moved&&Math.hypot(t,a)<5)return;if(!this._moved){this._moved=!0;const i=e.currentTarget.parentElement;i&&i.setAttribute("data-dragging",""),e.currentTarget.setPointerCapture&&e.currentTarget.setPointerCapture(e.pointerId)}const{k:d}=this._metrics();this._cam={x:this._drag.v.x-t/d,y:this._drag.v.y-a/d,w:this._drag.v.w},this._queueCam()}_up(e){if(this._ptrs&&this._ptrs.delete(e.pointerId),this._ptrs&&this._ptrs.size===1&&this._drag&&this._drag.pinch){const[a]=[...this._ptrs.values()];this._drag={x:a.x,y:a.y,v:{...this._cam}};return}this._drag=null;const t=e.currentTarget&&e.currentTarget.parentElement;t&&t.removeAttribute("data-dragging")}_wheel(e){(e.ctrlKey||e.metaKey)&&(e.preventDefault(),this._zoomAt(Math.exp(e.deltaY*.0025),e.clientX,e.clientY))}_tileClick(e){this._moved||this.select(e)}_tileKey(e,t){(e.key==="Enter"||e.key===" ")&&(e.preventDefault(),this.select(t))}_tileOpen(e){this._canOpen(e)&&this.openWeb(e.web)}toggleLayer(e){const t=new Set(this._hidden);t.has(e)?t.delete(e):t.add(e),this._hidden=t}setLens(e){this.lens=pa.indexOf(e)>=0?e:""}_lensCtx(){const e=this._M;this._impact||(this._impact=zo(this._models));const t=this._models.main,a=new Set;return t&&t.nodes.forEach(d=>{d.group&&d.group.id==="people"&&a.add(d.id)}),{M:e,web:this.web,layers:this._layers||{},impact:this._impact,cut:Mo(e,this._impact),people:a,maintainers:new Set(this._layers&&this._layers.maintainers||[])}}_lensAvailable(e,t){return e==="impact"||e==="evidence"?!0:[...t.M.nodes.values()].some(a=>fa(e,a,t)!=null)}_readings(){const e=this._M;if(!this.lens||!e)return null;const t=`${this.web}:${this.lens}`;if(this._readCache&&this._readCache.key===t)return this._readCache.map;const a=this._lensCtx(),d=new Map;return e.nodes.forEach(i=>d.set(i.id,fa(this.lens,i,a))),this._readCache={key:t,map:d,ctx:a},d}_lensName(e){const t=e.charAt(0).toUpperCase()+e.slice(1);return this.t[`lens${t}`]||e}_bandWord(e,t){return this.t[`${e}${t.toUpperCase()}`]||""}_kb(e){const t=e/1024;return this.t.kb.replace("{n}",t<10?t.toFixed(1):Math.round(t))}_ago(e){return e<1?this.t.today0:e===1?this.t.dayAgo:e<60?this.t.daysAgo.replace("{n}",e):this.t.monthsAgo.replace("{n}",Math.round(e/30.4))}_readingText(e,t){const a=this.t;if(!t)return a.notMeasured;if(e==="fresh")return[a.freshText.replace("{date}",t.date).replace("{ago}",this._ago(t.days)),t.released?a.freshReleased.replace("{date}",t.released):"",t.due?a.freshDue:""].filter(Boolean).join(" ");if(e==="bus"){const d=this._models.main,i=t.who.map(r=>{const s=d&&d.nodes.get(r);return s?s.label:r});return i.length?a.busText.replace("{who}",i.join(", ")):a.busNone}return e==="impact"?(t.webs===1?a.impactText1:a.impactText).replace("{n}",t.count).replace("{w}",t.webs):e==="evidence"?t.count?a.evidenceText.replace("{n}",t.count):a.evidenceNone:e==="reuse"?a.reuseText.replace("{package}",t.package).replace("{n}",t.usedBy).replace("{themes}",t.themes).replace("{total}",t.total||"?"):e==="weight"?a.weightText.replace("{package}",t.package).replace("{gz}",this._kb(t.gz)).replace("{load}",this._kb(t.load)).replace("{adds}",this._kb(t.adds)):e==="parity"?t.op?a.parityOp.replace(/\{(php|nodejs|cli|mcp)\}/g,(d,i)=>t.op[i]?a.yes:a.no):t.band==="s"?a.paritySurface:t.band==="p"?a.parityPlanned:t.dots.map((d,i)=>`${a.parityDots[i]}: ${d==="match"?a.parityMatch:d==="gap"?a.parityGap:a.parityNone}.`).join(" "):""}_dots(e){return e.map((t,a)=>v`<circle class="${t==="match"?"m":t==="gap"?"g":"n"}" cx="${(a-1)*14}" cy="0" r="${t?5:3}"></circle>`)}_lensKey(){const e=this._readings();if(!e)return b;const t=this.lens,a={a:0,b:0,c:0,s:0,p:0,na:0};let d=0;e.forEach(l=>{a[l?l.band:"na"]++,l&&l.due&&d++});const i=t==="parity"&&this.web==="openapi",r=t==="parity"?i?this.t.parityApiAbout:this.t.parityAbout:this.t[`${t}About`],s=t==="parity"&&!i?["a","b","c","s","p"]:["a","b","c"];return m`<div class="lenskey" aria-live="polite">
+      <details class="about">
+        <summary>${this.t.aboutLayer}</summary>
+        <p>${r}</p>
+      </details>
+      ${s.filter(l=>a[l]||["a","b","c"].indexOf(l)>=0).map(l=>m`<span class="k ${l}"
+              ><svg viewBox="-12 -12 24 24" aria-hidden="true">
+                <circle r="9"></circle></svg
+              ><span><b>${a[l]}</b> ${this._bandWord(t,l)}</span></span
+            >`)}
+      ${t==="parity"&&!i?m`<span class="k"
+              ><svg class="dots" viewBox="-27 -8 54 16" aria-hidden="true">
+                ${this._dots(["match","gap",null])}</svg
+              ><span>${this.t.parityDotsKey}</span></span
+            >`:b}
+      ${t==="fresh"?m`<span class="k"
+              ><svg viewBox="-12 -12 24 24" aria-hidden="true">
+                <circle class="due" r="7"></circle></svg
+              ><span><b>${d}</b> ${this.t.freshDueKey}</span></span
+            >`:b}
+      ${a.na?m`<span class="k"
+              ><span><b>${a.na}</b> ${this.t.faded}</span></span
+            >`:b}
+    </div>`}_lensNote(e){const t=this._readings();if(!t)return b;const a=t.get(e.id),d=a&&a.why&&a.why.length?a.why:[];return m`<div class="lensnote">
+      <b
+        >${this._lensName(this.lens)}${a?`: ${this._bandWord(this.lens,a.band)}`:""}</b
+      >${this._readingText(this.lens,a)}
+      ${d.length?m`<ul>
+              ${d.map(i=>m`<li>${i}</li>`)}
+            </ul>`:b}
+    </div>`}_layersStrip(){const e=this._lensCtx(),t=this._M.meta.sectionLabels||{},a=la.filter(i=>this._M.edges.some(r=>r.kind===i)),d=this._layerList(e);return m`<div class="strip">
+      <div class="chips" role="group" aria-label="${this.t.readBy}">
+        <span class="lab">${this.t.readBy}</span>
+        <button
+          class="act"
+          type="button"
+          aria-pressed="${this.lens?"false":"true"}"
+          @click="${()=>{this.setLens(""),this._panel=""}}"
+        >
+          ${this.t.connectionsOnly}
+        </button>
+        ${d.map(i=>m`<button
+              class="act"
+              type="button"
+              aria-pressed="${this.lens===i?"true":"false"}"
+              @click="${()=>{this.setLens(i),this._panel=""}}"
+            >
+              ${this._lensName(i)}
+            </button>`)}
+      </div>
+      <div class="chips" role="group" aria-label="${this.t.show}">
+        <span class="lab">${this.t.show}</span>
+        ${a.map(i=>m`<button
+              class="act layer"
+              type="button"
+              data-k="${i}"
+              aria-pressed="${this._hidden.has(i)?"false":"true"}"
+              @click="${()=>this.toggleLayer(i)}"
+            >
+              <simple-icon-lite
+                icon="${this._kindIcon(i)}"
+                aria-hidden="true"
+              ></simple-icon-lite>
+              ${t[i]||this.t[i]}
+            </button>`)}
+      </div>
+    </div>`}_layerList(e){const t=e||this._lensCtx();return pa.filter(a=>a===this.lens||this._lensAvailable(a,t))}_layerCard(){if(this.compact||!this.lens||!this._M)return b;const e=this._layerList(),t=Math.max(0,e.indexOf(this.lens)),a=d=>this.setLens(e[(t+d+e.length)%e.length]);return m`<section
+      class="layercard"
+      aria-label="${this.t.readBy}: ${this._lensName(this.lens)}"
+    >
+      <div class="lc-head">
+        <button
+          type="button"
+          class="lc-btn"
+          aria-label="${this.t.prevLayer}"
+          title="${this.t.prevLayer}"
+          ?disabled="${e.length<2}"
+          @click="${()=>a(-1)}"
+        >
+          ‹
+        </button>
+        <p>
+          <span class="lab">${this.t.readBy}</span>
+          <b>${this._lensName(this.lens)}</b>
+          <span class="lab">${t+1} ${this.t.stepOf} ${e.length}</span>
+        </p>
+        <button
+          type="button"
+          class="lc-btn"
+          aria-label="${this.t.nextLayer}"
+          title="${this.t.nextLayer}"
+          ?disabled="${e.length<2}"
+          @click="${()=>a(1)}"
+        >
+          ›
+        </button>
+        <button
+          type="button"
+          class="lc-btn"
+          aria-label="${this.t.layerOff}"
+          title="${this.t.layerOff}"
+          @click="${()=>this.setLens("")}"
+        >
+          ×
+        </button>
+      </div>
+      ${this._lensKey()}
+    </section>`}_hits(){return this._q&&this._M?Ro(this._M,this._q):[]}_searchStrip(){const e=this._hits(),t=e.slice(0,ua),a=t.length?Math.min(this._qAct,t.length-1):-1,d=!!this._q;return m`<div class="strip">
+      <div class="search">
+        <input
+          id="q"
+          type="search"
+          role="combobox"
+          aria-expanded="${d?"true":"false"}"
+          aria-controls="qres"
+          aria-autocomplete="list"
+          aria-activedescendant="${a>=0?`qo-${t[a].id}`:b}"
+          autocomplete="off"
+          placeholder="${this.t.searchPlaceholder}"
+          aria-label="${this.t.searchLabel}"
+          .value="${this._q}"
+          @input="${i=>{this._q=i.target.value,this._qAct=0}}"
+          @keydown="${this._qKey}"
+        />
+        <ul
+          class="qres"
+          id="qres"
+          role="listbox"
+          aria-label="${this.t.searchLabel}"
+          ?hidden="${!d}"
+        >
+          ${d?m`<li class="qh" role="presentation">
+                    ${e.length}
+                    ${e.length===1?this.t.searchMatch:this.t.searchMatches}
+                  </li>
+                  ${t.length?t.map((i,r)=>m`<li
+                              role="option"
+                              id="qo-${i.id}"
+                              aria-selected="${r===a?"true":"false"}"
+                              @pointerdown="${s=>{s.preventDefault(),this.pick(i.id)}}"
+                            >
+                              <span class="ql"
+                                >${i.label}<span class="qg"
+                                  >${i.group?i.group.label:""}</span
+                                ></span
+                              ><span class="qc"
+                                >${Io(this._M,i.id)} ${this.t.links}</span
+                              >
+                            </li>`):m`<li class="qe" role="presentation">
+                          ${this.t.searchNone}
+                        </li>`}`:b}
+        </ul>
+      </div>
+    </div>`}_qKey(e){const t=this._hits().slice(0,ua);if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(e.preventDefault(),!t.length)return;const a=e.key==="ArrowDown"?1:-1;this._qAct=(this._qAct+a+t.length)%t.length}else e.key==="Enter"?(e.preventDefault(),t[this._qAct]&&this.pick(t[this._qAct].id)):e.key==="Escape"&&(this._q="");e.stopPropagation()}pick(e){const t=this._M,a=t&&t.nodes.get(e);if(!a)return;this._q="";const d=De(this._steps(),this.step);d&&!d.has(e)&&(this.playing=!1,this.step=-1),a.tier===4&&this._hidden.has("contrib")&&this.toggleLayer("contrib"),this.node=e,this._focusOn(e)}_toggle(e){this._panel=this._panel===e?"":e,this._panel==="search"&&this.updateComplete.then(()=>{const t=this.shadowRoot.querySelector("#q");t&&t.focus()})}setLayout(e){this._layout=e==="below"?"below":"side",Vd(ga,this._layout)}present(e){this._presenting=e===void 0?!this._presenting:!!e,this.toggleAttribute("data-presenting",this._presenting);const t=globalThis.document;if(this._presenting)try{const a=this.requestFullscreen&&this.requestFullscreen();a&&a.catch&&a.catch(()=>{})}catch{}else if(Zd(this.getRootNode(),this))try{const a=t.exitFullscreen();a&&a.catch&&a.catch(()=>{})}catch{}this.updateComplete.then(()=>this._fit(!1))}_fsChange(){!globalThis.document.fullscreenElement&&this._presenting&&this.present(!1)}_key(e){if(!((e.composedPath?e.composedPath():[]).some(d=>d&&(d.tagName==="INPUT"||d.tagName==="TEXTAREA"))||!this._M||this.compact)){if(e.key==="Escape"&&(this._toursOpen||this._panel||this._menuOpen)){this._toursOpen=!1,this._panel="",this._menuOpen=!1;return}if(e.key==="/"){e.preventDefault(),this._panel!=="search"&&this._toggle("search");return}if(e.key==="ArrowRight"||e.key==="PageDown"){if(!this.tour)return;e.preventDefault(),this.playing=!1,this.goStep(this.step+1)}else if(e.key==="ArrowLeft"||e.key==="PageUp"){if(!this.tour)return;e.preventDefault(),this.playing=!1,this.goStep(this.step-1)}else e.key==="+"||e.key==="="?this._zoom(1/1.4):e.key==="-"?this._zoom(1.4):e.key==="0"?this._fit():e.key==="Escape"&&this._presenting&&this.present(!1)}}haxHooks(){return{editModeChanged:"haxeditModeChanged"}}haxeditModeChanged(e){this._editing=!!e}_author(){const e=(this._bundle&&this._bundle.webs||{})[this.web]||{},t=typeof e.json=="string"?e.json:JSON.stringify(e.json||{},null,2),a=this._srcTab==="json"?t:e.mmd||"",d=`${this.web==="main"?"hax-ecosystem":`hax-${this.web}`}.${this._srcTab==="json"?"json":"mmd"}`,i=this._M.errors||[];return m`<section class="author" aria-label="${this.t.authorSource}">
+      <h3>${this.t.authorSource}</h3>
+      <p class="hint">${this.t.authorHelp}</p>
+      <div class="chips" role="group" aria-label="${this.t.authorSource}">
+        ${["mmd","json"].map(r=>m`<button
+              class="act"
+              type="button"
+              aria-pressed="${this._srcTab===r?"true":"false"}"
+              @click="${()=>{this._srcTab=r}}"
+            >
+              ${this.web==="main"?"hax-ecosystem":`hax-${this.web}`}.${r}
+            </button>`)}
+        <button
+          class="act"
+          type="button"
+          @click="${r=>this._copy(r,a)}"
+        >
+          ${this.t.copy}
+        </button>
+      </div>
+      <textarea
+        readonly
+        spellcheck="false"
+        aria-label="${d}"
+        .value="${a}"
+      ></textarea>
+      <p class="relhead">
+        ${i.length?this.t.problems:this.t.noProblems}
+      </p>
+      ${i.length?m`<ul>
+              ${i.map(r=>m`<li>${r}</li>`)}
+            </ul>`:b}
+    </section>`}_copy(e,t){const a=e.currentTarget,d=()=>{a.textContent=this.t.copied};try{const i=globalThis.navigator.clipboard;i&&i.writeText&&i.writeText(t).then(d,()=>{})}catch{}}_shape(e,t){const a=t/2;if(e.shape==="circle")return v`<circle class="tl" r="${a}"></circle>`;if(e.shape==="hex"){const d=a*1.1,i=[];for(let r=0;r<6;r++){const s=-Math.PI/2+r*Math.PI/3;i.push(`${(d*Math.cos(s)).toFixed(1)},${(d*Math.sin(s)).toFixed(1)}`)}return v`<polygon class="tl" points="${i.join(" ")}" stroke-linejoin="round"></polygon>`}if(e.shape==="cyl"){const d=t*.15;return v`<path class="tl" d="M${-a} ${-a+d}A${a} ${d} 0 0 1 ${a} ${-a+d}V${a-d}A${a} ${d} 0 0 1 ${-a} ${a-d}Z"></path><path class="rim" d="M${-a} ${-a+d}A${a} ${d} 0 0 0 ${a} ${-a+d}"></path>`}if(e.shape==="pill"){const d=a*1.3,i=a*.86;return v`<rect class="tl" x="${-d}" y="${-i}" width="${d*2}" height="${i*2}" rx="${i}"></rect>`}if(e.shape==="talk"){const d=a*1.25;return v`<polygon class="tl" points="${-d},${-a} ${d},${-a} ${d},${a} ${-d},${a} ${-d+10},0" stroke-linejoin="round"></polygon>`}if(e.shape==="org"){const d=a*1.22;return v`<rect class="tl" x="${-d}" y="${-a}" width="${d*2}" height="${t}" rx="${(t*.14).toFixed(1)}"></rect><rect class="inset" x="${-d+4}" y="${-a+4}" width="${d*2-8}" height="${t-8}" rx="${(t*.08).toFixed(1)}"></rect>`}return v`<rect class="tl" x="${-a}" y="${-a}" width="${t}" height="${t}" rx="${(t*.24).toFixed(1)}"></rect>`}_halo(e,t){const a=t/2+5;if(e.shape==="circle"||e.shape==="hex")return v`<circle class="halo" r="${e.shape==="hex"?a+3:a}"></circle>`;const d=e.shape==="pill"?t/2*1.3+5:e.shape==="org"?t/2*1.22+5:e.shape==="talk"?t/2*1.25+5:a;return v`<rect class="halo" x="${-d}" y="${-a}" width="${d*2}" height="${a*2}" rx="${t*.25}"></rect>`}_asset(e){if(/^data:/i.test(e||""))return ct(e);try{const t=new URL(this.src||"./",globalThis.document.baseURI);return ct(new URL(e,t).href)}catch{return"#"}}_icon(e,t){const a=this._images||{};if(e.image&&a[e.image]){const p=t/2-4;return v`<image href="${this._asset(a[e.image])}" x="${-p}" y="${-p}" width="${p*2}" height="${p*2}" preserveAspectRatio="xMidYMid slice"></image>`}if(e.mono){const p=t*(e.mono.length<=2?.4:e.mono.length===3?.32:.26);return v`<text class="mono" style="font-size:${p.toFixed(1)}px">${e.mono}</text>`}const d={pill:.5,cyl:.5,hex:.56,org:.58,talk:.52}[e.shape]||.54,i=t*d,r=e.shape==="cyl"?t*.06:0,s=e.shape==="talk"?4:0,l=this._glyph(e.icon||"icons:help");if(!l)return b;if(l.art){const p=Fo(e.label),n=t*(p.length<=2?.36:.28);return v`<image class="art" href="${ct(l.art)}" x="${(-i/2+s).toFixed(1)}" y="${(-i/2+r).toFixed(1)}" width="${i.toFixed(1)}" height="${i.toFixed(1)}" aria-hidden="true"></image><text class="mono art-fb" style="font-size:${n.toFixed(1)}px">${p}</text>`}return v`<svg class="gl" x="${(-i/2+s).toFixed(1)}" y="${(-i/2+r).toFixed(1)}" width="${i.toFixed(1)}" height="${i.toFixed(1)}" viewBox="${l.vb}" aria-hidden="true">${l.shapes.map(jo)}</svg>`}_glyph(e){if(me.has(e))return me.get(e);const a=(this._bundle&&this._bundle.icons||{})[e];if(a&&a.d){const i=ca(a.d,a.vb);return me.set(e,i),i}const d=L.getIcon(e);return typeof d!="string"||(me.set(e,null),fetch(d).then(i=>i.ok?i.text():"").then(i=>{me.set(e,ca(i)),this.requestUpdate()}).catch(()=>{})),null}_tile(e,t,a,d,i,r){const s=e.tier,l=this._M.geo.sizes,p=l[s]!=null?l[s]:l[l.length-1],n=p/2,c=e.doc.status;e._lines||(e._lines=vo(e.label,xo(e,s)));const f=e._lines,h=(e.shape==="pill"?n*.86:e.shape==="hex"?n*1.1:n)+16,u=["node",`t${s}`,c?`st-${c}`:"",this.node===e.id?"sel":"",a.has(e.id)?"rel":"",t&&!t.has(e.id)?"off":"",r&&r.has(e.id)?"match":""],g=i?i.get(e.id):null;i&&u.push(`lens-${g?g.band:"na"}`);const y=u.filter(Boolean).join(" "),_=`--tile:${e.color};--glyph:${uo(e.color)}`,w=this._canOpen(e),k=i?v`<g aria-hidden="true"><circle class="lring" r="${(n+9).toFixed(1)}"></circle>
+        ${g&&g.dots?v`<g class="ldots" transform="translate(0 ${(-n-15).toFixed(1)})">${this._dots(g.dots)}</g>`:b}
+        ${g&&(g.badge!=null||g.due)?v`<g class="lbadge" transform="translate(${(-n+2).toFixed(1)} ${(-n+2).toFixed(1)})">${g.due?v`<circle class="due" r="7"></circle>`:v`<circle r="10"></circle><text>${g.badge}</text>`}</g>`:b}</g>`:b,S=v`<g class="body">${k}${this._halo(e,p)}${this._shape(e,p)}<g class="ic" aria-hidden="true">${this._icon(e,p)}</g>
+      ${c==="prerelease"?v`<circle class="badge pre" cx="${n-1}" cy="${-n+1}" r="7"></circle>`:b}
+      ${w?v`<circle class="badge web" cx="${n-1}" cy="${n-1}" r="9"></circle><path class="badge-ic" d="M${n-5} ${n-1}h8M${n-1} ${n-5}v8"></path>`:b}</g>
+      <text class="lb" y="${h}">${f.map((C,Y)=>v`<tspan x="0" dy="${Y?14:0}">${C}${Y<f.length-1?" ":""}</tspan>`)}</text>`;return d?v`<g class="${y}" transform="translate(${e.x.toFixed(1)} ${e.y.toFixed(1)})" style="${_}">${S}</g>`:v`<g class="${y}" transform="translate(${e.x.toFixed(1)} ${e.y.toFixed(1)})" style="${_}"
+      data-web="${this.web}" data-id="${e.id}" tabindex="${t&&!t.has(e.id)?-1:0}" role="button" aria-pressed="${this.node===e.id?"true":"false"}"
+      aria-label="${e.label}${w?`, ${this.t.open} ${this._webName(e.web)}`:""}"
+      @click="${()=>this._tileClick(e.id)}" @dblclick="${()=>this._tileOpen(e)}" @keydown="${C=>this._tileKey(C,e.id)}">
+      <circle class="hit" r="${Math.max(n+4,14).toFixed(1)}"></circle>
+      ${S}
+    </g>`}_drawing(){const e=this._M,t=De(this._steps(),this.step),a=new Set(this.node?e.edges.filter(c=>c.from===this.node||c.to===this.node):[]),d=new Set([...a].flatMap(c=>[c.from,c.to]));e._ordered||(e._ordered=[...e.nodes.values()].sort((c,f)=>f.tier-c.tier));const i=e._ordered,r=e.geo.center,s=i.filter(c=>d.has(c.id)&&c.id!==this.node);this.node&&e.nodes.has(this.node)&&s.push(e.nodes.get(this.node));const l=this._readings(),p=this._q?new Set(this._hits().map(c=>c.id)):null,n=["net",this.node?"focus":"",l?"lensing":"",p?"searching":"",...[...this._hidden].map(c=>`hide-${c}`)].filter(Boolean).join(" ");return m`<div class="stage">
+      ${this._layerCard()}
+      <svg
+        class="${n}"
+        role="group"
+        aria-label="${this._webTitle(this.web)}"
+        @pointerdown="${this._down}"
+        @pointermove="${this._move}"
+        @pointerup="${this._up}"
+        @pointercancel="${this._up}"
+        @wheel="${this._wheel}"
+      >
+        <g class="edges">
+          ${Ae(e.edges,(c,f)=>`${this.web}:${f}`,(c,f)=>{const h=t&&!(t.has(c.from)&&t.has(c.to));return c._d||(c._d=na(e,c,r)),v`<path class="edge k-${c.kind} ${h?"off":""}" data-i="${f}" d="${c._d}"></path>`})}
+        </g>
+        <g class="nodes">
+          ${Ae(i,c=>`${this.web}:${c.id}`,c=>this._tile(c,t,d,!1,l,p))}
+        </g>
+        <rect
+          class="scrim"
+          x="-100000"
+          y="-100000"
+          width="200000"
+          height="200000"
+        ></rect>
+        <g class="lift" aria-hidden="true">
+          ${Ae([...a],c=>`${this.web}:${this.node}:${e.edges.indexOf(c)}`,c=>v`<path class="edge k-${c.kind} hot enter ${c.to===this.node?"rev":""}" pathLength="1" d="${c._d||na(e,c,r)}" @animationend="${this._edgeDone}"></path>`)}
+          ${Ae(s,c=>`${this.web}:${this.node}:${c.id}`,c=>this._tile(c,t,d,!0,l,p))}
+        </g>
+      </svg>
+      <p class="hint zoomhint">${this.t.dragHint}</p>
+      <div class="mapctl">
+        <button
+          type="button"
+          aria-label="${this.t.zoomIn}"
+          title="${this.t.zoomIn}"
+          @click="${()=>this._zoom(1/1.4)}"
+        >
+          <simple-icon-lite
+            icon="icons:zoom-in"
+            aria-hidden="true"
+          ></simple-icon-lite>
+        </button>
+        <button
+          type="button"
+          aria-label="${this.t.zoomOut}"
+          title="${this.t.zoomOut}"
+          @click="${()=>this._zoom(1.4)}"
+        >
+          <simple-icon-lite
+            icon="icons:zoom-out"
+            aria-hidden="true"
+          ></simple-icon-lite>
+        </button>
+        <button
+          type="button"
+          aria-label="${this.t.fit}"
+          title="${this.t.fit}"
+          @click="${()=>this._fit()}"
+        >
+          <simple-icon-lite
+            icon="image:center-focus-strong"
+            aria-hidden="true"
+          ></simple-icon-lite>
+        </button>
+      </div>
+    </div>`}_drawIn(){const e=this._net();if(!e){this._edgePrev=null;return}const t=e.querySelectorAll(".edges path.edge"),a=new Map;t.forEach(s=>a.set(s.dataset.i,s.classList.contains("off")?0:1));const d=this._edgePrev,i=d&&d.web===this.web?d.map:null;if(this._edgePrev={web:this.web,map:a},!d||Pe())return;const r=[];if(i)t.forEach(s=>{const l=i.get(s.dataset.i);a.get(s.dataset.i)===1&&l===0&&r.push(s)});else{const s=[...t].filter(l=>a.get(l.dataset.i)>=1);r.push(...s.length<=160?s:s.filter(l=>l.classList.contains("k-pillar")))}r.length&&(r.forEach(s=>s.classList.remove("enter","rev")),e.getBoundingClientRect(),r.forEach(s=>{s.setAttribute("pathLength","1"),s.classList.add("enter"),s.addEventListener("animationend",this._edgeDone,{once:!0})}))}_edgeDone(e){e.target.classList.remove("enter","rev"),e.target.removeAttribute("pathLength")}async _revealActive(){await this.updateComplete;const e=this.shadowRoot.querySelector("#sitemenu"),t=e?e.querySelector("slot"):null;if(!t)return;const a=this.shadowRoot.querySelector(".top");a&&e.getBoundingClientRect().bottom>globalThis.innerHeight&&a.scrollIntoView({block:"start"}),await new Promise(r=>setTimeout(r,150));let d=null;const i=r=>{const s=r.querySelectorAll("*");for(let l=0;l<s.length&&!d;l++){const p=s[l];p.getAttribute("aria-current")==="page"||p.localName==="map-menu-item"&&p.hasAttribute("active")?d=p:p.shadowRoot&&i(p.shadowRoot)}};if(t.assignedElements({flatten:!0}).forEach(r=>{d||i(r)}),d){const r=e.getBoundingClientRect(),s=d.getBoundingClientRect();e.scrollTop+=s.top-r.top-r.height/2+s.height/2}}_kindIcon(e){return{pillar:"icons:account-balance",contrib:"social:person",org:"social:domain",schema:"icons:assignment",rel:"icons:compare-arrows"}[e]||"icons:compare-arrows"}_linkIcon(e){return{repo:"icons:code",npm:"icons:archive",docs:"icons:description",site:"icons:language",profile:"social:person",issue:"icons:bug-report",demo:"icons:touch-app",example:"icons:lightbulb-outline",recording:"av:videocam",slides:"image:slideshow",source:"icons:description"}[e]||"icons:language"}_outLink(e,t,a){return m`<a class="out" href="${t}" target="_blank" rel="noopener"
+      ><simple-icon-lite
+        icon="${this._linkIcon(e)}"
+        aria-hidden="true"
+      ></simple-icon-lite
+      ><span>${a}</span
+      ><simple-icon-lite
+        class="away"
+        icon="icons:open-in-new"
+        aria-hidden="true"
+      ></simple-icon-lite
+      ><span class="sr-only"
+        >${this.t.newTab||"(opens in a new tab)"}</span
+      ></a
+    >`}_growthLink(e){return m`<a class="out" href="${e}"
+      ><simple-icon-lite
+        icon="icons:trending-up"
+        aria-hidden="true"
+      ></simple-icon-lite
+      ><span>${this.t.whenContributing}</span></a
+    >`}async _goAlong(e){this.select(e),await this.updateComplete;const t=this.shadowRoot.querySelector(".stage"),a=this.shadowRoot.querySelector(".rail h3");if(a&&(a.setAttribute("tabindex","-1"),a.focus({preventScroll:!0})),!t)return;const d=t.getBoundingClientRect(),i=globalThis.innerHeight||0;if(Math.min(d.bottom,i)-Math.max(d.top,0)<Math.min(d.height,i)*.6){const s=globalThis.matchMedia&&globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;t.scrollIntoView({block:"start",behavior:s?"auto":"smooth"})}}_sentence(e,t){const a=this._M,d=a.nodes.get(e.from),i=a.nodes.get(e.to),r=e.from===t?i:d,s=e.label||this.t.connects;return m`<li>
+      <button
+        type="button"
+        class="rel"
+        data-k="${e.kind}"
+        data-web="${this.web}"
+        data-id="${r.id}"
+        @click="${()=>this._goAlong(r.id)}"
+      >
+        <simple-icon-lite
+          class="kind"
+          icon="${this._kindIcon(e.kind)}"
+          aria-hidden="true"
+        ></simple-icon-lite>
+        <span class="said">
+          ${e.from===t?m`<span class="v">${s}</span>
+                  <span class="to">${i.label}</span>`:m`<span class="to">${d.label}</span>
+                  <span class="v">${s} ${i.label}</span>`}
+        </span>
+        <span class="go" aria-hidden="true"
+          ><simple-icon-lite icon="icons:arrow-forward"></simple-icon-lite
+        ></span>
+      </button>
+    </li>`}_rail(){const e=this._M;if(!this.node||!e.nodes.has(this.node)){const l=this._parentOf(this.web);return m`<aside class="rail" aria-label="${this.t.overview}">
+        <h3>
+          ${this.web==="main"?this.t.howToRead:this._webTitle(this.web)}
+        </h3>
+        <p class="hint">
+          ${this.web==="main"?this.t.howToReadText:e.meta.about||""}
+        </p>
+        ${l&&!this.siteNav?m`<button class="act" type="button" @click="${()=>this.openWeb(l)}">${this.t.backTo} ${this._webName(l)}</button>`:b}
+      </aside>`}const t=e.nodes.get(this.node),a=t.doc||{},d=e.meta.sectionLabels||{},i=e.edges.filter(l=>l.from===t.id||l.to===t.id),r={prerelease:this.t.prerelease,planned:this.t.planned,gap:this.t.gap,"in-progress":this.t.inProgress},s=t.portal===!0?"main":t.portal;return m`<aside class="rail" aria-label="${t.label}">
+      <div>
+        <h3>${t.label}</h3>
+        <div class="grp">${t.group?t.group.label:""}</div>
+      </div>
+      ${this._lensNote(t)}
+      ${a.status?m`<span class="st ${a.status}">${a.status==="released"&&a.version?`${a.version}`:r[a.status]||a.status}</span>`:b}
+      ${a.desc?m`<p>${a.desc}</p>`:b}
+      ${a.source&&a.source.url||Object.keys(a.links||{}).length?m`<div class="lnks">${a.source&&a.source.url?this._outLink("source",Oe(a.source.url),`${this.t.source}: ${a.source.label}`):b}${Object.entries(a.links||{}).map(([l,p])=>l==="growth"?this._growthLink(Oe(p)):this._outLink(l,Oe(p),Ho[l]||l))}</div>`:b}
+      ${this._canOpen(t)?m`<button class="act primary" type="button" @click="${()=>this.openWeb(t.web)}">${this.t.open} ${this._webName(t.web)}</button>`:b}
+      ${this.web!=="main"&&s&&this._models[s]?m`<button class="act" type="button" @click="${()=>this.openWeb(s,t.id)}">${this.t.showIn} ${this._webName(s)}</button>`:b}
+      ${a.note?m`<p class="note">${a.note}</p>`:b}
+      ${la.map(l=>{const p=i.filter(n=>n.kind===l);return p.length?m`<p class="relhead" data-k="${l}">
+                <simple-icon-lite
+                  icon="${this._kindIcon(l)}"
+                  aria-hidden="true"
+                ></simple-icon-lite
+                >${d[l]||this.t[l]} · ${p.length}
+              </p>
+              <ul class="rels">
+                ${p.map(n=>this._sentence(n,t.id))}
+              </ul>`:b})}
+      <button class="act" type="button" @click="${()=>this.select(null)}">
+        ${this.t.clear}
+      </button>
+    </aside>`}_list(){const e=this._M;return m`<div class="list">
+      ${e.groups.map(t=>{const a=[...e.nodes.values()].filter(d=>d.group===t);return a.length?m`<section>
+              <h3>${t.label}</h3>
+              <ul>
+                ${a.map(d=>m`<li><button type="button" aria-pressed="${this.node===d.id?"true":"false"}" @click="${()=>this.select(d.id)}">${d.label}</button></li>`)}
+              </ul>
+            </section>`:b})}
+    </div>`}_tours(){const e=this._M,t=e.tours.filter(r=>r.kind!=="story"),a=e.tours.filter(r=>r.kind==="story"),d=r=>m`<button
+        class="act"
+        type="button"
+        aria-pressed="${this.tour===r.id?"true":"false"}"
+        @click="${()=>this.pickTour(r.id)}"
+      >
+        ${r.label}
+      </button>`,i=e.meta.noTimeline?b:m`<button
+          class="act"
+          type="button"
+          aria-pressed="${this.tour===R?"true":"false"}"
+          @click="${()=>this.pickTour(R)}"
+        >
+          ${this.t.overTime}
+        </button>`;return m`<div
+      class="tours panel"
+      id="tourlist"
+      ?hidden="${!this._toursOpen}"
+    >
+      ${t.length||i!==b?m`<div class="chips"><span class="lab">${this.t.tourFor}</span>${t.map(d)}${i}</div>`:b}
+      ${a.length?m`<div class="chips"><span class="lab">${this.t.followAStory}</span>${a.map(d)}</div>`:b}
+    </div>`}_webOrder(){const e=(this._bundle&&this._bundle.order||[]).filter(t=>this._models[t]);return Object.keys(this._models).forEach(t=>{e.includes(t)||e.push(t)}),e}_websStrip(){const e=this._webOrder(),t=this._M,a=[],d=n=>{n&&n!==this.web&&this._models[n]&&!a.includes(n)&&a.push(n)};e.forEach(n=>{n!=="main"&&this._parentOf(n)===this.web&&d(n)}),t.nodes.forEach(n=>{this._canOpen(n)&&d(n.web)});const i=n=>{let c=0,f=this._parentOf(n);for(;f&&c<8;)c++,f=this._parentOf(f);return c},r=[],s=n=>{e.forEach(c=>{c==="main"||r.includes(c)||this._parentOf(c)===n&&(r.push(c),s(c))})};this._models.main&&r.push("main"),s("main"),e.forEach(n=>{r.includes(n)||r.push(n)});const l=n=>{this._panel="",this.openWeb(n)},p=(n,c)=>m`<li style="--depth:${c}">
+        <button
+          type="button"
+          class="webjump"
+          aria-current="${n===this.web?"page":"false"}"
+          @click="${()=>l(n)}"
+        >
+          ${this._webTitle(n)}
+        </button>
+      </li>`;return m`${a.length&&this.web!=="main"?m`<div class="websec">
+              <h3 class="lab">${this.t.websFromHere}</h3>
+              <ul class="webjumps">
+                ${a.map(n=>p(n,0))}
+              </ul>
+            </div>`:b}
+      <div class="websec">
+        <h3 class="lab">${this.t.websAll}</h3>
+        <ul class="webjumps tree">
+          ${r.map(n=>p(n,i(n)))}
+        </ul>
+      </div>`}_bar(){const e=this._M,t=this._steps(),a=e.tours.find(l=>l.id===this.tour)||e.tours[0],d=this.tour?this._tourLabel():a.label,i=this.step>=0&&t[this.step],r=i?(this.step+1)/t.length*100:0,s=this.step>=t.length-1&&this.step>=0;return m`<div class="bar">
+      <div class="cap" aria-live="polite">
+        <div class="n">
+          ${i?this.tour===R?i.label:`${d} \xB7 ${this.step+1} ${this.t.stepOf} ${t.length}`:this.t.overview}
+        </div>
+        <div>
+          ${i?i.caption:this.tour===R?this.t.growTheWeb:`${this.t.pressPlay}: ${d}.`}
+        </div>
+        <div class="progress"><b style="width:${r}%"></b></div>
+      </div>
+      <div class="btns">
+        <button
+          class="act primary"
+          type="button"
+          aria-label="${this.t.previous}"
+          @click="${()=>{this.playing=!1,this.goStep(this.step-1)}}"
+        >
+          ‹
+        </button>
+        <button class="act primary" type="button" @click="${this.togglePlay}">
+          ${this.playing?this.t.pause:s?this.t.replay:this.t.play}
+        </button>
+        <button
+          class="act primary"
+          type="button"
+          aria-label="${this.t.next}"
+          @click="${()=>{this.playing=!1,this.tour||(this.tour=a.id),this.goStep(this.step+1)}}"
+        >
+          ›
+        </button>
+        <button class="act" type="button" @click="${this.showAll}">
+          ${this.t.showAll}
+        </button>
+      </div>
+    </div>`}_crumbs(){const e=[];let t=this._parentOf(this.web);for(;t;)e.unshift(t),t=this._parentOf(t);return e.length?m`${e.map(a=>m`<button type="button" @click="${()=>this.openWeb(a)}">${this._webTitle(a)}</button> › `)}${this._webTitle(this.web)}`:this.t.interactiveWeb}render(){if(this._error)return m`<p class="msg" role="alert">${this._error}</p>`;if(!this._M)return m`<p class="msg" role="status" aria-busy="true">
+        ${this.t.loading}
+      </p>`;if(this.compact)return this._drawing();const e=this._M,t=this.tour===R?{label:this.t.overTime}:this.tour?e.tours.find(i=>i.id===this.tour):null,a=e.tours.length>0||!e.meta.noTimeline,d=m`<svg
+      class="chev"
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M6 9l6 6 6-6"></path>
+    </svg>`;return m`<div class="top">
+        <header class="${this.siteNav?"withmenu":""}">
+          ${this.siteNav?m`<button
+                    class="act menubtn"
+                    type="button"
+                    aria-label="${this.t.siteMenu}"
+                    title="${this.t.siteMenu}"
+                    aria-expanded="${this._menuOpen?"true":"false"}"
+                    aria-controls="sitemenu"
+                    @click="${()=>{this._menuOpen=!this._menuOpen,this._menuOpen&&(this._toursOpen=!1,this._panel="",this._revealActive())}}"
+                  >
+                    <simple-icon-lite
+                      icon="icons:menu"
+                      aria-hidden="true"
+                    ></simple-icon-lite>
+                  </button>
+                  <h2 class="sr-only">${this._webTitle(this.web)}</h2>`:m`<div class="titles">
+                  <p class="eyebrow">${this._crumbs()}</p>
+                  <h2>${this._webTitle(this.web)}</h2>
+                </div>`}
+          <div class="actions">
+            ${Object.keys(this._models).length>1?m`<button
+                    class="act menu withicon"
+                    type="button"
+                    aria-expanded="${this._panel==="webs"?"true":"false"}"
+                    aria-controls="weblist"
+                    @click="${()=>{this._toggle("webs"),this._toursOpen=!1,this._menuOpen=!1}}"
+                  >
+                    <simple-icon-lite
+                      icon="hardware:device-hub"
+                      aria-hidden="true"
+                    ></simple-icon-lite
+                    >${this.t.webs}${d}
+                  </button>`:b}
+            ${a?m`<button
+                    class="act menu withicon"
+                    type="button"
+                    ?data-on="${!!t}"
+                    aria-expanded="${this._toursOpen?"true":"false"}"
+                    aria-controls="tourlist"
+                    @click="${()=>{this._toursOpen=!this._toursOpen,this._toursOpen&&(this._panel="",this._menuOpen=!1)}}"
+                  >
+                    <simple-icon-lite
+                      icon="maps:map"
+                      aria-hidden="true"
+                    ></simple-icon-lite
+                    >${t?m`${this.t.tour}: <b>${t.label}</b>`:this.t.tours}${d}
+                  </button>`:b}
+            ${t?m`<button
+                    class="act"
+                    type="button"
+                    @click="${()=>this.pickTour("")}"
+                  >
+                    ${this.t.endTour}
+                  </button>`:b}
+            <button
+              class="act menu withicon"
+              type="button"
+              ?data-on="${!!this.lens}"
+              aria-expanded="${this._panel==="layers"?"true":"false"}"
+              aria-controls="layers"
+              @click="${()=>{this._toggle("layers"),this._toursOpen=!1,this._menuOpen=!1}}"
+            >
+              <simple-icon-lite
+                icon="maps:layers"
+                aria-hidden="true"
+              ></simple-icon-lite
+              >${this.lens?m`${this.t.layer}: <b>${this._lensName(this.lens)}</b>`:this.t.layers}${d}
+            </button>
+            <button
+              class="act withicon"
+              type="button"
+              aria-expanded="${this._panel==="search"?"true":"false"}"
+              aria-controls="search"
+              @click="${()=>{this._toggle("search"),this._toursOpen=!1,this._menuOpen=!1}}"
+            >
+              <simple-icon-lite
+                icon="icons:search"
+                aria-hidden="true"
+              ></simple-icon-lite
+              >${this.t.search}
+            </button>
+            <button
+              class="act withicon"
+              type="button"
+              aria-pressed="${this._presenting?"true":"false"}"
+              @click="${()=>this.present()}"
+            >
+              <simple-icon-lite
+                icon="${this._presenting?"icons:fullscreen-exit":"icons:fullscreen"}"
+                aria-hidden="true"
+              ></simple-icon-lite
+              >${this._presenting?this.t.exitPresent:this.t.present}
+            </button>
+            <div class="layoutpick" role="group" aria-label="${this.t.layout}">
+              ${[["side","icons:view-column",this.t.layoutSide],["below","icons:view-agenda",this.t.layoutBelow]].map(([i,r,s])=>m`<button
+                    class="act withicon"
+                    type="button"
+                    aria-pressed="${this._layout===i?"true":"false"}"
+                    @click="${()=>this.setLayout(i)}"
+                  >
+                    <simple-icon-lite
+                      icon="${r}"
+                      aria-hidden="true"
+                    ></simple-icon-lite
+                    >${s}
+                  </button>`)}
+            </div>
+            ${this.siteNav?b:m`<button
+                    class="act"
+                    type="button"
+                    aria-pressed="${this.listView?"true":"false"}"
+                    @click="${()=>{this.listView=!this.listView}}"
+                  >
+                    ${this.listView?this.t.webView:this.t.listView}
+                  </button>`}
+          </div>
+        </header>
+        ${this.siteNav?m`<div
+                id="sitemenu"
+                class="panel menu"
+                ?hidden="${!this._menuOpen}"
+              >
+                <slot name="menu"></slot>
+              </div>`:b}
+        ${this._tours()}
+        <nav
+          id="weblist"
+          class="webs panel"
+          aria-label="${this.t.websLabel}"
+          ?hidden="${this._panel!=="webs"}"
+        >
+          ${this._panel==="webs"?this._websStrip():b}
+        </nav>
+        <div id="layers" class="panel" ?hidden="${this._panel!=="layers"}">
+          ${this._panel==="layers"?this._layersStrip():b}
+        </div>
+        <div id="search" ?hidden="${this._panel!=="search"}">
+          ${this._panel==="search"?this._searchStrip():b}
+        </div>
+      </div>
+      <div class="body">
+        ${this.listView?this._list():this._drawing()}${this._rail()}
+      </div>
+      ${this.tour?this._bar():b}
+      ${this._editing?this._author():b}`}static get haxProperties(){return new URL(`./lib/${this.tag}.haxProperties.json`,import.meta.url).href}}globalThis.customElements.define(ba.tag,ba);/**
+ * Copyright 2020 The Pennsylvania State University
+ * @license Apache-2.0, see LICENSE for full text.
+ */class te extends A{static get ssrStyles(){return[x`
         :host {
           display: none;
         }
-      `]}static get styles(){return[h`
+      `]}static get styles(){return[x`
         :host {
           display: block;
           position: absolute;
@@ -6958,10 +9486,10 @@ ${ia(o)}
       @animationend="${this._onAnimationEnd}"
     >
       <slot></slot>
-    </div>`}static get properties(){return{...super.properties,for:{type:String},manualMode:{type:Boolean,attribute:"manual-mode"},position:{type:String},fitToVisibleBounds:{type:Boolean,attribute:"fit-to-visible-bounds"},offset:{type:Number},marginTop:{type:Number,attribute:"margin-top"},animationDelay:{type:Number,attribute:"animation-delay"},animationEntry:{type:String,attribute:"animation-entry"},animationExit:{type:String,attribute:"animation-exit"},_showing:{type:Boolean}}}static get tag(){return"simple-tooltip"}constructor(){super(),this.manualMode=!1,this.position="bottom",this.fitToVisibleBounds=!1,this.offset=14,this.marginTop=14,this.animationEntry="",this.animationExit="",this.animationConfig={entry:[{name:"fade-in-animation",node:this,timing:{delay:0}}],exit:[{name:"fade-out-animation",node:this}]},this.__boundAnimationEnd=this._onAnimationEnd.bind(this),this.__boundHostMouseEnter=()=>clearTimeout(this.__hideTimer),this.__boundHostMouseLeave=()=>this._hideSoon(),this.__boundShow=()=>{clearTimeout(this.__hideTimer),this.show()},this.__boundHide=this.hide.bind(this),this.__boundHideSoon=()=>this._hideSoon(),this.__boundEscape=e=>{e.key==="Escape"&&this._showing&&this.hide()}}get target(){let e=this.parentNode,t=this.getRootNode(),a;return this.for?a=t.querySelector("#"+CSS.escape(this.for)):a=e.nodeType==Node.DOCUMENT_FRAGMENT_NODE?t.host:e,a}connectedCallback(){super.connectedCallback(),this.addEventListener("webkitAnimationEnd",this.__boundAnimationEnd),this.addEventListener("mouseenter",this.__boundHostMouseEnter),this.addEventListener("mouseleave",this.__boundHostMouseLeave),this.manualMode||this._findTarget()}disconnectedCallback(){globalThis.removeEventListener("keydown",this.__boundEscape,!0),clearTimeout(this.__hideTimer),this._removeListeners(),this._unlinkTarget(),this.removeEventListener("webkitAnimationEnd",this.__boundAnimationEnd),this.removeEventListener("mouseenter",this.__boundHostMouseEnter),this.removeEventListener("mouseleave",this.__boundHostMouseLeave),super.disconnectedCallback()}playAnimation(e){e==="entry"?this.show():e==="exit"&&this.hide()}cancelAnimation(){this.shadowRoot.querySelector("#tooltip").classList.add("cancel-animation")}show(){if(!this._showing){if(!this.shadowRoot||!this.shadowRoot.querySelector("#tooltip")){this.updateComplete.then(()=>{this.shadowRoot&&this.shadowRoot.querySelector("#tooltip")&&this.show()});return}if(this.textContent.trim()===""){let e=!0,t=this.children;for(let a=0;a<t.length;a++)if(t[a].textContent.trim()!==""){e=!1;break}if(e)return}this._showing=!0,this.setAttribute("data-showing",""),this._linkTarget(),globalThis.addEventListener("keydown",this.__boundEscape,!0),this.shadowRoot.querySelector("#tooltip").classList.remove("hidden"),this.shadowRoot.querySelector("#tooltip").classList.remove("cancel-animation"),this.shadowRoot.querySelector("#tooltip").classList.remove(this._getAnimationType("exit")),this.updatePosition(),this._animationPlaying=!0,this.shadowRoot.querySelector("#tooltip").classList.add(this._getAnimationType("entry"))}}_timeToMs(e){if(typeof e!="string")return 0;let t=e.trim();if(t.endsWith("ms")){let d=parseFloat(t.replace("ms",""));return Number.isNaN(d)?0:d}if(t.endsWith("s")){let d=parseFloat(t.replace("s",""));return Number.isNaN(d)?0:d*1e3}let a=parseFloat(t);return Number.isNaN(a)?0:a}_getExitAnimationTiming(){let e=this.shadowRoot&&this.shadowRoot.querySelector?this.shadowRoot.querySelector("#tooltip"):null;if(!e||!globalThis.getComputedStyle)return{delay:0,duration:0};let t=globalThis.getComputedStyle(e),a=(t.animationDuration||"0s").split(",")[0].trim(),d=(t.animationDelay||"0s").split(",")[0].trim();return{delay:this._timeToMs(d),duration:this._timeToMs(a)}}hide(){if(clearTimeout(this.__hideTimer),!this._showing)return;if(this.removeAttribute("data-showing"),globalThis.removeEventListener("keydown",this.__boundEscape,!0),this._animationPlaying){this._showing=!1,this._cancelAnimation();return}else this._onAnimationFinish();this._showing=!1,this._animationPlaying=!0;let e=this._getExitAnimationTiming(),t=e.delay+e.duration;clearTimeout(this.__debounceCancel),this.__debounceCancel=setTimeout(()=>{this._cancelAnimation()},Math.max(0,t+50)),t===0&&globalThis.requestAnimationFrame(()=>this._onAnimationEnd())}updatePosition(){if(!this._target)return;const e=this.offsetParent;if(!e&&this.getClientRects().length===0)return;let t=this.offset;this.marginTop!=14&&this.offset==14&&(t=this.marginTop);let a=e?e.getBoundingClientRect():{left:0,top:0,height:globalThis.innerHeight},d=this._target.getBoundingClientRect(),l=this.getBoundingClientRect(),r=(d.width-l.width)/2,s=(d.height-l.height)/2,i=d.left-a.left,n=d.top-a.top,p,c;switch(this.position){case"top":p=i+r,c=n-l.height-t;break;case"bottom":p=i+r,c=n+d.height+t;break;case"left":p=i-l.width-t,c=n+s;break;case"right":p=i+d.width+t,c=n+s;break}let f=!0,g=!0;this.fitToVisibleBounds?(a.left+p+l.width>globalThis.innerWidth?(this.style.right="0px",this.style.left="auto",f=!1):(f=p>=0,this.style.left=Math.max(0,p)+"px",this.style.right="auto"),a.top+c+l.height>globalThis.innerHeight?(this.style.bottom=a.height-n+t+"px",this.style.top="auto",g=!1):(g=c>=-a.top,this.style.top=Math.max(-a.top,c)+"px",this.style.bottom="auto")):(this.style.left=p+"px",this.style.top=c+"px");const v=this.getBoundingClientRect();if(f){const w=d.left+(p-i)-v.left;Math.abs(w)>.5&&(this.style.left=p+w+"px")}if(g){const w=d.top+(c-n)-v.top;Math.abs(w)>.5&&(this.style.top=c+w+"px")}this.fitToVisibleBounds&&this._fitInsideClip()}_visibleClipBox(){let e=0,t=globalThis.innerWidth,a=this.parentNode;for(;a;){if(a.nodeType===11){a=a.host;continue}if(a.nodeType!==1||a===globalThis.document.body)break;if(globalThis.getComputedStyle(a).overflowX!=="visible"){const l=a.getBoundingClientRect();e=Math.max(e,l.left),t=Math.min(t,l.right)}a=a.assignedSlot||a.parentNode}return{left:e,right:t}}_fitInsideClip(){const t=this._visibleClipBox(),a=this.getBoundingClientRect();if(a.width===0||t.right-t.left<a.width)return;let d=0;if(a.left<t.left+4?d=t.left+4-a.left:a.right>t.right-4&&(d=t.right-4-a.right),Math.abs(d)>.5){const l=parseFloat(globalThis.getComputedStyle(this).left)||0;this.style.left=l+d+"px",this.style.right="auto"}}_addListeners(){this._target&&(this._target.addEventListener("mouseenter",this.__boundShow),this._target.addEventListener("focus",this.__boundShow),this._target.addEventListener("mouseleave",this.__boundHideSoon),this._target.addEventListener("blur",this.__boundHide),this._target.addEventListener("tap",this.__boundHide))}_findTarget(){this.manualMode||this._removeListeners(),this._unlinkTarget(),this._target=this.target,this.manualMode||this._addListeners(),this._linkTarget()}_hideSoon(){clearTimeout(this.__hideTimer),this.__hideTimer=setTimeout(()=>this.hide(),150)}_tooltipText(){return(this.textContent||"").trim().replace(/\s+/g," ")}_syncRole(){this._tooltipText()!==""?this.setAttribute("role","tooltip"):this.removeAttribute("role")}_linkTarget(){const e=this._target;if(!e||!e.getAttribute||!this.isConnected)return;const t=this._tooltipText(),a=(e.getAttribute("aria-label")||e.getAttribute("label")||e.getAttribute("title")||e.textContent||"").trim().replace(/\s+/g," ");if(!t||t.toLowerCase()===a.toLowerCase()){this._unlinkTarget();return}if(e.getRootNode()===this.getRootNode()){this.id||(M.__count=(M.__count||0)+1,this.id=`simple-tooltip-${M.__count}`);const d=(e.getAttribute("aria-describedby")||"").split(/\s+/).filter(l=>l!=="");d.includes(this.id)||(d.push(this.id),e.setAttribute("aria-describedby",d.join(" "))),this.__linked={target:e,id:this.id}}else if("ariaDescribedByElements"in e&&e.getRootNode().host!==this){const d=e.ariaDescribedByElements||[];d.includes(this)||(e.ariaDescribedByElements=[...d,this]),this.__linked={target:e}}}_unlinkTarget(){const e=this.__linked;if(!e)return;const t=e.target;if(e.id){const a=(t.getAttribute("aria-describedby")||"").split(/\s+/).filter(d=>d!==""&&d!==e.id);a.length?t.setAttribute("aria-describedby",a.join(" ")):t.removeAttribute("aria-describedby")}else if(t.ariaDescribedByElements){const a=t.ariaDescribedByElements.filter(d=>d!==this);t.ariaDescribedByElements=a.length?a:null}this.__linked=null}_manualModeChanged(){this.manualMode?this._removeListeners():this._addListeners()}_cancelAnimation(){clearTimeout(this.__debounceCancel),this._animationPlaying=!1,this.shadowRoot.querySelector("#tooltip").classList.remove(this._getAnimationType("entry")),this.shadowRoot.querySelector("#tooltip").classList.remove(this._getAnimationType("exit")),this.shadowRoot.querySelector("#tooltip").classList.remove("cancel-animation"),this.shadowRoot.querySelector("#tooltip").classList.add("hidden")}_onAnimationFinish(){this._showing&&(this.shadowRoot.querySelector("#tooltip").classList.remove(this._getAnimationType("entry")),this.shadowRoot.querySelector("#tooltip").classList.remove("cancel-animation"),this.shadowRoot.querySelector("#tooltip").classList.add(this._getAnimationType("exit")))}_onAnimationEnd(){this._animationPlaying=!1,this._showing||(this.shadowRoot.querySelector("#tooltip").classList.remove(this._getAnimationType("exit")),this.shadowRoot.querySelector("#tooltip").classList.add("hidden"))}_getAnimationType(e){if(e==="entry"&&this.animationEntry!=="")return this.animationEntry;if(e==="exit"&&this.animationExit!=="")return this.animationExit;if(this.animationConfig[e]&&typeof this.animationConfig[e][0].name=="string"){if(this.animationConfig[e][0].timing&&this.animationConfig[e][0].timing.delay&&this.animationConfig[e][0].timing.delay!==0){let t=this.animationConfig[e][0].timing.delay;e==="entry"?globalThis.document.documentElement.style.setProperty("--simple-tooltip-delay-in",t+"ms"):e==="exit"&&globalThis.document.documentElement.style.setProperty("--simple-tooltip-delay-out",t+"ms")}return this.animationConfig[e][0].name}}_removeListeners(){this._target&&(this._target.removeEventListener("mouseenter",this.__boundShow),this._target.removeEventListener("focus",this.__boundShow),this._target.removeEventListener("mouseleave",this.__boundHideSoon),this._target.removeEventListener("blur",this.__boundHide),this._target.removeEventListener("tap",this.__boundHide))}firstUpdated(e){this._syncRole(),this.setAttribute("tabindex",-1),this._findTarget();const t=this.shadowRoot.querySelector("slot");t&&t.addEventListener("slotchange",()=>{this._syncRole(),this._linkTarget()})}updated(e){e.forEach((t,a)=>{a=="for"&&this._findTarget(this[a],t),a=="manualMode"&&this._manualModeChanged(this[a],t),a=="animationDelay"&&this._delayChange(this[a],t)})}_delayChange(e){e!==500&&globalThis.document.documentElement.style.setProperty("--simple-tooltip-delay-in",e+"ms")}}globalThis.customElements.define(M.tag,M);/**
+    </div>`}static get properties(){return{...super.properties,for:{type:String},manualMode:{type:Boolean,attribute:"manual-mode"},position:{type:String},fitToVisibleBounds:{type:Boolean,attribute:"fit-to-visible-bounds"},offset:{type:Number},marginTop:{type:Number,attribute:"margin-top"},animationDelay:{type:Number,attribute:"animation-delay"},animationEntry:{type:String,attribute:"animation-entry"},animationExit:{type:String,attribute:"animation-exit"},_showing:{type:Boolean}}}static get tag(){return"simple-tooltip"}constructor(){super(),this.manualMode=!1,this.position="bottom",this.fitToVisibleBounds=!1,this.offset=14,this.marginTop=14,this.animationEntry="",this.animationExit="",this.animationConfig={entry:[{name:"fade-in-animation",node:this,timing:{delay:0}}],exit:[{name:"fade-out-animation",node:this}]},this.__boundAnimationEnd=this._onAnimationEnd.bind(this),this.__boundHostMouseEnter=()=>clearTimeout(this.__hideTimer),this.__boundHostMouseLeave=()=>this._hideSoon(),this.__boundShow=()=>{clearTimeout(this.__hideTimer),this.show()},this.__boundHide=this.hide.bind(this),this.__boundHideSoon=()=>this._hideSoon(),this.__boundEscape=e=>{e.key==="Escape"&&this._showing&&this.hide()}}get target(){let e=this.parentNode,t=this.getRootNode(),a;return this.for?a=t.querySelector("#"+CSS.escape(this.for)):a=e.nodeType==Node.DOCUMENT_FRAGMENT_NODE?t.host:e,a}connectedCallback(){super.connectedCallback(),this.addEventListener("webkitAnimationEnd",this.__boundAnimationEnd),this.addEventListener("mouseenter",this.__boundHostMouseEnter),this.addEventListener("mouseleave",this.__boundHostMouseLeave),this.manualMode||this._findTarget()}disconnectedCallback(){globalThis.removeEventListener("keydown",this.__boundEscape,!0),clearTimeout(this.__hideTimer),this._removeListeners(),this._unlinkTarget(),this.removeEventListener("webkitAnimationEnd",this.__boundAnimationEnd),this.removeEventListener("mouseenter",this.__boundHostMouseEnter),this.removeEventListener("mouseleave",this.__boundHostMouseLeave),super.disconnectedCallback()}playAnimation(e){e==="entry"?this.show():e==="exit"&&this.hide()}cancelAnimation(){this.shadowRoot.querySelector("#tooltip").classList.add("cancel-animation")}show(){if(!this._showing){if(!this.shadowRoot||!this.shadowRoot.querySelector("#tooltip")){this.updateComplete.then(()=>{this.shadowRoot&&this.shadowRoot.querySelector("#tooltip")&&this.show()});return}if(this.textContent.trim()===""){let e=!0,t=this.children;for(let a=0;a<t.length;a++)if(t[a].textContent.trim()!==""){e=!1;break}if(e)return}this._showing=!0,this.setAttribute("data-showing",""),this._linkTarget(),globalThis.addEventListener("keydown",this.__boundEscape,!0),this.shadowRoot.querySelector("#tooltip").classList.remove("hidden"),this.shadowRoot.querySelector("#tooltip").classList.remove("cancel-animation"),this.shadowRoot.querySelector("#tooltip").classList.remove(this._getAnimationType("exit")),this.updatePosition(),this._animationPlaying=!0,this.shadowRoot.querySelector("#tooltip").classList.add(this._getAnimationType("entry"))}}_timeToMs(e){if(typeof e!="string")return 0;let t=e.trim();if(t.endsWith("ms")){let d=parseFloat(t.replace("ms",""));return Number.isNaN(d)?0:d}if(t.endsWith("s")){let d=parseFloat(t.replace("s",""));return Number.isNaN(d)?0:d*1e3}let a=parseFloat(t);return Number.isNaN(a)?0:a}_getExitAnimationTiming(){let e=this.shadowRoot&&this.shadowRoot.querySelector?this.shadowRoot.querySelector("#tooltip"):null;if(!e||!globalThis.getComputedStyle)return{delay:0,duration:0};let t=globalThis.getComputedStyle(e),a=(t.animationDuration||"0s").split(",")[0].trim(),d=(t.animationDelay||"0s").split(",")[0].trim();return{delay:this._timeToMs(d),duration:this._timeToMs(a)}}hide(){if(clearTimeout(this.__hideTimer),!this._showing)return;if(this.removeAttribute("data-showing"),globalThis.removeEventListener("keydown",this.__boundEscape,!0),this._animationPlaying){this._showing=!1,this._cancelAnimation();return}else this._onAnimationFinish();this._showing=!1,this._animationPlaying=!0;let e=this._getExitAnimationTiming(),t=e.delay+e.duration;clearTimeout(this.__debounceCancel),this.__debounceCancel=setTimeout(()=>{this._cancelAnimation()},Math.max(0,t+50)),t===0&&globalThis.requestAnimationFrame(()=>this._onAnimationEnd())}updatePosition(){if(!this._target)return;const e=this.offsetParent;if(!e&&this.getClientRects().length===0)return;let t=this.offset;this.marginTop!=14&&this.offset==14&&(t=this.marginTop);let a=e?e.getBoundingClientRect():{left:0,top:0,height:globalThis.innerHeight},d=this._target.getBoundingClientRect(),i=this.getBoundingClientRect(),r=(d.width-i.width)/2,s=(d.height-i.height)/2,l=d.left-a.left,p=d.top-a.top,n,c;switch(this.position){case"top":n=l+r,c=p-i.height-t;break;case"bottom":n=l+r,c=p+d.height+t;break;case"left":n=l-i.width-t,c=p+s;break;case"right":n=l+d.width+t,c=p+s;break}let f=!0,h=!0;this.fitToVisibleBounds?(a.left+n+i.width>globalThis.innerWidth?(this.style.right="0px",this.style.left="auto",f=!1):(f=n>=0,this.style.left=Math.max(0,n)+"px",this.style.right="auto"),a.top+c+i.height>globalThis.innerHeight?(this.style.bottom=a.height-p+t+"px",this.style.top="auto",h=!1):(h=c>=-a.top,this.style.top=Math.max(-a.top,c)+"px",this.style.bottom="auto")):(this.style.left=n+"px",this.style.top=c+"px");const u=this.getBoundingClientRect();if(f){const g=d.left+(n-l)-u.left;Math.abs(g)>.5&&(this.style.left=n+g+"px")}if(h){const g=d.top+(c-p)-u.top;Math.abs(g)>.5&&(this.style.top=c+g+"px")}this.fitToVisibleBounds&&this._fitInsideClip()}_visibleClipBox(){let e=0,t=globalThis.innerWidth,a=this.parentNode;for(;a;){if(a.nodeType===11){a=a.host;continue}if(a.nodeType!==1||a===globalThis.document.body)break;if(globalThis.getComputedStyle(a).overflowX!=="visible"){const i=a.getBoundingClientRect();e=Math.max(e,i.left),t=Math.min(t,i.right)}a=a.assignedSlot||a.parentNode}return{left:e,right:t}}_fitInsideClip(){const t=this._visibleClipBox(),a=this.getBoundingClientRect();if(a.width===0||t.right-t.left<a.width)return;let d=0;if(a.left<t.left+4?d=t.left+4-a.left:a.right>t.right-4&&(d=t.right-4-a.right),Math.abs(d)>.5){const i=parseFloat(globalThis.getComputedStyle(this).left)||0;this.style.left=i+d+"px",this.style.right="auto"}}_addListeners(){this._target&&(this._target.addEventListener("mouseenter",this.__boundShow),this._target.addEventListener("focus",this.__boundShow),this._target.addEventListener("mouseleave",this.__boundHideSoon),this._target.addEventListener("blur",this.__boundHide),this._target.addEventListener("tap",this.__boundHide))}_findTarget(){this.manualMode||this._removeListeners(),this._unlinkTarget(),this._target=this.target,this.manualMode||this._addListeners(),this._linkTarget()}_hideSoon(){clearTimeout(this.__hideTimer),this.__hideTimer=setTimeout(()=>this.hide(),150)}_tooltipText(){return(this.textContent||"").trim().replace(/\s+/g," ")}_syncRole(){this._tooltipText()!==""?this.setAttribute("role","tooltip"):this.removeAttribute("role")}_linkTarget(){const e=this._target;if(!e||!e.getAttribute||!this.isConnected)return;const t=this._tooltipText(),a=(e.getAttribute("aria-label")||e.getAttribute("label")||e.getAttribute("title")||e.textContent||"").trim().replace(/\s+/g," ");if(!t||t.toLowerCase()===a.toLowerCase()){this._unlinkTarget();return}if(e.getRootNode()===this.getRootNode()){this.id||(te.__count=(te.__count||0)+1,this.id=`simple-tooltip-${te.__count}`);const d=(e.getAttribute("aria-describedby")||"").split(/\s+/).filter(i=>i!=="");d.includes(this.id)||(d.push(this.id),e.setAttribute("aria-describedby",d.join(" "))),this.__linked={target:e,id:this.id}}else if("ariaDescribedByElements"in e&&e.getRootNode().host!==this){const d=e.ariaDescribedByElements||[];d.includes(this)||(e.ariaDescribedByElements=[...d,this]),this.__linked={target:e}}}_unlinkTarget(){const e=this.__linked;if(!e)return;const t=e.target;if(e.id){const a=(t.getAttribute("aria-describedby")||"").split(/\s+/).filter(d=>d!==""&&d!==e.id);a.length?t.setAttribute("aria-describedby",a.join(" ")):t.removeAttribute("aria-describedby")}else if(t.ariaDescribedByElements){const a=t.ariaDescribedByElements.filter(d=>d!==this);t.ariaDescribedByElements=a.length?a:null}this.__linked=null}_manualModeChanged(){this.manualMode?this._removeListeners():this._addListeners()}_cancelAnimation(){clearTimeout(this.__debounceCancel),this._animationPlaying=!1,this.shadowRoot.querySelector("#tooltip").classList.remove(this._getAnimationType("entry")),this.shadowRoot.querySelector("#tooltip").classList.remove(this._getAnimationType("exit")),this.shadowRoot.querySelector("#tooltip").classList.remove("cancel-animation"),this.shadowRoot.querySelector("#tooltip").classList.add("hidden")}_onAnimationFinish(){this._showing&&(this.shadowRoot.querySelector("#tooltip").classList.remove(this._getAnimationType("entry")),this.shadowRoot.querySelector("#tooltip").classList.remove("cancel-animation"),this.shadowRoot.querySelector("#tooltip").classList.add(this._getAnimationType("exit")))}_onAnimationEnd(){this._animationPlaying=!1,this._showing||(this.shadowRoot.querySelector("#tooltip").classList.remove(this._getAnimationType("exit")),this.shadowRoot.querySelector("#tooltip").classList.add("hidden"))}_getAnimationType(e){if(e==="entry"&&this.animationEntry!=="")return this.animationEntry;if(e==="exit"&&this.animationExit!=="")return this.animationExit;if(this.animationConfig[e]&&typeof this.animationConfig[e][0].name=="string"){if(this.animationConfig[e][0].timing&&this.animationConfig[e][0].timing.delay&&this.animationConfig[e][0].timing.delay!==0){let t=this.animationConfig[e][0].timing.delay;e==="entry"?globalThis.document.documentElement.style.setProperty("--simple-tooltip-delay-in",t+"ms"):e==="exit"&&globalThis.document.documentElement.style.setProperty("--simple-tooltip-delay-out",t+"ms")}return this.animationConfig[e][0].name}}_removeListeners(){this._target&&(this._target.removeEventListener("mouseenter",this.__boundShow),this._target.removeEventListener("focus",this.__boundShow),this._target.removeEventListener("mouseleave",this.__boundHideSoon),this._target.removeEventListener("blur",this.__boundHide),this._target.removeEventListener("tap",this.__boundHide))}firstUpdated(e){this._syncRole(),this.setAttribute("tabindex",-1),this._findTarget();const t=this.shadowRoot.querySelector("slot");t&&t.addEventListener("slotchange",()=>{this._syncRole(),this._linkTarget()})}updated(e){e.forEach((t,a)=>{a=="for"&&this._findTarget(this[a],t),a=="manualMode"&&this._manualModeChanged(this[a],t),a=="animationDelay"&&this._delayChange(this[a],t)})}_delayChange(e){e!==500&&globalThis.document.documentElement.style.setProperty("--simple-tooltip-delay-in",e+"ms")}}globalThis.customElements.define(te.tag,te);/**
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
- */const k={headline:{name:"Headline",allowedTags:["h1","h2"],default:!0,properties:{"data-design-treatment":"vert","data-primary":"8","data-padding":"xs","data-border-radius":"xs"}},byline:{name:"Byline",allowedTags:["h1","h2","h3","h4","h5","h6"],default:!1,properties:{"data-design-treatment":"horz-10p","data-primary":"8","data-border-radius":"xs"}},sectionDivider:{name:"Section divider",allowedTags:["h2","h3","h4"],default:!1,properties:{"data-design-treatment":"horz-md","data-primary":"2","data-padding":"xs"}},bannerHeading:{name:"Banner",allowedTags:["h2","h3","h4","h5","h6"],default:!1,properties:{"data-design-treatment":"bg","data-primary":"2","data-border-radius":"xs"}},"style-1":{name:"Box Style 1",allowedTags:["p"],default:!1,properties:{"data-design-treatment":"dropCap-sm","data-accent":"2","data-border-radius":"md"}},calloutInfo:{name:"Callout - Info",allowedTags:["p"],default:!1,properties:{"data-primary":"24","data-accent":"9","data-border-radius":"md","data-padding":"s","data-box-shadow":"sm"}},calloutWarning:{name:"Callout - Warning",allowedTags:["p"],default:!1,properties:{"data-primary":"23","data-accent":"8","data-border-radius":"md","data-padding":"s","data-box-shadow":"sm"}},calloutSuccess:{name:"Callout - Success",allowedTags:["p"],default:!1,properties:{"data-primary":"25","data-accent":"10","data-border-radius":"md","data-padding":"s","data-box-shadow":"sm"}},calloutError:{name:"Callout - Error",allowedTags:["p"],default:!1,properties:{"data-primary":"22","data-accent":"7","data-border-radius":"md","data-padding":"s","data-box-shadow":"sm"}},pullQuote:{name:"Pull quote",allowedTags:["blockquote"],default:!1,properties:{"data-design-treatment":"dropCap-sm","data-primary":"2","data-accent":"2","data-border-radius":"xs","data-padding":"s"}},statBlock:{name:"Stat block",allowedTags:["div"],default:!1,properties:{"data-primary":"10","data-accent":"2","data-padding":"m","data-border-radius":"md","data-box-shadow":"sm","data-text-align":"center"}},readingRequired:{name:"Required reading",allowedTags:["ul","ol"],default:!1,properties:{"data-design-treatment":"reading-required"}},readingOptional:{name:"Optional reading",allowedTags:["ul","ol"],default:!1,properties:{"data-design-treatment":"reading-optional"}},listDisc:{name:"Disc bullets",allowedTags:["ul"],default:!1,properties:{"data-design-treatment":"list-disc"}},listCircle:{name:"Circle bullets",allowedTags:["ul"],default:!1,properties:{"data-design-treatment":"list-circle"}},keyPoints:{name:"Key points",allowedTags:["ul"],default:!1,properties:{"data-primary":"2","data-accent":"2","data-border-radius":"md","data-padding":"s"}},listLowerAlpha:{name:"Letters (a, b, c)",allowedTags:["ol"],default:!1,properties:{"data-design-treatment":"list-lower-alpha"}},listUpperAlpha:{name:"Capital letters (A, B, C)",allowedTags:["ol"],default:!1,properties:{"data-design-treatment":"list-upper-alpha"}},listLowerRoman:{name:"Roman numerals (i, ii, iii)",allowedTags:["ol"],default:!1,properties:{"data-design-treatment":"list-lower-roman"}}};function be(o){return o&&o.toLowerCase?o.toLowerCase():null}function Q(o){return o&&k[o]?k[o]:null}function fa(o){const e=be(o);return e?Object.keys(k).filter(t=>{const a=k[t];return a&&Array.isArray(a.allowedTags)&&a.allowedTags.includes(e)}).map(t=>{const a=k[t];return{value:t,text:a.name}}):[]}function ua(){const o={};return Object.keys(k).forEach(e=>{const t=k[e];t&&t.properties&&Object.keys(t.properties).forEach(a=>{o[a]=!0})}),Object.keys(o)}function ga(o){const e=be(o);if(!e)return null;let t=null;return Object.keys(k).forEach(a=>{const d=k[a];!t&&d&&d.default===!0&&Array.isArray(d.allowedTags)&&d.allowedTags.includes(e)&&(t=a)}),t?{key:t,...k[t]}:null}function ba(o){const e=be(o);if(!e)return null;const t=ga(e);return!t||!t.properties?null:{demoSchema:[{tag:e,properties:{"data-style-guide":t.key,...t.properties},content:""}]}}/**
+ */const E={headline:{name:"Headline",allowedTags:["h1","h2"],default:!0,properties:{"data-design-treatment":"vert","data-primary":"8","data-padding":"xs","data-border-radius":"xs"}},byline:{name:"Byline",allowedTags:["h1","h2","h3","h4","h5","h6"],default:!1,properties:{"data-design-treatment":"horz-10p","data-primary":"8","data-border-radius":"xs"}},sectionDivider:{name:"Section divider",allowedTags:["h2","h3","h4"],default:!1,properties:{"data-design-treatment":"horz-md","data-primary":"2","data-padding":"xs"}},bannerHeading:{name:"Banner",allowedTags:["h2","h3","h4","h5","h6"],default:!1,properties:{"data-design-treatment":"bg","data-primary":"2","data-border-radius":"xs"}},"style-1":{name:"Box Style 1",allowedTags:["p"],default:!1,properties:{"data-design-treatment":"dropCap-sm","data-accent":"2","data-border-radius":"md"}},calloutInfo:{name:"Callout - Info",allowedTags:["p"],default:!1,properties:{"data-primary":"24","data-accent":"9","data-border-radius":"md","data-padding":"s","data-box-shadow":"sm"}},calloutWarning:{name:"Callout - Warning",allowedTags:["p"],default:!1,properties:{"data-primary":"23","data-accent":"8","data-border-radius":"md","data-padding":"s","data-box-shadow":"sm"}},calloutSuccess:{name:"Callout - Success",allowedTags:["p"],default:!1,properties:{"data-primary":"25","data-accent":"10","data-border-radius":"md","data-padding":"s","data-box-shadow":"sm"}},calloutError:{name:"Callout - Error",allowedTags:["p"],default:!1,properties:{"data-primary":"22","data-accent":"7","data-border-radius":"md","data-padding":"s","data-box-shadow":"sm"}},pullQuote:{name:"Pull quote",allowedTags:["blockquote"],default:!1,properties:{"data-design-treatment":"dropCap-sm","data-primary":"2","data-accent":"2","data-border-radius":"xs","data-padding":"s"}},statBlock:{name:"Stat block",allowedTags:["div"],default:!1,properties:{"data-primary":"10","data-accent":"2","data-padding":"m","data-border-radius":"md","data-box-shadow":"sm","data-text-align":"center"}},readingRequired:{name:"Required reading",allowedTags:["ul","ol"],default:!1,properties:{"data-design-treatment":"reading-required"}},readingOptional:{name:"Optional reading",allowedTags:["ul","ol"],default:!1,properties:{"data-design-treatment":"reading-optional"}},listDisc:{name:"Disc bullets",allowedTags:["ul"],default:!1,properties:{"data-design-treatment":"list-disc"}},listCircle:{name:"Circle bullets",allowedTags:["ul"],default:!1,properties:{"data-design-treatment":"list-circle"}},keyPoints:{name:"Key points",allowedTags:["ul"],default:!1,properties:{"data-primary":"2","data-accent":"2","data-border-radius":"md","data-padding":"s"}},listLowerAlpha:{name:"Letters (a, b, c)",allowedTags:["ol"],default:!1,properties:{"data-design-treatment":"list-lower-alpha"}},listUpperAlpha:{name:"Capital letters (A, B, C)",allowedTags:["ol"],default:!1,properties:{"data-design-treatment":"list-upper-alpha"}},listLowerRoman:{name:"Roman numerals (i, ii, iii)",allowedTags:["ol"],default:!1,properties:{"data-design-treatment":"list-lower-roman"}}};function pt(o){return o&&o.toLowerCase?o.toLowerCase():null}function Ie(o){return o&&E[o]?E[o]:null}function Go(o){const e=pt(o);return e?Object.keys(E).filter(t=>{const a=E[t];return a&&Array.isArray(a.allowedTags)&&a.allowedTags.includes(e)}).map(t=>{const a=E[t];return{value:t,text:a.name}}):[]}function Uo(){const o={};return Object.keys(E).forEach(e=>{const t=E[e];t&&t.properties&&Object.keys(t.properties).forEach(a=>{o[a]=!0})}),Object.keys(o)}function Wo(o){const e=pt(o);if(!e)return null;let t=null;return Object.keys(E).forEach(a=>{const d=E[a];!t&&d&&d.default===!0&&Array.isArray(d.allowedTags)&&d.allowedTags.includes(e)&&(t=a)}),t?{key:t,...E[t]}:null}function Xo(o){const e=pt(o);if(!e)return null;const t=Wo(e);return!t||!t.properties?null:{demoSchema:[{tag:e,properties:{"data-style-guide":t.key,...t.properties},content:""}]}}/**
  * Copyright 2024 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  *
@@ -6971,7 +9499,7 @@ ${ia(o)}
  * load it or simple-tooltip. Import it where samples are rendered: the
  * HAX style guide authoring integration (DDDStyleGuideAuthoring.js) and
  * d-d-docs do.
- */class tt extends ue(y){constructor(){super(),this.type=null,this.option=0,this.tooltip=!1}static get styles(){return[super.styles,...Wt,Xe,h`
+ */class ya extends Se(A){constructor(){super(),this.type=null,this.option=0,this.tooltip=!1}static get styles(){return[super.styles,...cd,Ht,x`
         :host {
           display: flex;
           padding: 0;
@@ -7224,7 +9752,7 @@ ${ia(o)}
           margin: 0;
           overflow: hidden;
         }
-      `]}connectedCallback(){super.connectedCallback(),this.__designSystemChanged=()=>this.requestUpdate(),globalThis.addEventListener("design-system-active-changed",this.__designSystemChanged)}disconnectedCallback(){globalThis.removeEventListener("design-system-active-changed",this.__designSystemChanged),super.disconnectedCallback()}updated(e){if(super.updated&&super.updated(e),this.type==="style-guide"){this.shadowRoot&&(e.has("type")||e.has("option"))&&this._applyStyleGuidePreset();return}if(e.has("type")&&this.shadowRoot){let t;["accent","primary","padding","margin","border-radius","box-shadow","border"].includes(this.type)?t=this.shadowRoot.querySelector("span.sample"):this.type==="font-size"?t=this.shadowRoot.querySelector("div.wrapper"):t=this.shadowRoot.querySelector("span.label");for(let a in K)t.removeAttribute(`data-${a}`);setTimeout(()=>{t.setAttribute(`data-${this.type}`,this.option)},0)}if(e.has("option")&&this.shadowRoot&&this.type){let t=this.shadowRoot.querySelector(`span[data-${this.type}]`);t&&t.setAttribute(`data-${this.type}`,this.option)}}_applyStyleGuidePreset(){const e=this.shadowRoot.querySelector(".label");if(!e)return;Array.from(e.attributes).forEach(a=>{a.name.indexOf("data-")===0&&e.removeAttribute(a.name)});const t=Q(this.option);t&&t.properties&&Object.keys(t.properties).forEach(a=>{const d=t.properties[a];a==="data-design-treatment"&&String(d).indexOf("dropCap")===0||e.setAttribute(a,d)})}get sampleLabel(){if(this.type==="style-guide"){const t=Q(this.option);return t?t.name:""}const e=this.type?K[this.type]:null;return!e||e[this.option]==null?"":this.type==="primary"||this.type==="accent"?Nt(this.type,this.option):e[this.option]}get styleGuideListTag(){if(this.type!=="style-guide")return null;const e=Q(this.option);return e&&Array.isArray(e.allowedTags)&&e.allowedTags.length>0&&e.allowedTags.every(t=>t==="ul"||t==="ol")?e.allowedTags[0]:null}render(){const e=this.styleGuideListTag;return e==="ol"?m`<div class="wrapper">
+      `]}connectedCallback(){super.connectedCallback(),this.__designSystemChanged=()=>this.requestUpdate(),globalThis.addEventListener("design-system-active-changed",this.__designSystemChanged)}disconnectedCallback(){globalThis.removeEventListener("design-system-active-changed",this.__designSystemChanged),super.disconnectedCallback()}updated(e){if(super.updated&&super.updated(e),this.type==="style-guide"){this.shadowRoot&&(e.has("type")||e.has("option"))&&this._applyStyleGuidePreset();return}if(e.has("type")&&this.shadowRoot){let t;["accent","primary","padding","margin","border-radius","box-shadow","border"].includes(this.type)?t=this.shadowRoot.querySelector("span.sample"):this.type==="font-size"?t=this.shadowRoot.querySelector("div.wrapper"):t=this.shadowRoot.querySelector("span.label");for(let a in _e)t.removeAttribute(`data-${a}`);setTimeout(()=>{t.setAttribute(`data-${this.type}`,this.option)},0)}if(e.has("option")&&this.shadowRoot&&this.type){let t=this.shadowRoot.querySelector(`span[data-${this.type}]`);t&&t.setAttribute(`data-${this.type}`,this.option)}}_applyStyleGuidePreset(){const e=this.shadowRoot.querySelector(".label");if(!e)return;Array.from(e.attributes).forEach(a=>{a.name.indexOf("data-")===0&&e.removeAttribute(a.name)});const t=Ie(this.option);t&&t.properties&&Object.keys(t.properties).forEach(a=>{const d=t.properties[a];a==="data-design-treatment"&&String(d).indexOf("dropCap")===0||e.setAttribute(a,d)})}get sampleLabel(){if(this.type==="style-guide"){const t=Ie(this.option);return t?t.name:""}const e=this.type?_e[this.type]:null;return!e||e[this.option]==null?"":this.type==="primary"||this.type==="accent"?dd(this.type,this.option):e[this.option]}get styleGuideListTag(){if(this.type!=="style-guide")return null;const e=Ie(this.option);return e&&Array.isArray(e.allowedTags)&&e.allowedTags.length>0&&e.allowedTags.every(t=>t==="ul"||t==="ol")?e.allowedTags[0]:null}render(){const e=this.styleGuideListTag;return e==="ol"?m`<div class="wrapper">
         <ol class="label">
           <li>${this.sampleLabel}</li>
         </ol>
@@ -7243,13 +9771,13 @@ ${ia(o)}
               position="top"
               >${this.sampleLabel}</simple-tooltip
             >`:""}
-    `}static get properties(){return{type:{type:String,reflect:!0},option:{type:String},tooltip:{type:Boolean,reflect:!0}}}static get tag(){return"d-d-d-sample"}}globalThis.customElements.define(tt.tag,tt);/**
+    `}static get properties(){return{type:{type:String,reflect:!0},option:{type:String},tooltip:{type:Boolean,reflect:!0}}}static get tag(){return"d-d-d-sample"}}globalThis.customElements.define(ya.tag,ya);/**
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
- */function va(o,e){const a=Object.keys(o.formElements||{}).find(d=>d.endsWith(`.${e}`));return a?o.formElements[a]:null}function ya(o){const e=ba(o);return e&&e.demoSchema&&e.demoSchema[0]?e.demoSchema[0]:null}const N=new WeakMap,at="ddd-style-guide",xa=["p","ul","ol","dl","blockquote","h1","h2","h3","h4","h5","h6"];function dt(o,e){if(!e||!o)return null;const t=ya(o);if(!t)return null;N.has(e)||N.set(e,Array.isArray(e.demoSchema)?JSON.parse(JSON.stringify(e.demoSchema)):null);const a=e.demoSchema&&e.demoSchema[0]?e.demoSchema[0]:{},d=a.properties?a.properties:{};return e.demoSchema=[{tag:a.tag||t.tag||o,content:typeof a.content=="string"?a.content:typeof t.content=="string"?t.content:"",properties:{...t.properties||{},...d}}],t}function Z(o,e,t){if(!o||!e)return;const a=dt(e,t);a&&(o.styleGuideSchema||(o.styleGuideSchema={}),o.styleGuideSchema[e]||(o.styleGuideSchema[e]={}),o.styleGuideSchema[e].demoSchema=[{tag:a.tag||e,content:typeof a.content=="string"?a.content:"",properties:{...a.properties||{}}}],o.styleGuideSchema[e].source=at,o.elementList&&o.elementList[e]&&o.elementList[e]!==t&&dt(e,o.elementList[e]))}function ka(o){if(!o)return;const e=o.styleGuideSchema||{};Object.keys(e).forEach(t=>{e[t]&&e[t].source===at&&delete e[t]}),Object.keys(o.elementList||{}).forEach(t=>{const a=o.elementList[t];if(a&&N.has(a)){const d=N.get(a);d?a.demoSchema=d:delete a.demoSchema,N.delete(a)}})}function wa(o,e={}){if(!e.form||!e.form.formElements)return;const t=e.form,a=o&&o.detail?o.detail.value:void 0,d=Q(a),l=d&&d.properties?d.properties:null;Object.keys(t.formElements).filter(s=>s.indexOf("settings.configure.ddd-styles.")===0).forEach(s=>{const i=t.formElements[s];!(s.indexOf(".ddd-styleguide")!==-1||s.indexOf(".data-style-guide")!==-1)&&i&&(i.field&&typeof i.field.disabled<"u"&&(l?(typeof i.field.__dddStyleGuidePrevDisabled>"u"&&(i.field.__dddStyleGuidePrevDisabled=!!i.field.disabled),i.field.disabled=!0):typeof i.field.__dddStyleGuidePrevDisabled<"u"&&(i.field.disabled=i.field.__dddStyleGuidePrevDisabled,delete i.field.__dddStyleGuidePrevDisabled)),i.element&&typeof i.element.disabled<"u"&&(l?(typeof i.element.__dddStyleGuidePrevDisabled>"u"&&(i.element.__dddStyleGuidePrevDisabled=!!i.element.disabled),i.element.disabled=!0):typeof i.element.__dddStyleGuidePrevDisabled<"u"&&(i.element.disabled=i.element.__dddStyleGuidePrevDisabled,delete i.element.__dddStyleGuidePrevDisabled)))}),ua().forEach(s=>{const i=l&&typeof l[s]<"u"?l[s]:void 0,n=va(t,s);n&&n.element?n.element.value=i:typeof t._setValue=="function"&&t._setValue(`settings.configure.${s}`,i)})}function q(o=null){let e=o;return!e&&globalThis.DesignSystemManager&&typeof globalThis.DesignSystemManager.requestAvailability=="function"&&(e=globalThis.DesignSystemManager.requestAvailability()),e?typeof e.isActiveCompatible=="function"?e.isActiveCompatible("ddd"):e.active==="ddd":!1}function ot(o){!o||typeof o.designSystemHAXProperties!="function"||Object.keys(o.elementList||{}).forEach(e=>{o.elementList[e]&&(o.elementList[e]=o.designSystemHAXProperties(o.elementList[e],e))})}function Sa(o={}){const e=o.manager||null,t=o.options&&typeof o.options.HAXOptionSampleFactory=="function"?o.options.HAXOptionSampleFactory:null;if(typeof t!="function"||!globalThis||!globalThis.addEventListener||globalThis.__dddStyleGuideAuthoringRegistered)return;globalThis.__dddStyleGuideAuthoringRegistered=!0;const a=()=>{if(globalThis.HaxStore&&typeof globalThis.HaxStore.requestAvailability=="function"){const d=globalThis.HaxStore.requestAvailability();if(d.__dddStyleGuideAuthoringApplied)return;d.__dddStyleGuideAuthoringApplied=!0,d.__dddStyleGuideDefaultSchemaReady||(d.__dddStyleGuideDefaultSchemaReady=!0,globalThis.addEventListener("hax-register-properties",r=>{q(e)&&r&&r.detail&&r.detail.tag&&r.detail.properties&&Z(d,r.detail.tag,r.detail.properties)})),q(e)&&Object.keys(d.elementList||{}).forEach(r=>{Z(d,r,d.elementList[r])});const l=typeof d.designSystemHAXProperties=="function"?d.designSystemHAXProperties.bind(d):null;d.designSystemHAXProperties=(r,s)=>{if(!r||(l&&(r=l(r,s)),!r))return r;r.settings||(r.settings={}),Array.isArray(r.settings.configure)||(r.settings.configure=[]);const i=r.designSystem&&typeof r.designSystem=="object"?r.designSystem:{};if(r.settings.configure=r.settings.configure.filter(x=>x&&x.property!=="ddd-styles"),!q(e))return r;let n=[],p=[],c=[],f=[],g=[],v=[];r.canScale&&n.push({attribute:"data-width",title:"Width",description:"Scaled relative to width of container",inputMethod:"slider",min:r.canScale.min?r.canScale.min:25,max:r.canScale.max?r.canScale.max:100,step:r.canScale.step?r.canScale.step:25});let w=d.isInlineElement(s);if(r.gizmo&&r.gizmo.meta&&r.gizmo.meta.inlineOnly&&(w=!0),!r.hideDefaultSettings&&!w&&r.designSystem!==!1){const x=fa(s);x.length>0&&p.push({attribute:"data-style-guide",title:"Style guide",description:"Preset style combinations from the style guide",inputMethod:"radio",onValueChanged:wa,itemsList:x.map(ye=>({...ye,html:m`<d-d-d-sample
+ */function Yo(o,e){const a=Object.keys(o.formElements||{}).find(d=>d.endsWith(`.${e}`));return a?o.formElements[a]:null}function Vo(o){const e=Xo(o);return e&&e.demoSchema&&e.demoSchema[0]?e.demoSchema[0]:null}const fe=new WeakMap,va="ddd-style-guide",Ko=["p","ul","ol","dl","blockquote","h1","h2","h3","h4","h5","h6"];function xa(o,e){if(!e||!o)return null;const t=Vo(o);if(!t)return null;fe.has(e)||fe.set(e,Array.isArray(e.demoSchema)?JSON.parse(JSON.stringify(e.demoSchema)):null);const a=e.demoSchema&&e.demoSchema[0]?e.demoSchema[0]:{},d=a.properties?a.properties:{};return e.demoSchema=[{tag:a.tag||t.tag||o,content:typeof a.content=="string"?a.content:typeof t.content=="string"?t.content:"",properties:{...t.properties||{},...d}}],t}function Re(o,e,t){if(!o||!e)return;const a=xa(e,t);a&&(o.styleGuideSchema||(o.styleGuideSchema={}),o.styleGuideSchema[e]||(o.styleGuideSchema[e]={}),o.styleGuideSchema[e].demoSchema=[{tag:a.tag||e,content:typeof a.content=="string"?a.content:"",properties:{...a.properties||{}}}],o.styleGuideSchema[e].source=va,o.elementList&&o.elementList[e]&&o.elementList[e]!==t&&xa(e,o.elementList[e]))}function Jo(o){if(!o)return;const e=o.styleGuideSchema||{};Object.keys(e).forEach(t=>{e[t]&&e[t].source===va&&delete e[t]}),Object.keys(o.elementList||{}).forEach(t=>{const a=o.elementList[t];if(a&&fe.has(a)){const d=fe.get(a);d?a.demoSchema=d:delete a.demoSchema,fe.delete(a)}})}function Zo(o,e={}){if(!e.form||!e.form.formElements)return;const t=e.form,a=o&&o.detail?o.detail.value:void 0,d=Ie(a),i=d&&d.properties?d.properties:null;Object.keys(t.formElements).filter(s=>s.indexOf("settings.configure.ddd-styles.")===0).forEach(s=>{const l=t.formElements[s];!(s.indexOf(".ddd-styleguide")!==-1||s.indexOf(".data-style-guide")!==-1)&&l&&(l.field&&typeof l.field.disabled<"u"&&(i?(typeof l.field.__dddStyleGuidePrevDisabled>"u"&&(l.field.__dddStyleGuidePrevDisabled=!!l.field.disabled),l.field.disabled=!0):typeof l.field.__dddStyleGuidePrevDisabled<"u"&&(l.field.disabled=l.field.__dddStyleGuidePrevDisabled,delete l.field.__dddStyleGuidePrevDisabled)),l.element&&typeof l.element.disabled<"u"&&(i?(typeof l.element.__dddStyleGuidePrevDisabled>"u"&&(l.element.__dddStyleGuidePrevDisabled=!!l.element.disabled),l.element.disabled=!0):typeof l.element.__dddStyleGuidePrevDisabled<"u"&&(l.element.disabled=l.element.__dddStyleGuidePrevDisabled,delete l.element.__dddStyleGuidePrevDisabled)))}),Uo().forEach(s=>{const l=i&&typeof i[s]<"u"?i[s]:void 0,p=Yo(t,s);p&&p.element?p.element.value=l:typeof t._setValue=="function"&&t._setValue(`settings.configure.${s}`,l)})}function ue(o=null){let e=o;return!e&&globalThis.DesignSystemManager&&typeof globalThis.DesignSystemManager.requestAvailability=="function"&&(e=globalThis.DesignSystemManager.requestAvailability()),e?typeof e.isActiveCompatible=="function"?e.isActiveCompatible("ddd"):e.active==="ddd":!1}function wa(o){!o||typeof o.designSystemHAXProperties!="function"||Object.keys(o.elementList||{}).forEach(e=>{o.elementList[e]&&(o.elementList[e]=o.designSystemHAXProperties(o.elementList[e],e))})}function Qo(o={}){const e=o.manager||null,t=o.options&&typeof o.options.HAXOptionSampleFactory=="function"?o.options.HAXOptionSampleFactory:null;if(typeof t!="function"||!globalThis||!globalThis.addEventListener||globalThis.__dddStyleGuideAuthoringRegistered)return;globalThis.__dddStyleGuideAuthoringRegistered=!0;const a=()=>{if(globalThis.HaxStore&&typeof globalThis.HaxStore.requestAvailability=="function"){const d=globalThis.HaxStore.requestAvailability();if(d.__dddStyleGuideAuthoringApplied)return;d.__dddStyleGuideAuthoringApplied=!0,d.__dddStyleGuideDefaultSchemaReady||(d.__dddStyleGuideDefaultSchemaReady=!0,globalThis.addEventListener("hax-register-properties",r=>{ue(e)&&r&&r.detail&&r.detail.tag&&r.detail.properties&&Re(d,r.detail.tag,r.detail.properties)})),ue(e)&&Object.keys(d.elementList||{}).forEach(r=>{Re(d,r,d.elementList[r])});const i=typeof d.designSystemHAXProperties=="function"?d.designSystemHAXProperties.bind(d):null;d.designSystemHAXProperties=(r,s)=>{if(!r||(i&&(r=i(r,s)),!r))return r;r.settings||(r.settings={}),Array.isArray(r.settings.configure)||(r.settings.configure=[]);const l=r.designSystem&&typeof r.designSystem=="object"?r.designSystem:{};if(r.settings.configure=r.settings.configure.filter(y=>y&&y.property!=="ddd-styles"),!ue(e))return r;let p=[],n=[],c=[],f=[],h=[],u=[];r.canScale&&p.push({attribute:"data-width",title:"Width",description:"Scaled relative to width of container",inputMethod:"slider",min:r.canScale.min?r.canScale.min:25,max:r.canScale.max?r.canScale.max:100,step:r.canScale.step?r.canScale.step:25});let g=d.isInlineElement(s);if(r.gizmo&&r.gizmo.meta&&r.gizmo.meta.inlineOnly&&(g=!0),!r.hideDefaultSettings&&!g&&r.designSystem!==!1){const y=Go(s);y.length>0&&n.push({attribute:"data-style-guide",title:"Style guide",description:"Preset style combinations from the style guide",inputMethod:"radio",onValueChanged:Zo,itemsList:y.map(_=>({..._,html:m`<d-d-d-sample
                   type="style-guide"
-                  option="${ye.value}"
-                ></d-d-d-sample>`}))}),["media-image","img"].includes(s)?n.push({attribute:"data-float-position",title:"Float Position",description:"Alignment relative to other items on large screens",inputMethod:"select",options:{"":"-- default --",left:"Left",center:"Center",right:"Right"}}):i.textAlign!==!1&&n.push({attribute:"data-text-align",title:"Text align",description:"Horizontal alignment of text",inputMethod:"select",options:{"":"-- default --",left:"Left",center:"Center",right:"Right",justify:"Justify"}}),xa.includes(s)&&n.push({attribute:"data-measure",title:"Line length",description:"Limit how far lines of text run, for easier reading",inputMethod:"select",options:{"":"-- default --",sm:"Narrow (45 characters)",md:"Comfortable (65 characters)",lg:"Wide (80 characters)"}}),n.push({attribute:"data-padding",title:"Padding",description:"Padding for added aesthetics",inputMethod:"radio",itemsList:[...t("padding")]}),n.push({attribute:"data-margin",title:"Margin",description:"Margin for added aesthetics",inputMethod:"radio",itemsList:[...t("margin")]})}return(r.designSystem===!0||i.designTreatment===!0)&&(["p","blockquote"].includes(s)?c.push({attribute:"data-design-treatment",title:"Design treatment",description:"Minor aesthetic treatments for emphasis",inputMethod:"radio",itemsList:[...t("design-treatment").filter(x=>!!(x&&x.value.startsWith("dropCap")))]}):["h1","h2","h3","h4","h5","h6"].includes(s)&&c.push({attribute:"data-design-treatment",title:"Design treatment",description:"Minor aesthetic treatments for emphasis",inputMethod:"radio",itemsList:[...t("design-treatment").filter(x=>!!(x&&!x.value.startsWith("dropCap")))]})),(r.designSystem===!0||i.accent===!0)&&v.push({attribute:"data-accent",title:"Accent color",description:"Offset items visually for aesthetic purposes",inputMethod:"radio",itemsList:[...t("accent")]}),(r.designSystem===!0||i.primary===!0)&&v.push({attribute:"data-primary",title:"Primary color",description:"Primary color to apply color, often for meaning or aesthetic",inputMethod:"radio",itemsList:[...t("primary")]}),(r.designSystem===!0||i.designTreatment===!0)&&["h1","h2","h3","h4","h5","h6"].includes(s)&&c.push({attribute:"data-instructional-action",title:"Instructional Context",description:"Indicated to users visually",inputMethod:"radio",itemsList:[...t("instructional-action")]}),(r.designSystem===!0||i.text===!0)&&(f.push({attribute:"data-font-family",title:"Font family",inputMethod:"radio",itemsList:[...t("font-family")]}),f.push({attribute:"data-font-weight",title:"Font weight",description:"Ensure it is only for aesthetic purposes",inputMethod:"radio",itemsList:[...t("font-weight")]}),f.push({attribute:"data-font-size",title:"Font size",description:"Ensure sizing is only for aesthetic purposes",inputMethod:"radio",itemsList:[...t("font-size")]})),(r.designSystem===!0||i.card===!0)&&(g=[{attribute:"data-border-radius",title:"Border radius",description:"Radius of the box border",inputMethod:"radio",itemsList:[...t("border-radius")]},{attribute:"data-border",title:"Border",description:"Thickness of the box border",inputMethod:"radio",itemsList:[...t("border")]},{attribute:"data-box-shadow",title:"Box shadow",description:"Subtly raises the box off the page",inputMethod:"radio",itemsList:[...t("box-shadow")]}]),r.settings.configure.push({inputMethod:"collapse",property:"ddd-styles",properties:[{title:"Style Guide",collapsed:!0,accordion:!0,property:"ddd-styleguide",disabled:p.length===0,properties:p,hidden:p.length===0},{title:"Design treatment",collapsed:!0,accordion:!0,property:"ddd-designtreatment",disabled:c.length===0,properties:c,hidden:c.length===0},{title:"Colors",collapsed:!0,accordion:!0,property:"ddd-card",disabled:v.length===0,properties:v,hidden:v.length===0},{title:"Font",collapsed:!0,accordion:!0,property:"ddd-font",disabled:f.length===0,properties:f,hidden:f.length===0},{title:"Spacing",collapsed:!0,accordion:!0,property:"ddd-spacing",disabled:n.length===0,properties:n,hidden:n.length===0},{title:"Box appearance",collapsed:!0,accordion:!0,property:"ddd-box",disabled:g.length===0,properties:g,hidden:g.length===0}]}),r},q(e)&&Object.keys(d.elementList||{}).forEach(r=>{Z(d,r,d.elementList[r])}),ot(d),d.__dddDesignSystemSwitchListener||(d.__dddDesignSystemSwitchListener=!0,globalThis.addEventListener("design-system-active-changed",()=>{q(e)?Object.keys(d.elementList||{}).forEach(r=>{Z(d,r,d.elementList[r])}):ka(d),ot(d)}))}};a(),globalThis.addEventListener("hax-store-ready",a,{once:!0})}var Aa=Object.freeze({__proto__:null,registerDDDStyleGuideAuthoring:Sa});/**
+                  option="${_.value}"
+                ></d-d-d-sample>`}))}),["media-image","img"].includes(s)?p.push({attribute:"data-float-position",title:"Float Position",description:"Alignment relative to other items on large screens",inputMethod:"select",options:{"":"-- default --",left:"Left",center:"Center",right:"Right"}}):l.textAlign!==!1&&p.push({attribute:"data-text-align",title:"Text align",description:"Horizontal alignment of text",inputMethod:"select",options:{"":"-- default --",left:"Left",center:"Center",right:"Right",justify:"Justify"}}),Ko.includes(s)&&p.push({attribute:"data-measure",title:"Line length",description:"Limit how far lines of text run, for easier reading",inputMethod:"select",options:{"":"-- default --",sm:"Narrow (45 characters)",md:"Comfortable (65 characters)",lg:"Wide (80 characters)"}}),p.push({attribute:"data-padding",title:"Padding",description:"Padding for added aesthetics",inputMethod:"radio",itemsList:[...t("padding")]}),p.push({attribute:"data-margin",title:"Margin",description:"Margin for added aesthetics",inputMethod:"radio",itemsList:[...t("margin")]})}return(r.designSystem===!0||l.designTreatment===!0)&&(["p","blockquote"].includes(s)?c.push({attribute:"data-design-treatment",title:"Design treatment",description:"Minor aesthetic treatments for emphasis",inputMethod:"radio",itemsList:[...t("design-treatment").filter(y=>!!(y&&y.value.startsWith("dropCap")))]}):["h1","h2","h3","h4","h5","h6"].includes(s)&&c.push({attribute:"data-design-treatment",title:"Design treatment",description:"Minor aesthetic treatments for emphasis",inputMethod:"radio",itemsList:[...t("design-treatment").filter(y=>!!(y&&!y.value.startsWith("dropCap")))]})),(r.designSystem===!0||l.accent===!0)&&u.push({attribute:"data-accent",title:"Accent color",description:"Offset items visually for aesthetic purposes",inputMethod:"radio",itemsList:[...t("accent")]}),(r.designSystem===!0||l.primary===!0)&&u.push({attribute:"data-primary",title:"Primary color",description:"Primary color to apply color, often for meaning or aesthetic",inputMethod:"radio",itemsList:[...t("primary")]}),(r.designSystem===!0||l.designTreatment===!0)&&["h1","h2","h3","h4","h5","h6"].includes(s)&&c.push({attribute:"data-instructional-action",title:"Instructional Context",description:"Indicated to users visually",inputMethod:"radio",itemsList:[...t("instructional-action")]}),(r.designSystem===!0||l.text===!0)&&(f.push({attribute:"data-font-family",title:"Font family",inputMethod:"radio",itemsList:[...t("font-family")]}),f.push({attribute:"data-font-weight",title:"Font weight",description:"Ensure it is only for aesthetic purposes",inputMethod:"radio",itemsList:[...t("font-weight")]}),f.push({attribute:"data-font-size",title:"Font size",description:"Ensure sizing is only for aesthetic purposes",inputMethod:"radio",itemsList:[...t("font-size")]})),(r.designSystem===!0||l.card===!0)&&(h=[{attribute:"data-border-radius",title:"Border radius",description:"Radius of the box border",inputMethod:"radio",itemsList:[...t("border-radius")]},{attribute:"data-border",title:"Border",description:"Thickness of the box border",inputMethod:"radio",itemsList:[...t("border")]},{attribute:"data-box-shadow",title:"Box shadow",description:"Subtly raises the box off the page",inputMethod:"radio",itemsList:[...t("box-shadow")]}]),r.settings.configure.push({inputMethod:"collapse",property:"ddd-styles",properties:[{title:"Style Guide",collapsed:!0,accordion:!0,property:"ddd-styleguide",disabled:n.length===0,properties:n,hidden:n.length===0},{title:"Design treatment",collapsed:!0,accordion:!0,property:"ddd-designtreatment",disabled:c.length===0,properties:c,hidden:c.length===0},{title:"Colors",collapsed:!0,accordion:!0,property:"ddd-card",disabled:u.length===0,properties:u,hidden:u.length===0},{title:"Font",collapsed:!0,accordion:!0,property:"ddd-font",disabled:f.length===0,properties:f,hidden:f.length===0},{title:"Spacing",collapsed:!0,accordion:!0,property:"ddd-spacing",disabled:p.length===0,properties:p,hidden:p.length===0},{title:"Box appearance",collapsed:!0,accordion:!0,property:"ddd-box",disabled:h.length===0,properties:h,hidden:h.length===0}]}),r},ue(e)&&Object.keys(d.elementList||{}).forEach(r=>{Re(d,r,d.elementList[r])}),wa(d),d.__dddDesignSystemSwitchListener||(d.__dddDesignSystemSwitchListener=!0,globalThis.addEventListener("design-system-active-changed",()=>{ue(e)?Object.keys(d.elementList||{}).forEach(r=>{Re(d,r,d.elementList[r])}):Jo(d),wa(d)}))}};a(),globalThis.addEventListener("hax-store-ready",a,{once:!0})}var ei=Object.freeze({__proto__:null,registerDDDStyleGuideAuthoring:Qo});/**
  * Copyright 2026 The Pennsylvania State University
  * Copyright 2026 haxtheweb
  * @license Apache-2.0, see LICENSE for full text.
@@ -7278,7 +9806,7 @@ ${ia(o)}
  *
  * Internal contract shape (cross-cutting; applies to element internals, not compositions):
  *   id, title, description, surface, tokens, structure, targetElements: [tag, ...]
- */const ee={"stop-note":!0,"wikipedia-query":!0,"multiple-choice":!0,"self-check":!0,"media-image":!0,"editable-table":!0,"a11y-collapse":!0,"a11y-tabs":!0,"lrndesign-timeline":!0,"person-testimonial":!0,"author-card":!0,"media-playlist":!0,"image-gallery":!0,"image-compare-slider":!0,"a11y-figure":!0,"video-player":!0,"simple-cta":!0,"accent-card":!0,"grid-plate":!0,"a11y-media-player":!0,"ddd-card":!0,"ddd-steps-list":!0,"ddd-steps-list-item":!0,"page-section":!0,"figure-label":!0,"block-quote":!0,"learning-component":!0,"ddd-hero":!0,"bullet-check-list":!0,"lrndesign-sidenote":!0,"count-up":!0,"simple-tag":!0,"simple-fields":!0,"simple-pager":!1,"page-contents-menu":!1,"simple-login":!1,"flash-card-set":!0,"progress-donut":!0,"audio-player":!0,"q-r":!0,"date-card":!0,"post-card":!0,"a11y-carousel":!1,"social-share-link":!1,"promise-progress":!1,"collection-list":!0,"vocab-term":!0,"oer-schema":!0,"site-menu":!1,"site-top-menu":!1,"site-breadcrumb":!1,"site-title":!1,"site-footer":!1,"site-menu-button":!1,"hax-palette-picker":!1,"simple-toast":!1,"simple-progress":!1,"hexagon-loader":!1,"simple-search":!1},Ta=[{id:"atom-heading-pairings",level:"atom",title:"Heading color / size / letter-spacing / line-height pairings",description:"Canonical pairing of each heading level (h1-h6) with its DDD font-size, font-weight, letter-spacing, and line-height token. Fills the first flagged Logical Gap.",components:[],tokens:["--ddd-theme-h1-font-size","--ddd-font-size-m","--ddd-font-weight-bold","--ddd-lh-120","data-primary"],darkMode:"supported",html:`<h1 data-primary="2">Heading 1</h1>
+ */const Ne={"stop-note":!0,"wikipedia-query":!0,"multiple-choice":!0,"self-check":!0,"media-image":!0,"editable-table":!0,"a11y-collapse":!0,"a11y-tabs":!0,"lrndesign-timeline":!0,"person-testimonial":!0,"author-card":!0,"media-playlist":!0,"image-gallery":!0,"image-compare-slider":!0,"a11y-figure":!0,"video-player":!0,"simple-cta":!0,"accent-card":!0,"grid-plate":!0,"a11y-media-player":!0,"ddd-card":!0,"ddd-steps-list":!0,"ddd-steps-list-item":!0,"page-section":!0,"figure-label":!0,"block-quote":!0,"learning-component":!0,"ddd-hero":!0,"bullet-check-list":!0,"lrndesign-sidenote":!0,"count-up":!0,"simple-tag":!0,"simple-fields":!0,"simple-pager":!1,"page-contents-menu":!1,"simple-login":!1,"flash-card-set":!0,"progress-donut":!0,"audio-player":!0,"q-r":!0,"date-card":!0,"post-card":!0,"a11y-carousel":!1,"social-share-link":!1,"promise-progress":!1,"collection-list":!0,"vocab-term":!0,"oer-schema":!0,"site-menu":!1,"site-top-menu":!1,"site-breadcrumb":!1,"site-title":!1,"site-footer":!1,"site-menu-button":!1,"hax-palette-picker":!1,"simple-toast":!1,"simple-progress":!1,"hexagon-loader":!1,"simple-search":!1},ti=[{id:"atom-heading-pairings",level:"atom",title:"Heading color / size / letter-spacing / line-height pairings",description:"Canonical pairing of each heading level (h1-h6) with its DDD font-size, font-weight, letter-spacing, and line-height token. Fills the first flagged Logical Gap.",components:[],tokens:["--ddd-theme-h1-font-size","--ddd-font-size-m","--ddd-font-weight-bold","--ddd-lh-120","data-primary"],darkMode:"supported",html:`<h1 data-primary="2">Heading 1</h1>
 <h2 data-primary="2">Heading 2</h2>
 <h3 data-primary="2">Heading 3</h3>
 <h4>Heading 4</h4>
@@ -7313,7 +9841,7 @@ ${ia(o)}
   <span style="background-color: var(--ddd-palette-color-5); min-height: var(--ddd-spacing-8)"></span>
   <span style="background-color: var(--ddd-palette-color-6); min-height: var(--ddd-spacing-8)"></span>
   <span style="background-color: var(--ddd-palette-color-7); min-height: var(--ddd-spacing-8)"></span>
-</div>`,hax:{publish:"recipe-only",dataAttributes:["data-palette"]}}],Ca=[{id:"mol-media-object",level:"molecule",title:"Media object",description:"Image + heading + paragraph. media-image carries the figure label; heading + body sit beside it.",components:["media-image"],tokens:["m-4","p-4"],darkMode:"supported",html:`<div class="m-4 p-4">
+</div>`,hax:{publish:"recipe-only",dataAttributes:["data-palette"]}}],ai=[{id:"mol-media-object",level:"molecule",title:"Media object",description:"Image + heading + paragraph. media-image carries the figure label; heading + body sit beside it.",components:["media-image"],tokens:["m-4","p-4"],darkMode:"supported",html:`<div class="m-4 p-4">
   <media-image source="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler/funny-traveler-01.jpeg" figure-label-title="1.1" figure-label-description="Field site" alt="Researchers at the field site">
     <div slot="caption">A caption describing the scene.</div>
   </media-image>
@@ -7353,7 +9881,7 @@ ${ia(o)}
   <simple-fields-field type="text" label="Your name" required></simple-fields-field>
 </simple-fields>`,hax:{publish:"demoSchemaOverride",targetTag:"simple-fields"}},{id:"mol-audio-player",level:"molecule",title:"Audio player",description:"Standalone audio-player with a media title. audio-player is HAX-capable.",components:["audio-player"],tokens:["data-primary","data-accent"],darkMode:"supported",html:'<audio-player source="files/lecture.mp3" media-title="Lecture 1: Introduction" data-primary="2"></audio-player>',hax:{publish:"demoSchemaOverride",targetTag:"audio-player"}},{id:"mol-count-display",level:"molecule",title:"Count display",description:"Standalone count-up animated number. count-up is HAX-capable.",components:["count-up"],tokens:["data-primary","--ddd-font-size-3xl","--ddd-font-weight-bold"],darkMode:"supported",html:'<count-up end="1250" duration="2.5" suffixtext="+" data-primary="10" style="font-size: var(--ddd-font-size-3xl); font-weight: var(--ddd-font-weight-bold)"></count-up>',hax:{publish:"demoSchemaOverride",targetTag:"count-up"}},{id:"mol-qr-code",level:"molecule",title:"QR code",description:"q-r wrapper rendering a scannable QR code. q-r is HAX-capable.",components:["q-r"],tokens:["data-primary"],darkMode:"n/a",html:'<q-r data="https://haxtheweb.org" title="HAX website" data-primary="2"></q-r>',hax:{publish:"demoSchemaOverride",targetTag:"q-r"}},{id:"mol-social-share",level:"molecule",title:"Social share links",description:"A row of social-share-link elements for Twitter, LinkedIn, Facebook, and Pinterest. Recipe-only: social-share-link is not HAX-capable, so this pattern is documented for reference but not published to the insert rail.",components:["social-share-link"],tokens:["data-primary"],darkMode:"supported",html:`<social-share-link type="Twitter" url="https://haxtheweb.org" text="HAX" button-style data-primary="8"></social-share-link>
 <social-share-link type="LinkedIn" url="https://haxtheweb.org" button-style data-primary="8"></social-share-link>
-<social-share-link type="Facebook" url="https://haxtheweb.org" button-style data-primary="8"></social-share-link>`,hax:{publish:"recipe-only",dataAttributes:["data-primary"]}},{id:"mol-progress-promise",level:"molecule",title:"Promise progress",description:"promise-progress multi-step progress indicator for async operations. Recipe-only: promise-progress is a programmatic element (accepts promise children), not an author-inserted content block.",components:["promise-progress"],tokens:["data-primary"],darkMode:"todo",html:'<promise-progress data-primary="2"></promise-progress>',hax:{publish:"recipe-only",dataAttributes:["data-primary"]}}],_a=[{id:"org-hero",level:"organism",title:"Hero section",description:"page-section large/full/filter/fold/image with h1 + hr + p + simple-cta slot=buttons. hero / antihero / video preset variants.",components:["page-section","simple-cta"],tokens:["data-primary","data-accent"],darkMode:"supported",html:`<page-section large full filter fold image="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler/funny-traveler-07.png" accent-color="blue">
+<social-share-link type="Facebook" url="https://haxtheweb.org" button-style data-primary="8"></social-share-link>`,hax:{publish:"recipe-only",dataAttributes:["data-primary"]}},{id:"mol-progress-promise",level:"molecule",title:"Promise progress",description:"promise-progress multi-step progress indicator for async operations. Recipe-only: promise-progress is a programmatic element (accepts promise children), not an author-inserted content block.",components:["promise-progress"],tokens:["data-primary"],darkMode:"todo",html:'<promise-progress data-primary="2"></promise-progress>',hax:{publish:"recipe-only",dataAttributes:["data-primary"]}}],di=[{id:"org-hero",level:"organism",title:"Hero section",description:"page-section large/full/filter/fold/image with h1 + hr + p + simple-cta slot=buttons. hero / antihero / video preset variants.",components:["page-section","simple-cta"],tokens:["data-primary","data-accent"],darkMode:"supported",html:`<page-section large full filter fold image="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler/funny-traveler-07.png" accent-color="blue">
   <h1>We will meet you where you are.</h1>
   <hr />
   <p>Ready for you, future Nittany Lions.</p>
@@ -7481,7 +10009,7 @@ ${ia(o)}
 </oer-schema>`,hax:{publish:"demoSchemaOverride",targetTag:"oer-schema"}},{id:"org-category-list",level:"organism",title:"Category list",description:"collection-list grouping items by category. collection-list is HAX-capable.",components:["collection-list"],tokens:["data-primary","data-accent"],darkMode:"supported",html:`<collection-list accent-color="blue" data-primary="2">
   <collection-item title="Getting Started"><p>Beginner tutorials</p></collection-item>
   <collection-item title="Advanced Topics"><p>Deep dives</p></collection-item>
-</collection-list>`,hax:{publish:"demoSchemaOverride",targetTag:"collection-list"}},{id:"org-site-menu",level:"organism",title:"Site menu (theme documentation)",description:"Documents the stateful site-menu + map-menu sidebar navigation pattern used by themes. Recipe-only: site-menu is a system UI element (theme-internal, not HAX-capable). This pattern is the reference target for contract-site-menu conformance.",components:["site-menu"],tokens:["--ddd-font-navigation","--ddd-font-size-3xs","data-primary"],darkMode:"supported",html:'<site-menu data-primary="2"></site-menu>',hax:{publish:"recipe-only",dataAttributes:["data-primary"]}},{id:"org-site-top-menu",level:"organism",title:"Site top menu (theme documentation)",description:"Documents the stateful site-top-menu horizontal navigation pattern. Recipe-only: site-top-menu is a system UI element (theme-internal, not HAX-capable).",components:["site-top-menu"],tokens:["--ddd-font-navigation","data-primary"],darkMode:"supported",html:'<site-top-menu data-primary="2"></site-top-menu>',hax:{publish:"recipe-only",dataAttributes:["data-primary"]}}],Da="https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/ddd-hero-demo.svg",za="https://www.youtube.com/watch?v=LrS7dqokTLE",lt=[{id:"ddd-tpl-landing-page",level:"template",title:"Landing page",description:"Front door for a site or course: a hero with the one-line pitch, three cards for where to go next, and a closing call to action.",components:["ddd-hero","grid-plate","ddd-card","page-section","simple-cta"],tokens:["preset antihero-light"],darkMode:"supported",html:`<ddd-hero source="${Da}" alt="" heading="Say what this is in a few words" fade="bottom" height="medium">
+</collection-list>`,hax:{publish:"demoSchemaOverride",targetTag:"collection-list"}},{id:"org-site-menu",level:"organism",title:"Site menu (theme documentation)",description:"Documents the stateful site-menu + map-menu sidebar navigation pattern used by themes. Recipe-only: site-menu is a system UI element (theme-internal, not HAX-capable). This pattern is the reference target for contract-site-menu conformance.",components:["site-menu"],tokens:["--ddd-font-navigation","--ddd-font-size-3xs","data-primary"],darkMode:"supported",html:'<site-menu data-primary="2"></site-menu>',hax:{publish:"recipe-only",dataAttributes:["data-primary"]}},{id:"org-site-top-menu",level:"organism",title:"Site top menu (theme documentation)",description:"Documents the stateful site-top-menu horizontal navigation pattern. Recipe-only: site-top-menu is a system UI element (theme-internal, not HAX-capable).",components:["site-top-menu"],tokens:["--ddd-font-navigation","data-primary"],darkMode:"supported",html:'<site-top-menu data-primary="2"></site-top-menu>',hax:{publish:"recipe-only",dataAttributes:["data-primary"]}}],oi="https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/ddd-hero-demo.svg",ii="https://www.youtube.com/watch?v=LrS7dqokTLE",ka=[{id:"ddd-tpl-landing-page",level:"template",title:"Landing page",description:"Front door for a site or course: a hero with the one-line pitch, three cards for where to go next, and a closing call to action.",components:["ddd-hero","grid-plate","ddd-card","page-section","simple-cta"],tokens:["preset antihero-light"],darkMode:"supported",html:`<ddd-hero source="${oi}" alt="" heading="Say what this is in a few words" fade="bottom" height="medium">
   <p>One sentence on who this is for and what they get from it.</p>
 </ddd-hero>
 <h2>Where to start</h2>
@@ -7519,7 +10047,7 @@ ${ia(o)}
   <li>Practice with the activity</li>
   <li>Check your understanding</li>
 </ol>`,hax:{publish:"stax-page",templateType:"page",designSystemTemplate:!0}},{id:"ddd-tpl-lecture",level:"template",title:"Lecture",description:"A recorded lecture with the reading around it: a short introduction, the video, the key ideas written out, takeaways and a self check.",components:["video-player","learning-component","self-check"],tokens:[],darkMode:"supported",html:`<p>Introduce the lecture: what it covers and what to listen for.</p>
-<video-player source="${za}" media-title="Lecture title"></video-player>
+<video-player source="${ii}" media-title="Lecture title"></video-player>
 <h2>Key ideas</h2>
 <h3>First idea</h3>
 <p>Restate the first idea from the lecture in a short paragraph, with an example.</p>
@@ -7547,7 +10075,7 @@ ${ia(o)}
 <self-check title="Check your understanding">
   <p slot="question">Ask a question the explanation above prepares the learner to answer.</p>
   <p>Give the answer, then say why it is right, pointing back to the example.</p>
-</self-check>`,hax:{publish:"stax-area",templateType:"area",designSystemTemplate:!0}}],La=[{id:"tpl-landing",level:"template",title:"Landing",description:"Hero + feature card grid + CTA band. A complete landing area.",components:["page-section","grid-plate","accent-card","simple-cta"],tokens:["data-primary","data-accent"],darkMode:"supported",html:`<page-section large full filter fold image="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler/funny-traveler-07.png" accent-color="blue">
+</self-check>`,hax:{publish:"stax-area",templateType:"area",designSystemTemplate:!0}}],ri=[{id:"tpl-landing",level:"template",title:"Landing",description:"Hero + feature card grid + CTA band. A complete landing area.",components:["page-section","grid-plate","accent-card","simple-cta"],tokens:["data-primary","data-accent"],darkMode:"supported",html:`<page-section large full filter fold image="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler/funny-traveler-07.png" accent-color="blue">
   <h1>Create anything with HAX</h1>
   <hr />
   <p>Open authoring for the web.</p>
@@ -7589,7 +10117,7 @@ ${ia(o)}
     <media-image source="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler/funny-traveler-05.png" alt="Project B"></media-image>
     <media-image source="https://raw.githubusercontent.com/haxtheweb/art/main/future-traveler/funny-traveler-06.jpeg" alt="Project C"></media-image>
   </image-gallery>
-</grid-plate>`,hax:{publish:"stax-page",templateType:"page"}}],rt=[{id:"contract-element-title",title:"Element title / caption",surface:"A titled element's primary heading or caption line.",tokens:["--ddd-theme-h*-font-size","--ddd-font-weight-bold","--ddd-spacing-4","data-primary"],structure:"Use the DDD heading font-size scale (--ddd-theme-h*-font-size) + bold weight; margin top 0, bottom var(--ddd-spacing-2); optional data-primary for color. Apply consistently across video-player .video-caption, a11y-media-player media-title, stop-note #title, multiple-choice/QuestionElement question heading, media-image figure-label.",targetElements:["video-player","a11y-media-player","stop-note","multiple-choice","media-image"],example:'<h3 data-primary="2" style="font-size: var(--ddd-theme-h3-font-size); font-weight: var(--ddd-font-weight-bold); margin: 0 0 var(--ddd-spacing-2)">Element title</h3>'},{id:"contract-callout-status",title:"Callout / status box",surface:"A status callout (error / warning / success / info).",tokens:["r-md","p-4","b-xs","--ddd-icon-xs","data-accent"],structure:"border-radius var(--ddd-radius-md), padding var(--ddd-spacing-4), border var(--ddd-border-xs), icon sized via --ddd-icon-xs, accent background via data-accent. Apply to stop-note status variants and self-check feedback.",targetElements:["stop-note","self-check"],example:'<stop-note title="Read the textbook" status="info" data-accent="9" data-border-radius="md"><span slot="message">Chapters 4-6 cover this concept in depth.</span></stop-note>'},{id:"contract-collapsible-heading",title:"Collapsible heading",surface:"The heading of a collapsible / accordion item or fieldset legend.",tokens:["heading-button","--ddd-font-weight-bold","--ddd-spacing-4"],structure:"heading-button attribute set (per rule) so the whole heading is clickable; heading typography uses --ddd-font-weight-bold; horizontal padding var(--ddd-spacing-4). Apply to a11y-collapse, a11y-details, and admin-panel collapsed fieldset legends (simple-fields, grade-book, cms-hax views).",targetElements:["a11y-collapse","a11y-details","simple-fields","grade-book","cms-hax"],example:'<a11y-collapse heading-button heading="Click the whole heading to expand"><div>Content revealed by clicking anywhere on the heading row.</div></a11y-collapse>'},{id:"contract-click-to-reveal-trigger",title:"Click-to-reveal trigger",surface:"The button that reveals content (check answer, reveal, toggle).",tokens:["simple-cta","simple-icon-button-lite","--ddd-icon-xs","--ddd-spacing-2"],structure:"Use simple-cta or simple-icon-button-lite (preferred per rules) for the trigger; icon sized via --ddd-icon-xs; spacing var(--ddd-spacing-2) between trigger and revealed content. Apply to multiple-choice check-answer, self-check reveal, a11y-collapse toggle.",targetElements:["multiple-choice","self-check","a11y-collapse"],example:'<simple-cta link="#" data-primary="8">Check answer</simple-cta>'},{id:"contract-iframe-embed-wrapper",title:"Iframe / embed wrapper",surface:"A wrapper around an embedded iframe (wikipedia, runkit, spotify, etc.).",tokens:["p-4","b-xs","r-md"],structure:"wrapper padding var(--ddd-spacing-4), border var(--ddd-border-xs), radius var(--ddd-radius-md), with a caption slot below. Apply to wikipedia-query, video-player iframe path, runkit-embed, spotify-embed, twitter-embed, linkedin-embed.",targetElements:["wikipedia-query","video-player","runkit-embed","spotify-embed","twitter-embed","linkedin-embed"],example:'<div class="b-xs p-4 r-md" style="background-color: light-dark(var(--ddd-theme-default-limestoneMaxLight), var(--ddd-theme-default-coalyGray))"><wikipedia-query search="Open Educational Resources"></wikipedia-query><p style="font-size: var(--ddd-font-size-5xs); margin: var(--ddd-spacing-2) 0 0">Caption: embedded Wikipedia summary.</p></div>'},{id:"contract-admin-fieldset",title:"Admin panel fieldset",surface:"A collapsed group / fieldset in an admin panel (a HAX UI admin surface).",tokens:["heading-button","--hax-ui-admin-font-size","--hax-ui-row-height","--hax-ui-gap-md","--hax-ui-gap-lg","--hax-ui-line"],structure:"Admin fieldsets follow HAX UI, which is deliberately smaller and denser than authored content: the collapsed-group heading is a heading-button row at --hax-ui-row-height (32px), bold, --hax-ui-admin-font-size (14px), padding 0 var(--hax-ui-gap-lg); fields inside use the HAX UI field row (label and help left, 40px control right) with --hax-ui-gap-md between them and --hax-ui-line dividers. Admin UI no longer mirrors the DDD content scale; a fieldset that is part of authored content a visitor sees (a form block) keeps a11y-collapse's DDD content spacing instead.",targetElements:["simple-fields","grade-book","cms-hax"],example:'<a11y-collapse heading-button heading="Site settings" expanded style="font-family: var(--ddd-font-navigation); font-size: 14px"><div style="font-size: 14px; padding: var(--ddd-spacing-2) var(--ddd-spacing-3)"><p style="margin: 0 0 var(--ddd-spacing-2)">Field one</p><p style="margin: 0">Field two</p></div></a11y-collapse>'},{id:"contract-admin-surface-tokens",title:"Admin surface tokens (HAX UI)",surface:"Any element a signed-in editor uses to manage settings or data: site admin sections, outline-designer, revisions, reports and system admin. Not authored content, themes or anything a site visitor sees.",tokens:["HaxUiAdminStyles","HaxUiAdminTokens","HaxUiAdminPrimitives","HaxUiAdminControls","HaxUiAdminIcons","--hax-ui-surface","--hax-ui-text","--hax-ui-text-muted","--hax-ui-line","--hax-ui-row-height","--hax-ui-focus"],structure:"Spread HaxUiAdminStyles (tokens, scheme, primitives, controls, simple-fields field) from @haxtheweb/d-d-d/lib/HaxUiAdminStyles.js and style admin chrome with --hax-ui-* only: 14px text (--hax-ui-admin-font-size), 32px rows and buttons (--hax-ui-row-height), 40px field inputs (--hax-ui-field-height), one accent. Use the shared control classes (.hax-ui-btn, .hax-ui-icon-btn, .hax-ui-seg, .hax-ui-chip, .hax-ui-switch, .hax-ui-input / -select / -textarea, .hax-ui-field-row, .hax-ui-message, .hax-ui-callout, .hax-ui-empty, .hax-ui-simple-field) instead of restyling them. Icons come from HaxUiAdminIcons (hax:admin-* only). No raw hex, no --ddd-font-size-* content sizes, no SimpleColors. A missing value is added to HaxUiAdminTokens, mapped to a DDD primitive, before an element uses it. Titlebar, sunken, primary, warning, info, field and bar sizes are --hax-ui-* tokens too (--hax-ui-titlebar, --hax-ui-sunken, --hax-ui-primary, --hax-ui-field-height ...); never copy their values. outline-designer is the reference implementation.",targetElements:["outline-designer","haxcms-site-settings-dashboard","haxcms-outline-editor-dialog","haxcms-content-admin-dialog","haxcms-files-admin-dialog","haxcms-views-admin-dialog","haxcms-site-details-dialog","haxcms-seo-admin-dialog","haxcms-appearance-admin-dialog","haxcms-allowed-blocks-ui","haxcms-editor-settings-dialog-ui","haxcms-site-platform-ui","haxcms-about-dialog-ui","haxcms-site-import-export-dashboard","haxcms-page-revisions-dialog","haxcms-site-reports","haxcms-system-settings","haxcms-theme-preview-panel","rpg-character-builder","app-hax-site-creation-modal","app-hax-user-access-modal","app-hax-confirmation-modal"],example:'<div style="font-family: var(--ddd-font-navigation); font-size: 14px; color: light-dark(var(--ddd-theme-default-coalyGray), var(--ddd-theme-default-white)); border: 1px solid light-dark(var(--ddd-theme-default-limestoneLight), rgba(255, 255, 255, 0.18)); border-radius: var(--ddd-radius-sm)"><div style="height: 32px; display: flex; align-items: center; padding: 0 var(--ddd-spacing-3); font-size: 12px; color: light-dark(var(--ddd-theme-default-slateGray), var(--ddd-theme-default-white65))">Title</div><div style="height: 36px; display: flex; align-items: center; padding: 0 var(--ddd-spacing-3); border-top: 1px solid light-dark(var(--ddd-theme-default-limestoneLight), rgba(255, 255, 255, 0.18))">Cell membranes</div><div style="height: 36px; display: flex; align-items: center; padding: 0 var(--ddd-spacing-3); border-top: 1px solid light-dark(var(--ddd-theme-default-limestoneLight), rgba(255, 255, 255, 0.18)); background: rgba(0, 95, 169, 0.18)">Osmosis lab (selected)</div></div>'},{id:"contract-admin-action-bar",title:"Admin action bar and staged save",surface:"The foot of an admin section that saves settings or acts on a selection.",tokens:["--hax-ui-line","--hax-ui-text-muted","--hax-ui-accent-strong","--hax-ui-danger","--hax-ui-focus"],structure:"The admin shell owns one 56px action bar; a section never renders its own Save button. Modes: form (status line, Discard ghost, Save primary), selection (N selected, Clear, the section's bulk actions in slot=actions) or none. Form sections stage edits: Save stays quiet until something changes, then takes the primary fill; changed fields carry a dot and the status counts and names them. Leaving with unsaved changes (rail, breadcrumb, close, Esc, browser back) asks first: Stay, Discard and leave, Save and leave. One primary per bar; a destructive step that opens a confirm is a danger outline ending in an ellipsis, and only the final commit is a danger fill that names its scope. The status is a live region; failures use role=alert and keep the edits.",targetElements:["haxcms-outline-editor-dialog","haxcms-content-admin-dialog","haxcms-files-admin-dialog","haxcms-site-details-dialog","haxcms-seo-admin-dialog","haxcms-appearance-admin-dialog","haxcms-allowed-blocks-ui","haxcms-editor-settings-dialog-ui","haxcms-site-platform-ui"],example:'<div role="status" style="display: flex; align-items: center; gap: var(--ddd-spacing-3); height: 56px; padding: 0 var(--ddd-spacing-4); font-family: var(--ddd-font-navigation); font-size: 13px; border-top: 1px solid light-dark(var(--ddd-theme-default-limestoneLight), rgba(255, 255, 255, 0.18))"><span style="width: 8px; height: 8px; border-radius: 50%; background: light-dark(var(--ddd-theme-default-link), var(--ddd-theme-default-skyBlue))"></span><strong>2 unsaved changes</strong><span style="flex: 1"></span><button type="button" style="height: 32px; padding: 0 var(--ddd-spacing-3); border: 0; background: transparent; color: inherit; font: inherit">Discard</button><button type="button" style="height: 32px; padding: 0 var(--ddd-spacing-3); border: 0; border-radius: var(--ddd-radius-xs); background: light-dark(var(--ddd-theme-default-nittanyNavy), var(--ddd-theme-default-linkLight)); color: light-dark(var(--ddd-theme-default-white), var(--ddd-theme-default-potentialMidnight)); font: inherit; font-weight: var(--ddd-font-weight-bold)">Save</button></div>'},{id:"contract-admin-row-states",title:"Admin row states",surface:"Rows in admin lists, tables and trees.",tokens:["--hax-ui-hover","--hax-ui-selected","--hax-ui-accent-strong","--hax-ui-accent-soft","--hax-ui-focus","--hax-ui-danger-soft"],structure:"Use outline-designer's states and no others: hover --hax-ui-hover; selected --hax-ui-selected with a checked checkbox; current or inspected an inset 3px --hax-ui-accent-strong left edge; keyboard focus an inset --hax-ui-focus outline; changed but unsaved --hax-ui-accent-soft plus a dot; drop target --hax-ui-accent-soft with a dashed --hax-ui-drop outline; marked for deletion --hax-ui-danger-soft stripes with a struck-through label. Rows are 32px in trees and 36 to 40px in tables under a 32px header row in 12px muted text.",targetElements:["outline-designer","haxcms-content-admin-dialog","haxcms-files-admin-dialog","haxcms-views-admin-dialog","haxcms-page-revisions-dialog"]},{id:"contract-admin-dialog-frame",title:"Admin dialog frame",surface:"Every modal or side panel a signed-in editor opens to change settings or data, in HAXcms and app-hax: site admin, system settings, Merlin, site creation, user access, the character builder, page history, the theme preview panel, the login prompt and the editor's own dialogs. Not theme modals a visitor sees (site-modal, img-view-modal).",tokens:["HaxUiDialogFrame","HaxUiDialogTitlebar","HaxUiDialogTitlebarStyles","SITE_ADMIN_MODAL_SIZE","--hax-ui-titlebar","--hax-ui-titlebar-height","--hax-ui-on-titlebar","--hax-ui-surface","--hax-ui-radius-lg"],structure:"One frame for every admin dialog, from HaxUiDialogFrame.js and nowhere else: a 48px --hax-ui-titlebar band holding the title (16px bold; a breadcrumb such as Site Settings / Content when the dialog has sections) and, at its right end, one 32px close button with a 20px HaxUiAdminIcons.close icon. Every dialog keeps that close button (a simple-modal opened with modal: true passes showClose: true), so each one is left the same way: close, Esc or the action bar's Cancel / Discard. Open a simple-modal with styles spread from HaxUiDialogFrame (or the SITE_ADMIN_* maps built on it); a web-dialog or hand-drawn dialog uses HaxUiDialogTitlebarStyles' .hax-ui-dialog-titlebar, .hax-ui-dialog-title and .hax-ui-dialog-close. A dialog that changes data docks below the app or editor top bar like site admin and system settings, never over it, and sizes from SITE_ADMIN_MODAL_SIZE (a smaller dialog keeps the same margins and corners and changes only its width and height). A side panel that previews or changes settings (theme preview) wears the same titlebar and close, and puts its actions in an action bar, not a full-width button at the top. Body text inside is HAX UI (--hax-ui-admin-font-size), never DDD's content scale.",targetElements:["haxcms-site-admin","haxcms-system-settings","rpg-character-builder","app-hax-site-creation-modal","app-hax-user-access-modal","haxcms-theme-preview-panel","haxcms-page-revisions-dialog","super-daemon"]},{id:"contract-admin-confirm",title:"Admin confirm and prompt",surface:"Every question an admin surface asks before it acts: discard changes, delete, archive, copy, leave with unsaved changes, and every prompt for a value.",tokens:["hax-confirm-dialog","HaxUiDialogConfirm","SITE_ADMIN_CONFIRM_STYLES","adminConfirm","adminPrompt","--hax-ui-danger","--hax-ui-danger-hatch"],structure:"One confirm card: hax-confirm-dialog in a simple-modal opened with HaxUiDialogConfirm (SITE_ADMIN_CONFIRM_STYLES), or adminConfirm / adminPrompt from haxcms-admin-confirm.js, which draw the same card. No dark titlebar: the question is the bold heading, a short message under it, the actions at the bottom right. The safe choice is plain and focused first; the destructive one is a danger fill (with the danger hatch) whose label names the action and its scope (Delete page, Archive site), never a bare Confirm or OK. A question with two constructive answers (Download skeleton / Save to templates) still offers Cancel. Never the browser's confirm(), prompt() or alert(), and never a second hand-drawn confirm element.",targetElements:["hax-confirm-dialog","haxcms-admin-confirm","app-hax-confirmation-modal"]},{id:"contract-admin-shell-areas",title:"Admin shell: the eight areas",surface:"The site admin dialog (haxcms-site-admin) and system admin (haxcms-system-settings), and every section either shell shows.",tokens:["HaxUiAdminShell","HaxcmsAdminSectionMixin","--hax-ui-rail-width","--hax-ui-rail-width-collapsed","--hax-ui-sunken","--hax-ui-action-bar-height"],structure:"Every section uses the same eight areas, drawn by the shell from one registry: 1 title bar (breadcrumb, close), 2 section rail (sections and their parts, badges, collapse; nothing that changes data), 3 page header (title, one line of purpose, a Beta pill), 4 toolbar (search, filters, sort, view, density, count; nothing that changes data), 5 workspace with 5a selector column, 6 detail panel, 7 action bar (status left; every action that changes data right, then Discard and Save, primary last), 8 item menu (right click, the row's \u22EF, long press, Shift+F10 or the menu key, from admin-row-menu.js). A section supplies the toolbar, workspace and detail panel and never draws its own titlebar, rail or Save button. Record panels that take new records (Content, Files) add 9, the add area, at the top right of the page header. Unfinished parts say so where people look first: status: beta on the registry entry, soon: true on an action. A dialog outside the shells with sections or bulk actions (the character builder's groups, a site's options) borrows the same areas rather than inventing a layout.",targetElements:["haxcms-site-admin","haxcms-system-settings","haxcms-content-admin-dialog","haxcms-files-admin-dialog","haxcms-outline-editor-dialog","haxcms-views-admin-dialog","haxcms-site-reports"]},{id:"contract-gallery-areas",title:"Component gallery: the eight areas, borrowed",surface:"The component gallery (webcomponents.hax.cloud, built by scripts/build-component-gallery.js), the dashboard PRAW, hax.cloud stories, CI review links and the Goggles lenses send people to.",tokens:["HaxUiAdminTokens","HaxUiAdminControls","--hax-ui-titlebar","--hax-ui-sunken","--hax-ui-line"],structure:"Borrows the admin shell's eight areas rather than inventing a layout: 0 network bar (hax-network-bar, not the gallery's), 1 title bar (start: the menu button; end: Appearance, a button with the live palette and current pick whose panel hangs from the bar, Help translate (the HAXcms demo with the Goggles Translate lens on), and the lens switch; a demo with its own pickers keeps only its theme picker and takes the gallery pick through applyLook), 2 section rail as the components menu (search, filters including In this page, the list, license links at its foot; hides at any time, resizes by its edge, a drawer on phones), 3 page header (tag, one-line description, status pills, no buttons), 4 toolbar (view switch, demo and topic pickers, no copy/open/export), 5 workspace as the stage (demo, documentation, licenses; keeps its own styling, gallery CSS never reaches in), 6 detail panel as the inspector (Goggles lenses: X-ray, Makers, PRAW; full install and import lines; hides and resizes like the rail; a toolbar view on phones), 7 action bar (left: package, version, why it needs update; right: copy install, copy import, open in new tab, CodePen, fullscreen, report an issue; More on phones), 8 item menu on a list entry. Every area is addressable by link (element, view, demo, topic; menu, panel, lens, in, embed; goggles and lang for the HAXcms demo), a link value wins over the remembered state for that visit, landmarks follow the areas (header, nav, main, aside), and the gallery audit and contrast gates hold it to the bar of other HAX properties. Not an element: held by yarn test:gallery-audit, not by yarn lint:hax-ui-admin.",targetElements:[]},{id:"contract-site-menu",title:"Site menu internals",surface:"Sidebar / horizontal menu internals in theme navigation (scrollbar, item, active state).",tokens:["--ddd-theme-default-coalyGray","--ddd-theme-default-limestoneGray","--ddd-font-navigation","--ddd-font-size-3xs","data-primary"],structure:"Migrate hardcoded scrollbar colors (#252737, #999999) to DDD tokens (--ddd-theme-default-coalyGray / --ddd-theme-default-limestoneGray); heading and item typography via --ddd-font-navigation + --ddd-font-size-3xs; active-item color via data-primary. These elements are NOT DDD-extending today; the contract documents the target state, and conformance is a later migration.",targetElements:["site-menu","site-top-menu","map-menu"],example:'<site-menu style="--site-menu-background-color: var(--ddd-theme-default-coalyGray); --site-menu-color: var(--ddd-theme-default-limestoneMaxLight); --site-menu-font-size: var(--ddd-font-size-3xs)"></site-menu>'},{id:"contract-site-footer",title:"Site footer internals",surface:"Footer typography, spacing, and license alignment in theme footers.",tokens:["--ddd-font-size-4xs","--ddd-spacing-4","--ddd-font-weight-light"],structure:"Footer typography via --ddd-font-size-4xs, spacing via --ddd-spacing-4, license-element aligned with DDD font-weight. site-footer is plain LitElement today (not DDD); the contract documents the target state.",targetElements:["site-footer","license-element"],example:'<footer style="padding: var(--ddd-spacing-4); font-size: var(--ddd-font-size-4xs); font-weight: var(--ddd-font-weight-light)"><license-element></license-element></footer>'},{id:"contract-site-title",title:"Site title typography",surface:"The site title heading displayed in theme headers.",tokens:["--ddd-theme-h1-font-size","--ddd-font-weight-bold","data-primary"],structure:"Site title uses --ddd-theme-h1-font-size + --ddd-font-weight-bold per the existing contract-element-title, so site-title matches element titles across the ecosystem. site-title is plain LitElement today (not DDD); the contract documents the target state.",targetElements:["site-title"],example:'<h1 style="font-size: var(--ddd-theme-h1-font-size); font-weight: var(--ddd-font-weight-bold)" data-primary="2">Site Title</h1>'},{id:"contract-theme-header",title:"Theme header composition",surface:"The composed header row in a theme (site-title + site-breadcrumb + site-menu-button).",tokens:["--ddd-spacing-4","--ddd-font-weight-bold","data-primary"],structure:"Theme header composition: site-title + site-breadcrumb + site-menu-button row spacing via --ddd-spacing-4, alignment, and responsive stacking. Applies to ALL 13 DDD-based themes (learn-two-theme, chamfer-theme, journey-theme, twenty-six-theme, training-theme, haxma-theme, resume-theme, spacebook-theme, clean-portfolio-theme, glossy-portfolio-theme, polaris-theme, clean-one, clean-two). This contract ensures theme headers share the library vocabulary even though each theme renders its own header.",targetElements:["learn-two-theme","chamfer-theme","journey-theme","twenty-six-theme","training-theme","haxma-theme","resume-theme","spacebook-theme","clean-portfolio-theme","glossy-portfolio-theme","polaris-theme","clean-one","clean-two"],example:'<header style="display: flex; align-items: center; gap: var(--ddd-spacing-4); padding: var(--ddd-spacing-4)" data-primary="2"><site-title></site-title><site-breadcrumb></site-breadcrumb><site-menu-button type="prev"></site-menu-button><site-menu-button type="next"></site-menu-button></header>'},{id:"contract-range-pin-lift",title:"Scrubber pin lift",surface:"The seek bar of a media or timeline player: a long track you drag along to move through time.",tokens:["--ddd-range-lift-height","--ddd-range-lift-height-coarse","--ddd-range-lift-width","--ddd-range-lift-rest","--ddd-range-lift-duration"],structure:"Use simple-range-input with the lift attribute. While the pin is grabbed (pointer down, or keyboard focus) the track bends up into a bump under it, so the reader sees where they are and that they have hold of it; on touch the bump is taller so it shows above the fingertip. The space for the bump is always reserved, so nothing moves when it rises. The native range input stays on top for keyboard and assistive technology, and the focus ring stays. Color the played part with --simple-range-input-fill-color and the rest with --simple-range-input-track-color. Not for short sliders (volume, speed), settings, color strips, image compare handles or read-only progress, where a bump would suggest a scrubber that is not there. A bridge whose system has no lift sets --ddd-range-lift-height and --ddd-range-lift-height-coarse to 0px.",targetElements:["simple-range-input","a11y-media-player","video-player","audio-player","documentation-player"],example:'<simple-range-input lift label="Seek" min="0" max="180" value="59"></simple-range-input>'}],$=[...Ta,...Ca,..._a,...lt,...La];function Ea(){return lt}function $a(o){return $.filter(e=>e.level===o)}function Ma(o){return $.find(e=>e.id===o)}function Oa(){const o=new Set;return $.forEach(e=>{(e.components||[]).forEach(t=>o.add(t))}),Array.from(o)}function Ra(o){const e=o||ee,t=[],a=[],d=[],l=[];return $.forEach(r=>{const s=[];(r.components||[]).forEach(i=>{e[i]===!0?t.includes(i)||t.push(i):e[i]===!1?(a.includes(i)||a.push(i),s.includes(i)||s.push(i)):d.includes(i)||d.push(i)}),s.length>0&&l.push({id:r.id,title:r.title,excludedComponents:s})}),{verified:t,excluded:a,unverified:d,flaggedPatterns:l}}function Ia(o){return rt.filter(e=>(e.targetElements||[]).includes(o))}function Ha(o){return $.filter(e=>(e.components||[]).includes(o))}var Pa=Object.freeze({__proto__:null,DDDPATTERNS:$,HAX_CAPABILITY:ee,INTERNAL_CONTRACTS:rt,dddTemplates:Ea,getAllPatternComponents:Oa,getContractsForElement:Ia,getPatternById:Ma,getPatternsByLevel:$a,getPatternsUsingComponent:Ha,resolveHaxCapabilityReport:Ra});/**
+</grid-plate>`,hax:{publish:"stax-page",templateType:"page"}}],_a=[{id:"contract-element-title",title:"Element title / caption",surface:"A titled element's primary heading or caption line.",tokens:["--ddd-theme-h*-font-size","--ddd-font-weight-bold","--ddd-spacing-4","data-primary"],structure:"Use the DDD heading font-size scale (--ddd-theme-h*-font-size) + bold weight; margin top 0, bottom var(--ddd-spacing-2); optional data-primary for color. Apply consistently across video-player .video-caption, a11y-media-player media-title, stop-note #title, multiple-choice/QuestionElement question heading, media-image figure-label.",targetElements:["video-player","a11y-media-player","stop-note","multiple-choice","media-image"],example:'<h3 data-primary="2" style="font-size: var(--ddd-theme-h3-font-size); font-weight: var(--ddd-font-weight-bold); margin: 0 0 var(--ddd-spacing-2)">Element title</h3>'},{id:"contract-callout-status",title:"Callout / status box",surface:"A status callout (error / warning / success / info).",tokens:["r-md","p-4","b-xs","--ddd-icon-xs","data-accent"],structure:"border-radius var(--ddd-radius-md), padding var(--ddd-spacing-4), border var(--ddd-border-xs), icon sized via --ddd-icon-xs, accent background via data-accent. Apply to stop-note status variants and self-check feedback.",targetElements:["stop-note","self-check"],example:'<stop-note title="Read the textbook" status="info" data-accent="9" data-border-radius="md"><span slot="message">Chapters 4-6 cover this concept in depth.</span></stop-note>'},{id:"contract-collapsible-heading",title:"Collapsible heading",surface:"The heading of a collapsible / accordion item or fieldset legend.",tokens:["heading-button","--ddd-font-weight-bold","--ddd-spacing-4"],structure:"heading-button attribute set (per rule) so the whole heading is clickable; heading typography uses --ddd-font-weight-bold; horizontal padding var(--ddd-spacing-4). Apply to a11y-collapse, a11y-details, and admin-panel collapsed fieldset legends (simple-fields, grade-book, cms-hax views).",targetElements:["a11y-collapse","a11y-details","simple-fields","grade-book","cms-hax"],example:'<a11y-collapse heading-button heading="Click the whole heading to expand"><div>Content revealed by clicking anywhere on the heading row.</div></a11y-collapse>'},{id:"contract-click-to-reveal-trigger",title:"Click-to-reveal trigger",surface:"The button that reveals content (check answer, reveal, toggle).",tokens:["simple-cta","simple-icon-button-lite","--ddd-icon-xs","--ddd-spacing-2"],structure:"Use simple-cta or simple-icon-button-lite (preferred per rules) for the trigger; icon sized via --ddd-icon-xs; spacing var(--ddd-spacing-2) between trigger and revealed content. Apply to multiple-choice check-answer, self-check reveal, a11y-collapse toggle.",targetElements:["multiple-choice","self-check","a11y-collapse"],example:'<simple-cta link="#" data-primary="8">Check answer</simple-cta>'},{id:"contract-iframe-embed-wrapper",title:"Iframe / embed wrapper",surface:"A wrapper around an embedded iframe (wikipedia, runkit, spotify, etc.).",tokens:["p-4","b-xs","r-md"],structure:"wrapper padding var(--ddd-spacing-4), border var(--ddd-border-xs), radius var(--ddd-radius-md), with a caption slot below. Apply to wikipedia-query, video-player iframe path, runkit-embed, spotify-embed, twitter-embed, linkedin-embed.",targetElements:["wikipedia-query","video-player","runkit-embed","spotify-embed","twitter-embed","linkedin-embed"],example:'<div class="b-xs p-4 r-md" style="background-color: light-dark(var(--ddd-theme-default-limestoneMaxLight), var(--ddd-theme-default-coalyGray))"><wikipedia-query search="Open Educational Resources"></wikipedia-query><p style="font-size: var(--ddd-font-size-5xs); margin: var(--ddd-spacing-2) 0 0">Caption: embedded Wikipedia summary.</p></div>'},{id:"contract-admin-fieldset",title:"Admin panel fieldset",surface:"A collapsed group / fieldset in an admin panel (a HAX UI admin surface).",tokens:["heading-button","--hax-ui-admin-font-size","--hax-ui-row-height","--hax-ui-gap-md","--hax-ui-gap-lg","--hax-ui-line"],structure:"Admin fieldsets follow HAX UI, which is deliberately smaller and denser than authored content: the collapsed-group heading is a heading-button row at --hax-ui-row-height (32px), bold, --hax-ui-admin-font-size (14px), padding 0 var(--hax-ui-gap-lg); fields inside use the HAX UI field row (label and help left, 40px control right) with --hax-ui-gap-md between them and --hax-ui-line dividers. Admin UI no longer mirrors the DDD content scale; a fieldset that is part of authored content a visitor sees (a form block) keeps a11y-collapse's DDD content spacing instead.",targetElements:["simple-fields","grade-book","cms-hax"],example:'<a11y-collapse heading-button heading="Site settings" expanded style="font-family: var(--ddd-font-navigation); font-size: 14px"><div style="font-size: 14px; padding: var(--ddd-spacing-2) var(--ddd-spacing-3)"><p style="margin: 0 0 var(--ddd-spacing-2)">Field one</p><p style="margin: 0">Field two</p></div></a11y-collapse>'},{id:"contract-admin-surface-tokens",title:"Admin surface tokens (HAX UI)",surface:"Any element a signed-in editor uses to manage settings or data: site admin sections, outline-designer, revisions, reports and system admin. Not authored content, themes or anything a site visitor sees.",tokens:["HaxUiAdminStyles","HaxUiAdminTokens","HaxUiAdminPrimitives","HaxUiAdminControls","HaxUiAdminIcons","--hax-ui-surface","--hax-ui-text","--hax-ui-text-muted","--hax-ui-line","--hax-ui-row-height","--hax-ui-focus"],structure:"Spread HaxUiAdminStyles (tokens, scheme, primitives, controls, simple-fields field) from @haxtheweb/d-d-d/lib/HaxUiAdminStyles.js and style admin chrome with --hax-ui-* only: 14px text (--hax-ui-admin-font-size), 32px rows and buttons (--hax-ui-row-height), 40px field inputs (--hax-ui-field-height), one accent. Use the shared control classes (.hax-ui-btn, .hax-ui-icon-btn, .hax-ui-seg, .hax-ui-chip, .hax-ui-switch, .hax-ui-input / -select / -textarea, .hax-ui-field-row, .hax-ui-message, .hax-ui-callout, .hax-ui-empty, .hax-ui-simple-field) instead of restyling them. Icons come from HaxUiAdminIcons (hax:admin-* only). No raw hex, no --ddd-font-size-* content sizes, no SimpleColors. A missing value is added to HaxUiAdminTokens, mapped to a DDD primitive, before an element uses it. Titlebar, sunken, primary, warning, info, field and bar sizes are --hax-ui-* tokens too (--hax-ui-titlebar, --hax-ui-sunken, --hax-ui-primary, --hax-ui-field-height ...); never copy their values. outline-designer is the reference implementation.",targetElements:["outline-designer","haxcms-site-settings-dashboard","haxcms-outline-editor-dialog","haxcms-content-admin-dialog","haxcms-files-admin-dialog","haxcms-views-admin-dialog","haxcms-site-details-dialog","haxcms-seo-admin-dialog","haxcms-appearance-admin-dialog","haxcms-allowed-blocks-ui","haxcms-editor-settings-dialog-ui","haxcms-site-platform-ui","haxcms-about-dialog-ui","haxcms-site-import-export-dashboard","haxcms-page-revisions-dialog","haxcms-site-reports","haxcms-system-settings","haxcms-theme-preview-panel","rpg-character-builder","app-hax-site-creation-modal","app-hax-user-access-modal","app-hax-confirmation-modal"],example:'<div style="font-family: var(--ddd-font-navigation); font-size: 14px; color: light-dark(var(--ddd-theme-default-coalyGray), var(--ddd-theme-default-white)); border: 1px solid light-dark(var(--ddd-theme-default-limestoneLight), rgba(255, 255, 255, 0.18)); border-radius: var(--ddd-radius-sm)"><div style="height: 32px; display: flex; align-items: center; padding: 0 var(--ddd-spacing-3); font-size: 12px; color: light-dark(var(--ddd-theme-default-slateGray), var(--ddd-theme-default-white65))">Title</div><div style="height: 36px; display: flex; align-items: center; padding: 0 var(--ddd-spacing-3); border-top: 1px solid light-dark(var(--ddd-theme-default-limestoneLight), rgba(255, 255, 255, 0.18))">Cell membranes</div><div style="height: 36px; display: flex; align-items: center; padding: 0 var(--ddd-spacing-3); border-top: 1px solid light-dark(var(--ddd-theme-default-limestoneLight), rgba(255, 255, 255, 0.18)); background: rgba(0, 95, 169, 0.18)">Osmosis lab (selected)</div></div>'},{id:"contract-admin-action-bar",title:"Admin action bar and staged save",surface:"The foot of an admin section that saves settings or acts on a selection.",tokens:["--hax-ui-line","--hax-ui-text-muted","--hax-ui-accent-strong","--hax-ui-danger","--hax-ui-focus"],structure:"The admin shell owns one 56px action bar; a section never renders its own Save button. Modes: form (status line, Discard ghost, Save primary), selection (N selected, Clear, the section's bulk actions in slot=actions) or none. Form sections stage edits: Save stays quiet until something changes, then takes the primary fill; changed fields carry a dot and the status counts and names them. Leaving with unsaved changes (rail, breadcrumb, close, Esc, browser back) asks first: Stay, Discard and leave, Save and leave. One primary per bar; a destructive step that opens a confirm is a danger outline ending in an ellipsis, and only the final commit is a danger fill that names its scope. The status is a live region; failures use role=alert and keep the edits.",targetElements:["haxcms-outline-editor-dialog","haxcms-content-admin-dialog","haxcms-files-admin-dialog","haxcms-site-details-dialog","haxcms-seo-admin-dialog","haxcms-appearance-admin-dialog","haxcms-allowed-blocks-ui","haxcms-editor-settings-dialog-ui","haxcms-site-platform-ui"],example:'<div role="status" style="display: flex; align-items: center; gap: var(--ddd-spacing-3); height: 56px; padding: 0 var(--ddd-spacing-4); font-family: var(--ddd-font-navigation); font-size: 13px; border-top: 1px solid light-dark(var(--ddd-theme-default-limestoneLight), rgba(255, 255, 255, 0.18))"><span style="width: 8px; height: 8px; border-radius: 50%; background: light-dark(var(--ddd-theme-default-link), var(--ddd-theme-default-skyBlue))"></span><strong>2 unsaved changes</strong><span style="flex: 1"></span><button type="button" style="height: 32px; padding: 0 var(--ddd-spacing-3); border: 0; background: transparent; color: inherit; font: inherit">Discard</button><button type="button" style="height: 32px; padding: 0 var(--ddd-spacing-3); border: 0; border-radius: var(--ddd-radius-xs); background: light-dark(var(--ddd-theme-default-nittanyNavy), var(--ddd-theme-default-linkLight)); color: light-dark(var(--ddd-theme-default-white), var(--ddd-theme-default-potentialMidnight)); font: inherit; font-weight: var(--ddd-font-weight-bold)">Save</button></div>'},{id:"contract-admin-row-states",title:"Admin row states",surface:"Rows in admin lists, tables and trees.",tokens:["--hax-ui-hover","--hax-ui-selected","--hax-ui-accent-strong","--hax-ui-accent-soft","--hax-ui-focus","--hax-ui-danger-soft"],structure:"Use outline-designer's states and no others: hover --hax-ui-hover; selected --hax-ui-selected with a checked checkbox; current or inspected an inset 3px --hax-ui-accent-strong left edge; keyboard focus an inset --hax-ui-focus outline; changed but unsaved --hax-ui-accent-soft plus a dot; drop target --hax-ui-accent-soft with a dashed --hax-ui-drop outline; marked for deletion --hax-ui-danger-soft stripes with a struck-through label. Rows are 32px in trees and 36 to 40px in tables under a 32px header row in 12px muted text.",targetElements:["outline-designer","haxcms-content-admin-dialog","haxcms-files-admin-dialog","haxcms-views-admin-dialog","haxcms-page-revisions-dialog"]},{id:"contract-admin-dialog-frame",title:"Admin dialog frame",surface:"Every modal or side panel a signed-in editor opens to change settings or data, in HAXcms and app-hax: site admin, system settings, Merlin, site creation, user access, the character builder, page history, the theme preview panel, the login prompt and the editor's own dialogs. Not theme modals a visitor sees (site-modal, img-view-modal).",tokens:["HaxUiDialogFrame","HaxUiDialogTitlebar","HaxUiDialogTitlebarStyles","SITE_ADMIN_MODAL_SIZE","--hax-ui-titlebar","--hax-ui-titlebar-height","--hax-ui-on-titlebar","--hax-ui-surface","--hax-ui-radius-lg"],structure:"One frame for every admin dialog, from HaxUiDialogFrame.js and nowhere else: a 48px --hax-ui-titlebar band holding the title (16px bold; a breadcrumb such as Site Settings / Content when the dialog has sections) and, at its right end, one 32px close button with a 20px HaxUiAdminIcons.close icon. Every dialog keeps that close button (a simple-modal opened with modal: true passes showClose: true), so each one is left the same way: close, Esc or the action bar's Cancel / Discard. Open a simple-modal with styles spread from HaxUiDialogFrame (or the SITE_ADMIN_* maps built on it); a web-dialog or hand-drawn dialog uses HaxUiDialogTitlebarStyles' .hax-ui-dialog-titlebar, .hax-ui-dialog-title and .hax-ui-dialog-close. A dialog that changes data docks below the app or editor top bar like site admin and system settings, never over it, and sizes from SITE_ADMIN_MODAL_SIZE (a smaller dialog keeps the same margins and corners and changes only its width and height). A side panel that previews or changes settings (theme preview) wears the same titlebar and close, and puts its actions in an action bar, not a full-width button at the top. Body text inside is HAX UI (--hax-ui-admin-font-size), never DDD's content scale.",targetElements:["haxcms-site-admin","haxcms-system-settings","rpg-character-builder","app-hax-site-creation-modal","app-hax-user-access-modal","haxcms-theme-preview-panel","haxcms-page-revisions-dialog","super-daemon"]},{id:"contract-admin-confirm",title:"Admin confirm and prompt",surface:"Every question an admin surface asks before it acts: discard changes, delete, archive, copy, leave with unsaved changes, and every prompt for a value.",tokens:["hax-confirm-dialog","HaxUiDialogConfirm","SITE_ADMIN_CONFIRM_STYLES","adminConfirm","adminPrompt","--hax-ui-danger","--hax-ui-danger-hatch"],structure:"One confirm card: hax-confirm-dialog in a simple-modal opened with HaxUiDialogConfirm (SITE_ADMIN_CONFIRM_STYLES), or adminConfirm / adminPrompt from haxcms-admin-confirm.js, which draw the same card. No dark titlebar: the question is the bold heading, a short message under it, the actions at the bottom right. The safe choice is plain and focused first; the destructive one is a danger fill (with the danger hatch) whose label names the action and its scope (Delete page, Archive site), never a bare Confirm or OK. A question with two constructive answers (Download skeleton / Save to templates) still offers Cancel. Never the browser's confirm(), prompt() or alert(), and never a second hand-drawn confirm element.",targetElements:["hax-confirm-dialog","haxcms-admin-confirm","app-hax-confirmation-modal"]},{id:"contract-admin-shell-areas",title:"Admin shell: the eight areas",surface:"The site admin dialog (haxcms-site-admin) and system admin (haxcms-system-settings), and every section either shell shows.",tokens:["HaxUiAdminShell","HaxcmsAdminSectionMixin","--hax-ui-rail-width","--hax-ui-rail-width-collapsed","--hax-ui-sunken","--hax-ui-action-bar-height"],structure:"Every section uses the same eight areas, drawn by the shell from one registry: 1 title bar (breadcrumb, close), 2 section rail (sections and their parts, badges, collapse; nothing that changes data), 3 page header (title, one line of purpose, a Beta pill), 4 toolbar (search, filters, sort, view, density, count; nothing that changes data), 5 workspace with 5a selector column, 6 detail panel, 7 action bar (status left; every action that changes data right, then Discard and Save, primary last), 8 item menu (right click, the row's \u22EF, long press, Shift+F10 or the menu key, from admin-row-menu.js). A section supplies the toolbar, workspace and detail panel and never draws its own titlebar, rail or Save button. Record panels that take new records (Content, Files) add 9, the add area, at the top right of the page header. Unfinished parts say so where people look first: status: beta on the registry entry, soon: true on an action. A dialog outside the shells with sections or bulk actions (the character builder's groups, a site's options) borrows the same areas rather than inventing a layout.",targetElements:["haxcms-site-admin","haxcms-system-settings","haxcms-content-admin-dialog","haxcms-files-admin-dialog","haxcms-outline-editor-dialog","haxcms-views-admin-dialog","haxcms-site-reports"]},{id:"contract-gallery-areas",title:"Component gallery: the eight areas, borrowed",surface:"The component gallery (webcomponents.hax.cloud, built by scripts/build-component-gallery.js), the dashboard PRAW, hax.cloud stories, CI review links and the Goggles lenses send people to.",tokens:["HaxUiAdminTokens","HaxUiAdminControls","--hax-ui-titlebar","--hax-ui-sunken","--hax-ui-line"],structure:"Borrows the admin shell's eight areas rather than inventing a layout: 0 network bar (hax-network-bar, not the gallery's), 1 title bar (start: the menu button; end: Appearance, a button with the live palette and current pick whose panel hangs from the bar, Help translate (the HAXcms demo with the Goggles Translate lens on), and the lens switch; a demo with its own pickers keeps only its theme picker and takes the gallery pick through applyLook), 2 section rail as the components menu (search, filters including In this page, the list, license links at its foot; hides at any time, resizes by its edge, a drawer on phones), 3 page header (tag, one-line description, status pills, no buttons), 4 toolbar (view switch, demo and topic pickers, no copy/open/export), 5 workspace as the stage (demo, documentation, licenses; keeps its own styling, gallery CSS never reaches in), 6 detail panel as the inspector (Goggles lenses: X-ray, Makers, PRAW; full install and import lines; hides and resizes like the rail; a toolbar view on phones), 7 action bar (left: package, version, why it needs update; right: copy install, copy import, open in new tab, CodePen, fullscreen, report an issue; More on phones), 8 item menu on a list entry. Every area is addressable by link (element, view, demo, topic; menu, panel, lens, in, embed; goggles and lang for the HAXcms demo), a link value wins over the remembered state for that visit, landmarks follow the areas (header, nav, main, aside), and the gallery audit and contrast gates hold it to the bar of other HAX properties. Not an element: held by yarn test:gallery-audit, not by yarn lint:hax-ui-admin.",targetElements:[]},{id:"contract-site-menu",title:"Site menu internals",surface:"Sidebar / horizontal menu internals in theme navigation (scrollbar, item, active state).",tokens:["--ddd-theme-default-coalyGray","--ddd-theme-default-limestoneGray","--ddd-font-navigation","--ddd-font-size-3xs","data-primary"],structure:"Migrate hardcoded scrollbar colors (#252737, #999999) to DDD tokens (--ddd-theme-default-coalyGray / --ddd-theme-default-limestoneGray); heading and item typography via --ddd-font-navigation + --ddd-font-size-3xs; active-item color via data-primary. These elements are NOT DDD-extending today; the contract documents the target state, and conformance is a later migration.",targetElements:["site-menu","site-top-menu","map-menu"],example:'<site-menu style="--site-menu-background-color: var(--ddd-theme-default-coalyGray); --site-menu-color: var(--ddd-theme-default-limestoneMaxLight); --site-menu-font-size: var(--ddd-font-size-3xs)"></site-menu>'},{id:"contract-site-footer",title:"Site footer internals",surface:"Footer typography, spacing, and license alignment in theme footers.",tokens:["--ddd-font-size-4xs","--ddd-spacing-4","--ddd-font-weight-light"],structure:"Footer typography via --ddd-font-size-4xs, spacing via --ddd-spacing-4, license-element aligned with DDD font-weight. site-footer is plain LitElement today (not DDD); the contract documents the target state.",targetElements:["site-footer","license-element"],example:'<footer style="padding: var(--ddd-spacing-4); font-size: var(--ddd-font-size-4xs); font-weight: var(--ddd-font-weight-light)"><license-element></license-element></footer>'},{id:"contract-site-title",title:"Site title typography",surface:"The site title heading displayed in theme headers.",tokens:["--ddd-theme-h1-font-size","--ddd-font-weight-bold","data-primary"],structure:"Site title uses --ddd-theme-h1-font-size + --ddd-font-weight-bold per the existing contract-element-title, so site-title matches element titles across the ecosystem. site-title is plain LitElement today (not DDD); the contract documents the target state.",targetElements:["site-title"],example:'<h1 style="font-size: var(--ddd-theme-h1-font-size); font-weight: var(--ddd-font-weight-bold)" data-primary="2">Site Title</h1>'},{id:"contract-theme-header",title:"Theme header composition",surface:"The composed header row in a theme (site-title + site-breadcrumb + site-menu-button).",tokens:["--ddd-spacing-4","--ddd-font-weight-bold","data-primary"],structure:"Theme header composition: site-title + site-breadcrumb + site-menu-button row spacing via --ddd-spacing-4, alignment, and responsive stacking. Applies to ALL 13 DDD-based themes (learn-two-theme, chamfer-theme, journey-theme, twenty-six-theme, training-theme, haxma-theme, resume-theme, spacebook-theme, clean-portfolio-theme, glossy-portfolio-theme, polaris-theme, clean-one, clean-two). This contract ensures theme headers share the library vocabulary even though each theme renders its own header.",targetElements:["learn-two-theme","chamfer-theme","journey-theme","twenty-six-theme","training-theme","haxma-theme","resume-theme","spacebook-theme","clean-portfolio-theme","glossy-portfolio-theme","polaris-theme","clean-one","clean-two"],example:'<header style="display: flex; align-items: center; gap: var(--ddd-spacing-4); padding: var(--ddd-spacing-4)" data-primary="2"><site-title></site-title><site-breadcrumb></site-breadcrumb><site-menu-button type="prev"></site-menu-button><site-menu-button type="next"></site-menu-button></header>'},{id:"contract-range-pin-lift",title:"Scrubber pin lift",surface:"The seek bar of a media or timeline player: a long track you drag along to move through time.",tokens:["--ddd-range-lift-height","--ddd-range-lift-height-coarse","--ddd-range-lift-width","--ddd-range-lift-rest","--ddd-range-lift-duration"],structure:"Use simple-range-input with the lift attribute. While the pin is grabbed (pointer down, or keyboard focus) the track bends up into a bump under it, so the reader sees where they are and that they have hold of it; on touch the bump is taller so it shows above the fingertip. The space for the bump is always reserved, so nothing moves when it rises. The native range input stays on top for keyboard and assistive technology, and the focus ring stays. Color the played part with --simple-range-input-fill-color and the rest with --simple-range-input-track-color. Not for short sliders (volume, speed), settings, color strips, image compare handles or read-only progress, where a bump would suggest a scrubber that is not there. A bridge whose system has no lift sets --ddd-range-lift-height and --ddd-range-lift-height-coarse to 0px.",targetElements:["simple-range-input","a11y-media-player","video-player","audio-player","documentation-player"],example:'<simple-range-input lift label="Seek" min="0" max="180" value="59"></simple-range-input>'}],Q=[...ti,...ai,...di,...ka,...ri];function li(){return ka}function si(o){return Q.filter(e=>e.level===o)}function ni(o){return Q.find(e=>e.id===o)}function ci(){const o=new Set;return Q.forEach(e=>{(e.components||[]).forEach(t=>o.add(t))}),Array.from(o)}function pi(o){const e=o||Ne,t=[],a=[],d=[],i=[];return Q.forEach(r=>{const s=[];(r.components||[]).forEach(l=>{e[l]===!0?t.includes(l)||t.push(l):e[l]===!1?(a.includes(l)||a.push(l),s.includes(l)||s.push(l)):d.includes(l)||d.push(l)}),s.length>0&&i.push({id:r.id,title:r.title,excludedComponents:s})}),{verified:t,excluded:a,unverified:d,flaggedPatterns:i}}function hi(o){return _a.filter(e=>(e.targetElements||[]).includes(o))}function mi(o){return Q.filter(e=>(e.components||[]).includes(o))}var fi=Object.freeze({__proto__:null,DDDPATTERNS:Q,HAX_CAPABILITY:Ne,INTERNAL_CONTRACTS:_a,dddTemplates:li,getAllPatternComponents:ci,getContractsForElement:hi,getPatternById:ni,getPatternsByLevel:si,getPatternsUsingComponent:mi,resolveHaxCapabilityReport:pi});/**
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  *
@@ -7625,4 +10153,4 @@ ${ia(o)}
  *    templates platformAllows("pageTemplates").
  *  - Nothing loads outside the HAX editor: the template lists are dynamic
  *    imports pulled in only once a HAX store exists.
- */const it="design-system:",Ga=new Set(["a","b","blockquote","br","code","div","em","figcaption","figure","h1","h2","h3","h4","h5","h6","hr","i","li","mark","ol","p","span","strong","sub","sup","table","tbody","td","th","thead","tr","u","ul"]);function ve(o,e){return`${it}${o}:${e}`}function st(o){const e=[],t=/<([a-zA-Z][a-zA-Z0-9-]*)/g;let a=t.exec(o||"");for(;a;){const d=a[1].toLowerCase();e.includes(d)||e.push(d),a=t.exec(o||"")}return e}function nt(o){const e=o.components||[];return st(o.html).filter(t=>!Ga.has(t)&&!e.includes(t))}function ct(o,e){return ee[o]===!0?!0:ee[o]===!1?!1:!!(e&&e.elementList&&e.elementList[o])}function mt(o,e){const t=nt(o);if(t.length>0)return{reason:"recipe uses tags it does not list as components",components:t};const a=(o.components||[]).filter(d=>!ct(d,e));return a.length>0?{reason:"non-HAX-capable component referenced",components:a}:null}const te={};async function pt(o){if(!o||!o.templates)return[];if(te[o.name])return te[o.name];const e=o.templates;let t=[];try{if(Array.isArray(e))t=e;else if(typeof e.importer=="function"){const a=await e.importer(),d=e.exportName?a[e.exportName]:a.default;t=typeof d=="function"?await d():d}}catch(a){console.warn(a),t=[]}return te[o.name]=Array.isArray(t)?t:[],te[o.name]}function Na(o,e){const t=e.title||e.name;return{title:o.title,image:"",author:t,description:o.description,status:"available",rating:"0",tags:["design-system",e.name,o.hax.templateType],templateType:o.hax.templateType,source:t,designSystem:e.name,haxsgId:ve(e.name,o.id)}}function ht(o,e){const t=[];if(!o||!Array.isArray(o.staxList))return t;const a=o.staxList.filter(d=>{const l=d&&d.details;return!l||!l.designSystem||e.includes(l.designSystem)?!0:(t.push(l.haxsgId),!1)});return t.length>0&&(a.forEach((d,l)=>{d.index=l}),o.staxList=a,typeof o.write=="function"&&o.write("staxList",o.staxList,o)),t}async function qa(o,e,t){if(!globalThis.document||typeof o.htmlToHaxElements!="function")return!1;let a=[];try{a=await o.htmlToHaxElements(e.html)}catch{return!1}if(!a||a.length===0)return!1;const d=globalThis.document.createElement("hax-stax");return d.data={details:Na(e,t),stax:a},o.appendChild(d),!0}async function ft(o,e){const t={registered:[],removed:[],skipped:[],gaps:[]};if(!o||!e)return t;const a=e.active&&typeof e.systemChain=="function"?e.systemChain(e.active):[],d=a.map(s=>s.name);t.removed=ht(o,d);const l={area:o.platformAllows?o.platformAllows("blockTemplates"):!0,page:o.platformAllows?o.platformAllows("pageTemplates"):!0},r=new Set((o.staxList||[]).map(s=>s&&s.details&&s.details.haxsgId).filter(Boolean));for(const s of a){const i=await pt(s);for(const n of i){const p=ve(s.name,n.id),c=n.hax&&n.hax.publish;if(c!=="stax-page"&&c!=="stax-area"||r.has(p))continue;const f=mt(n,o);if(f){t.gaps.push({id:p,title:n.title,...f});continue}const g=c==="stax-page"?"page":"area";if(!l[g]){t.skipped.push({id:p,reason:`${g==="page"?"pageTemplates":"blockTemplates"} not allowed on this platform`});continue}await qa(o,n,s)&&(r.add(p),t.registered.push(p))}}return t}function Fa(){if(globalThis.__designSystemTemplatesActive)return;globalThis.__designSystemTemplatesActive=!0;let o=Promise.resolve();const e=()=>(o=o.then(()=>{const t=globalThis.HaxStore&&globalThis.HaxStore.instance,a=globalThis.DesignSystemManager&&globalThis.DesignSystemManager.instance;return!t||!a?null:ft(t,a).catch(d=>{console.warn(d)})}),o);e(),globalThis.addEventListener&&(globalThis.addEventListener("hax-store-ready",e),globalThis.addEventListener("design-system-active-changed",e))}var Ba=Object.freeze({__proto__:null,DESIGN_SYSTEM_STAX_PREFIX:it,activateDesignSystemTemplates:Fa,designSystemStaxId:ve,isHaxCapable:ct,loadSystemTemplates:pt,recipeTags:st,removeIncompatibleTemplates:ht,syncDesignSystemTemplates:ft,templateGap:mt,unlistedRecipeTags:nt});
+ */const $a="design-system:",ui=new Set(["a","b","blockquote","br","code","div","em","figcaption","figure","h1","h2","h3","h4","h5","h6","hr","i","li","mark","ol","p","span","strong","sub","sup","table","tbody","td","th","thead","tr","u","ul"]);function ht(o,e){return`${$a}${o}:${e}`}function Sa(o){const e=[],t=/<([a-zA-Z][a-zA-Z0-9-]*)/g;let a=t.exec(o||"");for(;a;){const d=a[1].toLowerCase();e.includes(d)||e.push(d),a=t.exec(o||"")}return e}function Aa(o){const e=o.components||[];return Sa(o.html).filter(t=>!ui.has(t)&&!e.includes(t))}function Ta(o,e){return Ne[o]===!0?!0:Ne[o]===!1?!1:!!(e&&e.elementList&&e.elementList[o])}function Ca(o,e){const t=Aa(o);if(t.length>0)return{reason:"recipe uses tags it does not list as components",components:t};const a=(o.components||[]).filter(d=>!Ta(d,e));return a.length>0?{reason:"non-HAX-capable component referenced",components:a}:null}const Be={};async function La(o){if(!o||!o.templates)return[];if(Be[o.name])return Be[o.name];const e=o.templates;let t=[];try{if(Array.isArray(e))t=e;else if(typeof e.importer=="function"){const a=await e.importer(),d=e.exportName?a[e.exportName]:a.default;t=typeof d=="function"?await d():d}}catch(a){console.warn(a),t=[]}return Be[o.name]=Array.isArray(t)?t:[],Be[o.name]}function gi(o,e){const t=e.title||e.name;return{title:o.title,image:"",author:t,description:o.description,status:"available",rating:"0",tags:["design-system",e.name,o.hax.templateType],templateType:o.hax.templateType,source:t,designSystem:e.name,haxsgId:ht(e.name,o.id)}}function za(o,e){const t=[];if(!o||!Array.isArray(o.staxList))return t;const a=o.staxList.filter(d=>{const i=d&&d.details;return!i||!i.designSystem||e.includes(i.designSystem)?!0:(t.push(i.haxsgId),!1)});return t.length>0&&(a.forEach((d,i)=>{d.index=i}),o.staxList=a,typeof o.write=="function"&&o.write("staxList",o.staxList,o)),t}async function bi(o,e,t){if(!globalThis.document||typeof o.htmlToHaxElements!="function")return!1;let a=[];try{a=await o.htmlToHaxElements(e.html)}catch{return!1}if(!a||a.length===0)return!1;const d=globalThis.document.createElement("hax-stax");return d.data={details:gi(e,t),stax:a},o.appendChild(d),!0}async function Ma(o,e){const t={registered:[],removed:[],skipped:[],gaps:[]};if(!o||!e)return t;const a=e.active&&typeof e.systemChain=="function"?e.systemChain(e.active):[],d=a.map(s=>s.name);t.removed=za(o,d);const i={area:o.platformAllows?o.platformAllows("blockTemplates"):!0,page:o.platformAllows?o.platformAllows("pageTemplates"):!0},r=new Set((o.staxList||[]).map(s=>s&&s.details&&s.details.haxsgId).filter(Boolean));for(const s of a){const l=await La(s);for(const p of l){const n=ht(s.name,p.id),c=p.hax&&p.hax.publish;if(c!=="stax-page"&&c!=="stax-area"||r.has(n))continue;const f=Ca(p,o);if(f){t.gaps.push({id:n,title:p.title,...f});continue}const h=c==="stax-page"?"page":"area";if(!i[h]){t.skipped.push({id:n,reason:`${h==="page"?"pageTemplates":"blockTemplates"} not allowed on this platform`});continue}await bi(o,p,s)&&(r.add(n),t.registered.push(n))}}return t}function yi(){if(globalThis.__designSystemTemplatesActive)return;globalThis.__designSystemTemplatesActive=!0;let o=Promise.resolve();const e=()=>(o=o.then(()=>{const t=globalThis.HaxStore&&globalThis.HaxStore.instance,a=globalThis.DesignSystemManager&&globalThis.DesignSystemManager.instance;return!t||!a?null:Ma(t,a).catch(d=>{console.warn(d)})}),o);e(),globalThis.addEventListener&&(globalThis.addEventListener("hax-store-ready",e),globalThis.addEventListener("design-system-active-changed",e))}var vi=Object.freeze({__proto__:null,DESIGN_SYSTEM_STAX_PREFIX:$a,activateDesignSystemTemplates:yi,designSystemStaxId:ht,isHaxCapable:Ta,loadSystemTemplates:La,recipeTags:Sa,removeIncompatibleTemplates:za,syncDesignSystemTemplates:Ma,templateGap:Ca,unlistedRecipeTags:Aa});

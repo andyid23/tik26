@@ -1,0 +1,76 @@
+{
+ "order": [
+  "main"
+ ],
+ "webs": {
+  "main": {
+   "mmd": "flowchart TB\n  subgraph kelas [\"Kelas Tess\"]\n    main((\"Kelas Tess\"))\n  end\n  subgraph siswa [\"Siswa\"]\n    s0((\"AY-01\"))\n    s1((\"AY-02\"))\n    s2((\"AY-03\"))\n  end\n  subgraph tugas [\"Tugas\"]\n    t0[\"tes nilai via api\"]\n    t1[\"jkjkjk\"]\n    t2[\"no absesn, nama, kelas\"]\n    t3[\"tesss\"]\n  end\n  %%@ group kelas tier=0\n  %%@ group siswa tier=1\n  %%@ group tugas tier=2\n  %%@ node main icon=hax:site-map color=beaverBlue motion=pulse\n  %@ node s0 icon=icons:face color=skyBlue motion=pop\n  %@ node s1 icon=icons:face color=skyBlue motion=pop\n  %@ node s2 icon=icons:face color=skyBlue motion=pop\n  %@ node t0 icon=icons:assignment color=wonderPurple motion=lift\n  %@ node t1 icon=icons:assignment color=wonderPurple motion=lift\n  %@ node t2 icon=icons:assignment color=wonderPurple motion=lift\n  %@ node t3 icon=icons:assignment color=wonderPurple motion=lift\n  main ==>|memiliki| s0\n  main ==>|memiliki| s1\n  main ==>|memiliki| s2\n  main -->|menugaskan| t0\n  main -->|menugaskan| t1\n  main -->|menugaskan| t2\n  main -->|menugaskan| t3\n  s0 -->|belum: 75| t0\n  s0 -->|dinilai: 20| t1\n  s0 -->|belum| t2\n  s0 -->|belum| t3\n  s1 -->|belum| t0\n  s1 -->|belum| t1\n  s1 -->|dinilai| t2\n  s1 -->|belum| t3\n  s2 -->|dinilai: 10| t0\n  s2 -->|dinilai: 90| t1\n  s2 -->|menunggu review| t2\n  s2 -->|menunggu review| t3",
+   "json": {
+    "meta": {
+     "name": "Kelas Tess",
+     "updated": "2026-12-11",
+     "about": "Graf ekosistem kelas dari files/payload.json (anonim AY-01). Struktur di mmd; deskripsi di nodes."
+    },
+    "nodes": {
+     "main": {
+      "desc": "Kelas Tess: 3 siswa, 4 tugas (payload anonim)",
+      "source": {
+       "label": "files/payload.json",
+       "url": "files/payload.json"
+      },
+      "always": true
+     },
+     "s0": {
+      "desc": "Selesai 25.0% dari 4 target | rata-rata 47.5",
+      "source": {
+       "label": "files/payload.json",
+       "url": "files/payload.json"
+      }
+     },
+     "s1": {
+      "desc": "Selesai 25.0% dari 4 target",
+      "source": {
+       "label": "files/payload.json",
+       "url": "files/payload.json"
+      }
+     },
+     "s2": {
+      "desc": "Selesai 50.0% dari 4 target | rata-rata 50.0",
+      "source": {
+       "label": "files/payload.json",
+       "url": "files/payload.json"
+      }
+     },
+     "t0": {
+      "desc": "Tanpa tenggat",
+      "source": {
+       "label": "files/payload.json",
+       "url": "files/payload.json"
+      }
+     },
+     "t1": {
+      "desc": "Tanpa tenggat",
+      "source": {
+       "label": "files/payload.json",
+       "url": "files/payload.json"
+      }
+     },
+     "t2": {
+      "desc": "Tanpa tenggat",
+      "source": {
+       "label": "files/payload.json",
+       "url": "files/payload.json"
+      }
+     },
+     "t3": {
+      "desc": "Tanpa tenggat",
+      "source": {
+       "label": "files/payload.json",
+       "url": "files/payload.json"
+      }
+     }
+    }
+   }
+  }
+ }
+}

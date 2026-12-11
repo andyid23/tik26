@@ -9,9 +9,9 @@
   "description": "",
   "metadata": {
     "created": 1796925674,
-    "updated": 1796972333,
+    "updated": 1796973537,
     "images": [],
     "videos": []
   },
-  "content": "<h2>Peta Tugas &amp; Remidi Cepat — Tess</h2>\n<p>Daftar siswa di bawah KKM 75 atau memiliki tugas kosong, beserta rincian perbaikan. <strong>Klik kode siswa (AY-01…)</strong> untuk melihat status tiap tugas dan nilainya.</p>\n<gc-progress-board src=\"files/payload.json\" view=\"remedy\" kkm=\"75\"></gc-progress-board>\n"
+  "content": "<h2>Peta Tugas &amp; Remidi Cepat — Tess</h2>\n<p>Graf ekosistem kelas: kelas di pusat, siswa (AY-01…) dan tugas sebagai cabang. Sumber: <code>files/ecosystem-webs.json</code> (anonim, dari payload yang sama).</p>\n<ecosystem-web id=\"webview\" tabindex=\"-1\" site-nav=\"\" src=\"./files/ecosystem-webs.json\" web=\"main\" node=\"\" tour=\"\" step=\"-1\" lens=\"\" data-layout=\"side\">\n  <nav slot=\"menu\" class=\"sitemenu\" aria-label=\"Site menu\">\n    <site-menu dark-mode=\"\"></site-menu>\n  </nav>\n</ecosystem-web>\n<h3>Remidi Cepat</h3>\n<p>Daftar siswa di bawah KKM 75 atau memiliki tugas kosong, beserta rincian perbaikan. Klik kode siswa (AY-01…) untuk melihat status tiap tugas dan nilainya.</p>\n<gc-progress-board src=\"files/payload.json\" view=\"remedy\" kkm=\"75\"></gc-progress-board>\n"
 }
