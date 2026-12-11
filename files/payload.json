@@ -1,173 +1,126 @@
 {
-  "meta": {
-    "schema": "classroom-progress/v1",
-    "courseId": "403591003383",
-    "generated": "2026-12-11T09:20:05Z",
-    "anonymized": true
+  "kelas": {
+    "id": "tess",
+    "nama": "Tess",
+    "kkm": 75
   },
-  "roster": [
+  "siswa": [
     {
-      "id": "AY-01"
+      "kode": "AY-01"
     },
     {
-      "id": "AY-02"
+      "kode": "AY-02"
     },
     {
-      "id": "AY-03"
+      "kode": "AY-03"
     }
   ],
-  "courseWork": [
+  "tugas": [
     {
-      "id": "902983971961",
-      "title": "tes nilai via api",
-      "due": null,
-      "state": "PUBLISHED",
-      "assigneeMode": "ALL_STUDENTS"
+      "id": "tugas-01",
+      "judul": "jkjkjk",
+      "deskripsi": null,
+      "tenggat": null,
+      "url_materi": null,
+      "url_classroom": "https://classroom.google.com/c/NDAzNTkxMDAzMzgz/a/NjE5NDYxMTU3Nzgx/details"
     },
     {
-      "id": "619461157781",
-      "title": "jkjkjk",
-      "due": null,
-      "state": "PUBLISHED",
-      "assigneeMode": "ALL_STUDENTS"
+      "id": "tugas-02",
+      "judul": "tesss",
+      "deskripsi": null,
+      "tenggat": null,
+      "url_materi": null,
+      "url_classroom": "https://classroom.google.com/c/NDAzNTkxMDAzMzgz/a/NzMyODAwNjE0MTUx/details"
     },
     {
-      "id": "894200878698",
-      "title": "no absesn, nama, kelas",
-      "due": null,
-      "state": "PUBLISHED",
-      "assigneeMode": "ALL_STUDENTS"
+      "id": "tugas-03",
+      "judul": "no absesn, nama, kelas",
+      "deskripsi": null,
+      "tenggat": null,
+      "url_materi": null,
+      "url_classroom": "https://classroom.google.com/c/NDAzNTkxMDAzMzgz/sa/ODk0MjAwODc4Njk4/details"
     },
     {
-      "id": "732800614151",
-      "title": "tesss",
-      "due": null,
-      "state": "PUBLISHED",
-      "assigneeMode": "ALL_STUDENTS"
+      "id": "tugas-04",
+      "judul": "tes nilai via api",
+      "deskripsi": "uji tulis nilai dari project API",
+      "tenggat": null,
+      "url_materi": null,
+      "url_classroom": "https://classroom.google.com/c/NDAzNTkxMDAzMzgz/a/OTAyOTgzOTcxOTYx/details"
     }
   ],
-  "students": [
+  "status": [
     {
-      "id": "AY-01",
-      "targetIdx": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "states": [
-        {
-          "idx": 0,
-          "state": 0
-        },
-        {
-          "idx": 1,
-          "state": 2
-        },
-        {
-          "idx": 2,
-          "state": 0
-        },
-        {
-          "idx": 3,
-          "state": 0
-        }
-      ],
-      "lateIdx": [],
-      "gradeByIdx": [
-        {
-          "idx": 0,
-          "grade": 75
-        },
-        {
-          "idx": 1,
-          "grade": 20
-        }
-      ],
-      "waitingReviewIdx": [],
-      "reclaimedIdx": [],
-      "completionRate": 25.0
+      "kode": "AY-01",
+      "id_tugas": "tugas-01",
+      "status": "dinilai",
+      "nilai": 20
     },
     {
-      "id": "AY-02",
-      "targetIdx": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "states": [
-        {
-          "idx": 0,
-          "state": 0
-        },
-        {
-          "idx": 1,
-          "state": 0
-        },
-        {
-          "idx": 2,
-          "state": 2
-        },
-        {
-          "idx": 3,
-          "state": 0
-        }
-      ],
-      "lateIdx": [],
-      "gradeByIdx": [
-        {
-          "idx": 0,
-          "grade": 10
-        }
-      ],
-      "waitingReviewIdx": [],
-      "reclaimedIdx": [],
-      "completionRate": 25.0
+      "kode": "AY-01",
+      "id_tugas": "tugas-02",
+      "status": "dinilai",
+      "nilai": 70
     },
     {
-      "id": "AY-03",
-      "targetIdx": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "states": [
-        {
-          "idx": 0,
-          "state": 2
-        },
-        {
-          "idx": 1,
-          "state": 2
-        },
-        {
-          "idx": 2,
-          "state": 1
-        },
-        {
-          "idx": 3,
-          "state": 1
-        }
-      ],
-      "lateIdx": [],
-      "gradeByIdx": [
-        {
-          "idx": 0,
-          "grade": 10
-        },
-        {
-          "idx": 1,
-          "grade": 90
-        }
-      ],
-      "waitingReviewIdx": [
-        2,
-        3
-      ],
-      "reclaimedIdx": [],
-      "completionRate": 50.0
+      "kode": "AY-01",
+      "id_tugas": "tugas-03",
+      "status": "dinilai",
+      "nilai": 80
+    },
+    {
+      "kode": "AY-01",
+      "id_tugas": "tugas-04",
+      "status": "belum",
+      "nilai": null
+    },
+    {
+      "kode": "AY-02",
+      "id_tugas": "tugas-01",
+      "status": "dinilai",
+      "nilai": 0
+    },
+    {
+      "kode": "AY-02",
+      "id_tugas": "tugas-02",
+      "status": "dinilai",
+      "nilai": 70
+    },
+    {
+      "kode": "AY-02",
+      "id_tugas": "tugas-03",
+      "status": "dinilai",
+      "nilai": 80
+    },
+    {
+      "kode": "AY-02",
+      "id_tugas": "tugas-04",
+      "status": "belum",
+      "nilai": null
+    },
+    {
+      "kode": "AY-03",
+      "id_tugas": "tugas-01",
+      "status": "dinilai",
+      "nilai": 90
+    },
+    {
+      "kode": "AY-03",
+      "id_tugas": "tugas-02",
+      "status": "dinilai",
+      "nilai": 70
+    },
+    {
+      "kode": "AY-03",
+      "id_tugas": "tugas-03",
+      "status": "dinilai",
+      "nilai": 80
+    },
+    {
+      "kode": "AY-03",
+      "id_tugas": "tugas-04",
+      "status": "dinilai",
+      "nilai": 10
     }
   ]
 }

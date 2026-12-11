@@ -106,22 +106,6 @@
       }
     },
     {
-      "id": "item-ecf6e580-29f7-43d7-b4db-d16fc2964777",
-      "indent": 0,
-      "location": "pages/item-ecf6e580-29f7-43d7-b4db-d16fc2964777/index.html",
-      "slug": "daftar-kelas-tess",
-      "order": 0,
-      "parent": null,
-      "title": "Daftar Siswa — Tess",
-      "description": "",
-      "metadata": {
-        "created": 1796948135,
-        "updated": 1796948135,
-        "images": [],
-        "videos": []
-      }
-    },
-    {
       "id": "item-64c39542-5732-4186-aa35-d51bdad4a2a8",
       "indent": 0,
       "location": "pages/item-64c39542-5732-4186-aa35-d51bdad4a2a8/index.html",
@@ -165,6 +149,22 @@
       "metadata": {
         "created": 1796953839,
         "updated": 1796953839,
+        "images": [],
+        "videos": []
+      }
+    },
+    {
+      "id": "item-a20d274c-d4e5-48ec-91c5-cb666a988d62",
+      "indent": 0,
+      "location": "pages/item-a20d274c-d4e5-48ec-91c5-cb666a988d62/index.html",
+      "slug": "peta-tugas-remidi",
+      "order": 0,
+      "parent": null,
+      "title": "Peta Tugas & Remidi",
+      "description": "Daftar siswa di bawah KKM dan tugas kosong",
+      "metadata": {
+        "created": 1796954100,
+        "updated": 1796954100,
         "images": [],
         "videos": []
       }

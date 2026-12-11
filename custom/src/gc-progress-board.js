@@ -5,9 +5,15 @@
 /**
  * `gc-progress-board`
  * Papan progres Google Classroom anonim (kode AY-01..AY-nn) untuk HAXcms.
- * Sumber data: payload.json (schema classroom-progress/v1) hasil gc_sync.py.
+ * Sumber data: files/payload.json skema v2 hasil gc_sync.py:
+ *   {kelas: {id, nama, kkm}, siswa: [{kode}], tugas: [{id, judul, deskripsi,
+ *    tenggat, url_materi, url_classroom}], status: [{kode, id_tugas, status, nilai}]}
  *
- * 3 mode view: summary | matrix | remedy. KKM default 75.
+ * Aturan baku: nilai hanya angka bila status "dinilai"; rata-rata hanya dari
+ * tugas "dinilai" bernilai numerik; tugas kosong = status "belum"; di bawah
+ * KKM = status "dinilai" dan nilai < kelas.kkm.
+ *
+ * 3 mode view: summary | matrix | remedy.
  * Nama asli siswa TIDAK pernah masuk payload.json; guru dapat memuat pemetaan
  * nama lokal (localStorage key gc_roster_map) via pemuat file yang tersembunyi
  * saat @media print.
@@ -17,12 +23,19 @@ import { DDDSuper } from '@haxtheweb/d-d-d/d-d-d.js'
 
 const ROSTER_KEY = 'gc_roster_map'
 const SYMBOL = {
-  NONE: '·',
-  DONE: '✓',
-  WAIT: '⏳',
-  RECLAIM: '↩',
-  LATE: '⏰',
-  NA: '–',
+  belum: '·',
+  menunggu_review: '⏳',
+  dinilai: '✓',
+  dikembalikan: '↩',
+  belum_ditugaskan: '–',
+}
+
+const STATUS_LABEL = {
+  belum: 'belum',
+  menunggu_review: 'menunggu review',
+  dinilai: 'dinilai',
+  dikembalikan: 'dikembalikan',
+  belum_ditugaskan: 'tidak ditugaskan',
 }
 
 class GcProgressBoard extends DDDSuper(LitElement) {
@@ -94,7 +107,7 @@ class GcProgressBoard extends DDDSuper(LitElement) {
           {
             property: 'kkm',
             title: 'KKM',
-            description: 'Kriteria ketercapaian minimal (default 75)',
+            description: 'Kriteria ketercapaian minimal (default dari kelas.kkm / 75)',
             inputMethod: 'number',
           },
         ],
@@ -139,7 +152,17 @@ class GcProgressBoard extends DDDSuper(LitElement) {
       if (!response.ok) {
         throw new Error('HTTP ' + response.status + ' saat memuat ' + this.src)
       }
-      this.data = await response.json()
+      const json = await response.json()
+      // Normalisasi: kelas mungkin tidak punya kkm -> pakai atribut/75.
+      if (!json.kelas) {
+        json.kelas = { id: 'kelas', nama: 'Kelas', kkm: this.kkm }
+      }
+      this.data = json
+      // Sinkronkan kkm prop dengan kelas.kkm bila prop masih default.
+      const kkmKelas = Number((json.kelas && json.kelas.kkm) || 0)
+      if (kkmKelas > 0 && this.kkm === 75 && kkmKelas !== 75) {
+        this.kkm = kkmKelas
+      }
       this._loadedSrc = this.src
     } catch (err) {
       this.error = String(err)
@@ -192,145 +215,164 @@ class GcProgressBoard extends DDDSuper(LitElement) {
     this.selectedId = this.selectedId === id ? '' : id
   }
 
-  gradeFor(student, idx) {
-    const entry = (student.gradeByIdx || []).find(function (g) {
-      return g.idx === idx
+  // --- turunan data (skema v2) ----------------------------------------------
+
+  get kelas() {
+    return (this.data && this.data.kelas) || { kkm: this.kkm }
+  }
+
+  get tugasList() {
+    return (this.data && this.data.tugas) || []
+  }
+
+  get siswaList() {
+    return (this.data && this.data.siswa) || []
+  }
+
+  /** kode -> { id_tugas -> {status, nilai} } */
+  statusIndex() {
+    const index = {}
+    ;(this.data && this.data.status) || []
+    ;((this.data && this.data.status) || []).forEach(function (s) {
+      if (!index[s.kode]) {
+        index[s.kode] = {}
+      }
+      index[s.kode][s.id_tugas] = { status: s.status, nilai: s.nilai }
     })
-    return entry ? entry.grade : null
+    return index
   }
 
-  renderDetail(student) {
-    return html`<table class="detail-table">
-      <thead>
-        <tr>
-          <th scope="col">Tugas</th>
-          <th scope="col">Status</th>
-          <th scope="col">Nilai</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${(student.targetIdx || []).map((idx) => {
-          const cell = this.symbolFor(student, idx)
-          const grade = this.gradeFor(student, idx)
-          return html`<tr>
-            <td>${this.workTitle(idx)}</td>
-            <td title="${cell.title}">${cell.symbol} ${cell.title}</td>
-            <td>${grade === null ? '–' : grade}</td>
-          </tr>`
-        })}
-      </tbody>
-    </table>`
+  stateOf(kode, tid) {
+    const idx = this._statusIdx
+    const cell = (idx[kode] || {})[tid]
+    return cell || { status: 'belum_ditugaskan', nilai: null }
   }
 
-  // --- turunan data --------------------------------------------------------
-
-  workTitle(idx) {
-    const work = (this.data && this.data.courseWork[idx]) || null
-    return work ? work.title : 'Tugas ' + (idx + 1)
-  }
-
-  symbolFor(student, idx) {
-    const target = student.targetIdx || []
-    if (target.indexOf(idx) === -1) {
-      return { symbol: SYMBOL.NA, title: 'tidak ditugaskan' }
-    }
-    if ((student.lateIdx || []).indexOf(idx) !== -1) {
-      return { symbol: SYMBOL.LATE, title: 'terlambat' }
-    }
-    const entry = (student.states || []).find(function (s) {
-      return s.idx === idx
-    })
-    const state = entry ? entry.state : 0
-    if (state === 2) {
-      return { symbol: SYMBOL.DONE, title: 'dinilai / dikembalikan' }
-    }
-    if (state === 1) {
-      return { symbol: SYMBOL.WAIT, title: 'menunggu review' }
-    }
-    if (state === 3) {
-      return { symbol: SYMBOL.RECLAIM, title: 'ditarik siswa' }
-    }
-    const work = (this.data && this.data.courseWork[idx]) || {}
-    if (work.due && new Date(work.due).getTime() < Date.now()) {
-      return { symbol: SYMBOL.LATE, title: 'lewat tenggat, belum dikumpulkan' }
-    }
-    return { symbol: SYMBOL.NONE, title: 'belum ada aksi' }
-  }
-
-  average(student) {
-    const grades = (student.gradeByIdx || []).map(function (g) {
-      return g.grade
-    })
-    if (!grades.length) {
-      return null
-    }
-    return grades.reduce(function (a, b) {
-      return a + b
-    }, 0) / grades.length
+  workLabel(t) {
+    // Judul tampilan = id (tugas-01..); judul Classroom masih data uji
+    // ("jkjkjk" dst.) dan tetap muncul di title/panel rincian.
+    return t.id || 'Tugas'
   }
 
   fmt(n) {
     return Math.round(n * 10) / 10
   }
 
-  missingIdx(student) {
-    const target = student.targetIdx || []
-    const states = student.states || []
-    return target.filter(function (idx) {
-      const entry = states.find(function (s) {
-        return s.idx === idx
-      })
-      return !entry || entry.state === 0
-    })
+  fmtNilai(n) {
+    if (n === null || n === undefined || n === '') {
+      return '–'
+    }
+    return String(Math.round(n * 10) / 10)
   }
 
-  remedyDetail(student) {
-    const work = (this.data && this.data.courseWork) || []
-    const avg = this.average(student)
-    const detail = {
-      avg: avg,
-      lowAvg: avg !== null && avg < this.kkm,
-      kosong: [],
-      remidi: [],
-      tunggu: [],
-      telat: [],
+  average(kode) {
+    // Rata-rata HANYA dari status "dinilai" dengan nilai numerik.
+    const rows = ((this.data && this.data.status) || []).filter(function (s) {
+      return (
+        s.kode === kode &&
+        s.status === 'dinilai' &&
+        typeof s.nilai === 'number'
+      )
+    })
+    if (!rows.length) {
+      return null
     }
-    this.missingIdx(student).forEach(function (idx) {
-      detail.kosong.push(work[idx] ? work[idx].title : 'Tugas ' + (idx + 1))
-    })
-    ;(student.gradeByIdx || []).forEach(function (g) {
-      if (g.grade < this.kkm) {
-        detail.remidi.push(
-          (work[g.idx] ? work[g.idx].title : 'Tugas ' + (g.idx + 1)) +
-            ' (' + g.grade + ')'
-        )
+    const total = rows.reduce(function (a, s) {
+      return a + s.nilai
+    }, 0)
+    return total / rows.length
+  }
+
+  perSiswa(kode) {
+    const detail = {
+      avg: this.average(kode),
+      kosong: [], // status "belum"
+      remidi: [], // status "dinilai" dan nilai < KKM
+      tunggu: [], // status "menunggu_review"
+      dikembalikan: [],
+    }
+    const self = this
+    this.tugasList.forEach(function (t) {
+      const st = self.stateOf(kode, t.id)
+      if (st.status === 'belum') {
+        detail.kosong.push(t.id)
+      } else if (st.status === 'menunggu_review') {
+        detail.tunggu.push(t.id)
+      } else if (st.status === 'dinilai') {
+        if (typeof st.nilai === 'number' && st.nilai < self.kkm) {
+          detail.remidi.push(t.id + ' (' + self.fmtNilai(st.nilai) + ')')
+        }
+      } else if (st.status === 'dikembalikan') {
+        detail.dikembalikan.push(t.id)
       }
-    }, this)
-    ;(student.waitingReviewIdx || []).forEach(function (idx) {
-      detail.tunggu.push(work[idx] ? work[idx].title : 'Tugas ' + (idx + 1))
     })
-    ;(student.lateIdx || []).forEach(function (idx) {
-      detail.telat.push(work[idx] ? work[idx].title : 'Tugas ' + (idx + 1))
-    })
+    detail.perluRemidi = detail.kosong.length > 0 || (detail.avg !== null && detail.avg < this.kkm)
+    detail.selesai = this.tugasList.length
+      ? Math.round(
+          ((this.tugasList.length - detail.kosong.length) /
+            this.tugasList.length) * 100
+        )
+      : 0
     return detail
   }
 
   remedyStudents() {
-    const self = this
     const out = []
-    ;(this.data.students || []).forEach(function (student) {
-      const detail = self.remedyDetail(student)
-      if (detail.lowAvg || detail.kosong.length) {
-        out.push({ student: student, detail: detail })
+    const self = this
+    this.siswaList.forEach(function (s) {
+      const detail = self.perSiswa(s.kode)
+      if (detail.perluRemidi) {
+        out.push({ kode: s.kode, detail: detail })
       }
     })
     return out
   }
 
   waitingTotal() {
-    return (this.data.students || []).reduce(function (sum, s) {
-      return sum + (s.waitingReviewIdx || []).length
-    }, 0)
+    return ((this.data && this.data.status) || []).filter(function (s) {
+      return s.status === 'menunggu_review'
+    }).length
+  }
+
+  renderDetail(kode) {
+    const self = this
+    return html`<table class="detail-table">
+      <thead>
+        <tr>
+          <th scope="col">Tugas</th>
+          <th scope="col">Judul Classroom</th>
+          <th scope="col">Status</th>
+          <th scope="col">Nilai</th>
+          <th scope="col">Tautan</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${this.tugasList.map(function (t) {
+          const st = self.stateOf(kode, t.id)
+          const ada = st.status !== 'belum_ditugaskan'
+          const link = t.url_classroom
+            ? html`<a
+                href="${t.url_classroom}"
+                target="_blank"
+                rel="noopener"
+                >Kumpulkan tugas</a
+              >`
+            : ''
+          return html`<tr>
+            <td>${self.workLabel(t)}</td>
+            <td>${t.judul || '–'}</td>
+            <td
+              title="${ada ? STATUS_LABEL[st.status] || st.status : 'tidak ditugaskan'}"
+            >
+              ${SYMBOL[st.status] || '·'}
+              ${ada ? STATUS_LABEL[st.status] || st.status : 'tidak ditugaskan'}
+            </td>
+            <td>${self.fmtNilai(st.nilai)}</td>
+            <td>${link}</td>
+          </tr>`
+        })}
+      </tbody>
+    </table>`
   }
 
   // --- render --------------------------------------------------------------
@@ -342,6 +384,7 @@ class GcProgressBoard extends DDDSuper(LitElement) {
     if (!this.data) {
       return html`<p class="state">Memuat data progres…</p>`
     }
+    this._statusIdx = this.statusIndex()
     let body = html``
     if (this.view === 'matrix') {
       body = this.renderMatrix()
@@ -369,8 +412,8 @@ class GcProgressBoard extends DDDSuper(LitElement) {
 
   renderSummary() {
     const cards = [
-      { label: 'Total siswa', value: (this.data.roster || []).length },
-      { label: 'Jumlah tugas', value: (this.data.courseWork || []).length },
+      { label: 'Total siswa', value: this.siswaList.length },
+      { label: 'Jumlah tugas', value: this.tugasList.length },
       { label: 'Menunggu review', value: this.waitingTotal(), tone: 'wait' },
       {
         label: 'Perlu remidi (KKM ' + this.kkm + ')',
@@ -389,53 +432,54 @@ class GcProgressBoard extends DDDSuper(LitElement) {
   }
 
   renderMatrix() {
-    const works = this.data.courseWork || []
-    const students = this.data.students || []
+    const works = this.tugasList
+    const siswa = this.siswaList
     const self = this
     return html`<table>
-      <caption>Matriks progres siswa — simbol: ✓ dinilai, ⏳ menunggu review, · belum ada aksi, ↩ ditarik, – tidak ditugaskan, ⏰ terlambat/lewat tenggat</caption>
+      <caption>Matriks progres siswa — simbol: ✓ dinilai, ⏳ menunggu review, · belum, ↩ dikembalikan, – tidak ditugaskan</caption>
       <thead>
         <tr>
           <th scope="col">Kode</th>
-          ${works.map(function (w, i) {
-            return html`<th scope="col" title="${w.title || ''}">${self.workTitle(i)}</th>`
+          ${works.map(function (t) {
+            return html`<th scope="col" title="${t.judul || ''}">${self.workLabel(t)}</th>`
           })}
-          <th scope="col">Nilai</th>
           <th scope="col">Selesai</th>
           <th scope="col">Rata-rata</th>
         </tr>
       </thead>
       <tbody>
-        ${students.map(function (student) {
-          const avg = self.average(student)
-          const name = self.displayName(student.id)
+        ${siswa.map(function (s) {
+          const kode = s.kode
+          const avg = self.average(kode)
+          const detail = self.perSiswa(kode)
+          const name = self.displayName(kode)
           return html`<tr>
             <td class="code">
               <button
                 class="code"
-                @click="${() => self.toggleDetail(student.id)}"
-                aria-expanded="${self.selectedId === student.id ? 'true' : 'false'}"
+                @click="${() => self.toggleDetail(kode)}"
+                aria-expanded="${self.selectedId === kode ? 'true' : 'false'}"
               >
-                ${student.id}
+                ${kode}
               </button>
               ${name ? html`<span class="name"> ${name}</span>` : html``}
             </td>
-            ${works.map(function (w, idx) {
-              const cell = self.symbolFor(student, idx)
-              return html`<td class="cell-${cell.symbol}"
-                title="${cell.title}">${cell.symbol}</td>`
+            ${works.map(function (t) {
+              const st = self.stateOf(kode, t.id)
+              const ada = st.status !== 'belum_ditugaskan'
+              return html`<td class="cell-${SYMBOL[st.status] || '·'}"
+                title="${ada ? STATUS_LABEL[st.status] || st.status : 'tidak ditugaskan'}">${
+                ada ? (st.status === 'dinilai' && typeof st.nilai === 'number'
+                  ? self.fmtNilai(st.nilai)
+                  : SYMBOL[st.status] || '·') : '–'
+              }</td>`
             })}
-            <td>
-              ${(student.gradeByIdx || [])
-                .map(function (g) { return g.grade })
-                .join(', ') || '–'}
-            </td>
-            <td>${self.fmt(student.completionRate || 0)}%</td>
+            <td>${detail.selesai}%</td>
             <td>${avg === null ? '–' : self.fmt(avg)}</td>
           </tr>
-          ${self.selectedId === student.id
+          ${self.selectedId === kode
             ? html`<tr class="detail">
-                <td colspan="${works.length + 4}">${self.renderDetail(student)}</td>
+                <td colspan="${works.length + 3}">${self.renderDetail(kode)}</td>
               </tr>`
             : html``}`
         })}
@@ -451,32 +495,32 @@ class GcProgressBoard extends DDDSuper(LitElement) {
     const self = this
     return html`<ul class="remedy-list">
       ${entries.map(function (entry) {
-        const s = entry.student
+        const kode = entry.kode
         const d = entry.detail
-        const name = self.displayName(s.id)
+        const name = self.displayName(kode)
         return html`<li>
           <div class="code">
             <button
               class="code"
-              @click="${() => self.toggleDetail(s.id)}"
-              aria-expanded="${self.selectedId === s.id ? 'true' : 'false'}"
+              @click="${() => self.toggleDetail(kode)}"
+              aria-expanded="${self.selectedId === kode ? 'true' : 'false'}"
             >
-              ${s.id}
+              ${kode}
             </button>
             ${name ? html`<span class="name"> ${name}</span>` : html``}
           </div>
-          ${self.selectedId === s.id ? self.renderDetail(s) : html``}
+          ${self.selectedId === kode ? self.renderDetail(kode) : html``}
           <p class="reason">
-            ${d.lowAvg ? html`<span>Rata-rata ${self.fmt(d.avg)} &lt; KKM ${self.kkm}</span>` : html``}
+            ${d.avg !== null && d.avg < self.kkm
+              ? html`<span>Rata-rata ${self.fmt(d.avg)} &lt; KKM ${self.kkm}</span>`
+              : html``}
             ${d.kosong.length ? html`<span>${d.kosong.length} tugas kosong</span>` : html``}
           </p>
           <ul class="fix">
-            ${d.kosong.length
-              ? html`<li>Tugas kosong: ${d.kosong.join('; ')}</li>`
-              : html``}
+            ${d.kosong.length ? html`<li>Tugas kosong (belum dikumpulkan): ${d.kosong.join('; ')}</li>` : html``}
             ${d.remidi.length ? html`<li>Nilai di bawah KKM: ${d.remidi.join('; ')}</li>` : html``}
             ${d.tunggu.length ? html`<li>Menunggu review: ${d.tunggu.join('; ')}</li>` : html``}
-            ${d.telat.length ? html`<li>Terlambat: ${d.telat.join('; ')}</li>` : html``}
+            ${d.dikembalikan.length ? html`<li>Dikembalikan (perlu dikerjakan ulang): ${d.dikembalikan.join('; ')}</li>` : html``}
           </ul>
         </li>`
       })}
@@ -598,10 +642,6 @@ class GcProgressBoard extends DDDSuper(LitElement) {
           color: var(--ddd-theme-default-info);
           text-align: center;
         }
-        .cell-⏰ {
-          color: var(--ddd-theme-default-error);
-          text-align: center;
-        }
         .cell-– {
           color: var(--ddd-theme-default-slateLight);
           text-align: center;
@@ -649,7 +689,6 @@ class GcProgressBoard extends DDDSuper(LitElement) {
         .code button:focus-visible {
           color: var(--ddd-theme-default-navy);
         }
-        .detail-row > td,
         .detail > td {
           background-color: var(--ddd-theme-default-limestoneMaxLight);
         }
@@ -664,10 +703,12 @@ class GcProgressBoard extends DDDSuper(LitElement) {
           padding: var(--ddd-spacing-1) var(--ddd-spacing-2);
           font-size: var(--ddd-font-size-xs);
         }
+        .detail-table a {
+          color: var(--ddd-theme-default-link);
+        }
         @media print {
           .loader,
-          .detail-row,
-          .detail-table {
+          .detail {
             display: none;
           }
         }
