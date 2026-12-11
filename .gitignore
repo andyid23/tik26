@@ -10,3 +10,4 @@ config.local.json
 roster-private.json
 data/guru/*.local.json
 .payload_hmac_secret
+data/guru/

@@ -9,9 +9,9 @@
   "description": "",
   "metadata": {
     "created": 1796925674,
-    "updated": 1796925674,
+    "updated": 1796972333,
     "images": [],
     "videos": []
   },
-  "content": "<p></p>"
+  "content": "<h2>Peta Tugas &amp; Remidi Cepat — Tess</h2>\n<p>Daftar siswa di bawah KKM 75 atau memiliki tugas kosong, beserta rincian perbaikan. <strong>Klik kode siswa (AY-01…)</strong> untuk melihat status tiap tugas dan nilainya.</p>\n<gc-progress-board src=\"files/payload.json\" view=\"remedy\" kkm=\"75\"></gc-progress-board>\n"
 }

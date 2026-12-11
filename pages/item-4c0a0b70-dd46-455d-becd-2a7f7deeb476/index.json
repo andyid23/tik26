@@ -9,9 +9,9 @@
   "description": "",
   "metadata": {
     "created": 1796924413,
-    "updated": 1796924413,
+    "updated": 1796972333,
     "images": [],
     "videos": []
   },
-  "content": "content/daftar-siswa.html"
+  "content": "<h2>Daftar &amp; Progres Siswa — Tess</h2>\n<p>Matriks status tiap siswa per tugas: ✓ dinilai, ⏳ menunggu review, · belum ada aksi, ↩ ditarik siswa, – tidak ditugaskan, ⏰ terlambat/lewat tenggat. <strong>Klik kode siswa (AY-01…)</strong> untuk rincian tugas, status, dan nilai.</p>\n<gc-progress-board src=\"files/payload.json\" view=\"matrix\" kkm=\"75\"></gc-progress-board>\n"
 }
