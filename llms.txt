@@ -18,6 +18,7 @@ Managed files (feeds, search indexes, manifests, and this `llms.txt`) are genera
 - [Daftar Siswa — Tess](https://localhost/create/pages/item-ecf6e580-29f7-43d7-b4db-d16fc2964777/index.md)
 - [Ringkasan Kelas](https://localhost/create/pages/item-64c39542-5732-4186-aa35-d51bdad4a2a8/index.md)
 - [Matriks Progres Siswa](https://localhost/create/pages/item-83a0a5d5-3195-4ce2-a441-fba3e5eb2d2f/index.md)
+- [Remidi Cepat](https://localhost/create/pages/item-0745fa3b-1171-4ae8-b67b-b1395a6b583b/index.md)
 
 ## Optional
 - [Search index](https://localhost/create/lunrSearchIndex.json): Lunr corpus for quick full-text retrieval.

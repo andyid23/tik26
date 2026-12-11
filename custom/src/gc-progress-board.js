@@ -39,6 +39,7 @@ class GcProgressBoard extends DDDSuper(LitElement) {
       data: { type: Object, state: true },
       rosterMap: { type: Object, state: true },
       error: { type: String, state: true },
+      selectedId: { type: String, state: true },
     }
   }
 
@@ -51,6 +52,7 @@ class GcProgressBoard extends DDDSuper(LitElement) {
     this.rosterMap = null
     this.error = ''
     this._loadedSrc = null
+    this.selectedId = ''
   }
 
   // HAX integration: blok dapat dikonfigurasi langsung dari editor visual HAXcms.
@@ -182,6 +184,42 @@ class GcProgressBoard extends DDDSuper(LitElement) {
   clearRoster() {
     globalThis.localStorage.removeItem(ROSTER_KEY)
     this.loadRoster()
+  }
+
+  // --- interaksi klik nama (drill-down rincian tugas/nilai/status) ----------
+
+  toggleDetail(id) {
+    this.selectedId = this.selectedId === id ? '' : id
+  }
+
+  gradeFor(student, idx) {
+    const entry = (student.gradeByIdx || []).find(function (g) {
+      return g.idx === idx
+    })
+    return entry ? entry.grade : null
+  }
+
+  renderDetail(student) {
+    return html`<table class="detail-table">
+      <thead>
+        <tr>
+          <th scope="col">Tugas</th>
+          <th scope="col">Status</th>
+          <th scope="col">Nilai</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${(student.targetIdx || []).map((idx) => {
+          const cell = this.symbolFor(student, idx)
+          const grade = this.gradeFor(student, idx)
+          return html`<tr>
+            <td>${this.workTitle(idx)}</td>
+            <td title="${cell.title}">${cell.symbol} ${cell.title}</td>
+            <td>${grade === null ? '–' : grade}</td>
+          </tr>`
+        })}
+      </tbody>
+    </table>`
   }
 
   // --- turunan data --------------------------------------------------------
@@ -373,7 +411,14 @@ class GcProgressBoard extends DDDSuper(LitElement) {
           const name = self.displayName(student.id)
           return html`<tr>
             <td class="code">
-              ${student.id}${name ? html`<span class="name"> ${name}</span>` : html``}
+              <button
+                class="code"
+                @click="${() => self.toggleDetail(student.id)}"
+                aria-expanded="${self.selectedId === student.id ? 'true' : 'false'}"
+              >
+                ${student.id}
+              </button>
+              ${name ? html`<span class="name"> ${name}</span>` : html``}
             </td>
             ${works.map(function (w, idx) {
               const cell = self.symbolFor(student, idx)
@@ -387,7 +432,12 @@ class GcProgressBoard extends DDDSuper(LitElement) {
             </td>
             <td>${self.fmt(student.completionRate || 0)}%</td>
             <td>${avg === null ? '–' : self.fmt(avg)}</td>
-          </tr>`
+          </tr>
+          ${self.selectedId === student.id
+            ? html`<tr class="detail">
+                <td colspan="${works.length + 4}">${self.renderDetail(student)}</td>
+              </tr>`
+            : html``}`
         })}
       </tbody>
     </table>`
@@ -406,8 +456,16 @@ class GcProgressBoard extends DDDSuper(LitElement) {
         const name = self.displayName(s.id)
         return html`<li>
           <div class="code">
-            ${s.id}${name ? html`<span class="name"> ${name}</span>` : html``}
+            <button
+              class="code"
+              @click="${() => self.toggleDetail(s.id)}"
+              aria-expanded="${self.selectedId === s.id ? 'true' : 'false'}"
+            >
+              ${s.id}
+            </button>
+            ${name ? html`<span class="name"> ${name}</span>` : html``}
           </div>
+          ${self.selectedId === s.id ? self.renderDetail(s) : html``}
           <p class="reason">
             ${d.lowAvg ? html`<span>Rata-rata ${self.fmt(d.avg)} &lt; KKM ${self.kkm}</span>` : html``}
             ${d.kosong.length ? html`<span>${d.kosong.length} tugas kosong</span>` : html``}
@@ -578,8 +636,38 @@ class GcProgressBoard extends DDDSuper(LitElement) {
           padding-left: var(--ddd-spacing-5);
           font-size: var(--ddd-font-size-xs);
         }
+        .code button {
+          font: inherit;
+          border: none;
+          background: none;
+          padding: 0;
+          color: var(--ddd-theme-default-link);
+          cursor: pointer;
+          text-decoration: underline;
+        }
+        .code button:hover,
+        .code button:focus-visible {
+          color: var(--ddd-theme-default-navy);
+        }
+        .detail-row > td,
+        .detail > td {
+          background-color: var(--ddd-theme-default-limestoneMaxLight);
+        }
+        .detail-table {
+          width: 100%;
+          border-collapse: collapse;
+          margin: var(--ddd-spacing-1) 0;
+        }
+        .detail-table th,
+        .detail-table td {
+          border: var(--ddd-border-xs) solid var(--ddd-theme-default-limestoneLight);
+          padding: var(--ddd-spacing-1) var(--ddd-spacing-2);
+          font-size: var(--ddd-font-size-xs);
+        }
         @media print {
-          .loader {
+          .loader,
+          .detail-row,
+          .detail-table {
             display: none;
           }
         }

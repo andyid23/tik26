@@ -1,21 +1,6 @@
-<h2>Konsol Guru — Penilaian Kelas</h2>
-<p>Situs <strong>HAXcms</strong> privat untuk guru. Struktur mengikuti pola <a href="https://www.hax.cloud/site.json">hax.cloud</a> dan <a href="https://andyid23.github.io/hax-growth-haxcms/">hax-growth-haxcms</a>: <code>site.json</code> (daftar halaman) + <code>pages/item-&lt;uuid&gt;/</code> (konten) + <code>data/</code> (payload JSON). Theme &amp; navigasi ditangani HAXcms; konten tetap portabel.</p>
+<h2>Konsol Guru — Ringkasan Kelas</h2>
+<p>Satu <code>files/payload.json</code> (anonim kode AY-01…) dibaca 3 halaman ini: Ringkasan Kelas, <a href="daftar-siswa-tess">Daftar &amp; Progres Siswa</a>, dan <a href="ekosistem-kelas-tess">Peta Tugas &amp; Remidi</a>. Klik kode siswa di halaman lain untuk rincian tugas/nilai/status.</p>
 <callout-element title="Privat — jangan dipublikasikan">
-  Halaman ini memuat nama siswa dan nilai. Jalankan lokal (<code>python3 -m http.server</code>) atau di balik autentikasi. Jangan aktifkan GitHub Pages untuk repo ini.
+  Data siswa. Jalankan lokal atau di balik autentikasi.
 </callout-element>
-
-<h3>Kelas Tess</h3>
-<ul>
-  <li><a href="daftar-siswa-tess">Daftar Siswa — Tess</a> — absen, nama lengkap, tugas, nilai, status pengerjaan (payload <code>data/guru/kelas-tess.json</code>).</li>
-</ul>
-
-<h3>Struktur data</h3>
-<p><code>data/guru/kelas-tess.json</code> memakai skema <code>penilaian-guru/v1</code>: <code>kelas</code> (id, nama, guru), <code>tugas[]</code>, <code>siswa[]</code> (absen, nama, skor, level, status, selesai, tugas[] per tugas dengan nilai/state/late), <code>ringkasan</code>. Dibangun dari <code>classroom-progress/v1</code> (gc_sync) lewat <code>build-teacher-payload.mjs</code>, lalu dirender ke halaman ini lewat <code>build-teacher-content.mjs</code>; halaman juga mengambil ulang JSON di browser.</p>
-
-<h3>Alur pembaruan</h3>
-<ol>
-  <li><code>gc_sync.py --course-id 403591003383</code> → payload Classroom (anonim)</li>
-  <li><code>fetch-names.py --course-id 403591003383</code> → <code>config.local.json</code> (nama lengkap, mode 600)</li>
-  <li><code>build-teacher-payload.mjs</code> → <code>data/guru/kelas-tess.json</code></li>
-  <li><code>build-teacher-content.mjs</code> → fragmen konten → <code>hax site node:edit</code></li>
-</ol>
+<gc-progress-board src="files/payload.json" view="summary" kkm="75"></gc-progress-board>
