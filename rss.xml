@@ -44,5 +44,12 @@
       <guid>https://localhost/create/ringkasan-kelas</guid>
       <pubDate>Fri, 11 Dec 2026 01:50:24 GMT</pubDate>
     </item>
+    <item>
+      <title>Matriks Progres Siswa</title>
+      <link>https://localhost/create/matriks-progres-siswa</link>
+      <description></description>
+      <guid>https://localhost/create/matriks-progres-siswa</guid>
+      <pubDate>Fri, 11 Dec 2026 01:50:35 GMT</pubDate>
+    </item>
   </channel>
 </rss>
