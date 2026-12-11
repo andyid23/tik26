@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "schema": "classroom-progress/v1",
+    "courseId": "403591003383",
+    "generated": "2026-12-11T01:44:04Z",
+    "anonymized": true
+  },
+  "roster": [
+    {
+      "id": "AY-01"
+    },
+    {
+      "id": "AY-02"
+    },
+    {
+      "id": "AY-03"
+    }
+  ],
+  "courseWork": [
+    {
+      "id": "902983971961",
+      "title": "tes nilai via api",
+      "due": null,
+      "state": "PUBLISHED",
+      "assigneeMode": "ALL_STUDENTS"
+    },
+    {
+      "id": "619461157781",
+      "title": "jkjkjk",
+      "due": null,
+      "state": "PUBLISHED",
+      "assigneeMode": "ALL_STUDENTS"
+    },
+    {
+      "id": "894200878698",
+      "title": "no absesn, nama, kelas",
+      "due": null,
+      "state": "PUBLISHED",
+      "assigneeMode": "ALL_STUDENTS"
+    },
+    {
+      "id": "732800614151",
+      "title": "tesss",
+      "due": null,
+      "state": "PUBLISHED",
+      "assigneeMode": "ALL_STUDENTS"
+    }
+  ],
+  "students": [
+    {
+      "id": "AY-01",
+      "targetIdx": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "states": [
+        {
+          "idx": 0,
+          "state": 0
+        },
+        {
+          "idx": 1,
+          "state": 2
+        },
+        {
+          "idx": 2,
+          "state": 0
+        },
+        {
+          "idx": 3,
+          "state": 0
+        }
+      ],
+      "lateIdx": [],
+      "gradeByIdx": [
+        {
+          "idx": 0,
+          "grade": 75
+        },
+        {
+          "idx": 1,
+          "grade": 20
+        }
+      ],
+      "waitingReviewIdx": [],
+      "reclaimedIdx": [],
+      "completionRate": 25.0
+    },
+    {
+      "id": "AY-02",
+      "targetIdx": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "states": [
+        {
+          "idx": 0,
+          "state": 0
+        },
+        {
+          "idx": 1,
+          "state": 0
+        },
+        {
+          "idx": 2,
+          "state": 2
+        },
+        {
+          "idx": 3,
+          "state": 0
+        }
+      ],
+      "lateIdx": [],
+      "gradeByIdx": [],
+      "waitingReviewIdx": [],
+      "reclaimedIdx": [],
+      "completionRate": 25.0
+    },
+    {
+      "id": "AY-03",
+      "targetIdx": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "states": [
+        {
+          "idx": 0,
+          "state": 2
+        },
+        {
+          "idx": 1,
+          "state": 2
+        },
+        {
+          "idx": 2,
+          "state": 1
+        },
+        {
+          "idx": 3,
+          "state": 1
+        }
+      ],
+      "lateIdx": [],
+      "gradeByIdx": [
+        {
+          "idx": 0,
+          "grade": 10
+        },
+        {
+          "idx": 1,
+          "grade": 90
+        }
+      ],
+      "waitingReviewIdx": [
+        2,
+        3
+      ],
+      "reclaimedIdx": [],
+      "completionRate": 50.0
+    }
+  ]
+}

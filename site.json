@@ -1,8 +1,8 @@
 {
   "id": "34ae5ca8-aae4-452f-adef-e9c73bfc46fa",
-  "title": "Konsol Guru \u2014 Penilaian Kelas Tess",
+  "title": "Konsol Guru — Penilaian Kelas Tess",
   "author": "Andy Yulianto",
-  "description": "Situs HAXcms privat guru: daftar siswa (absen, nama lengkap), tugas, nilai, status pengerjaan \u2014 payload penilaian-guru/v1",
+  "description": "Situs HAXcms privat guru: daftar siswa (absen, nama lengkap), tugas, nilai, status pengerjaan — payload penilaian-guru/v1",
   "license": "private",
   "metadata": {
     "author": {},
@@ -23,9 +23,9 @@
       }
     },
     "theme": {
- "element": "ecosystem-theme",
- "path": "@haxtheweb/ecosystem-theme/ecosystem-theme.js",
- "name": "Ecosystem",
+      "element": "ecosystem-theme",
+      "path": "@haxtheweb/ecosystem-theme/ecosystem-theme.js",
+      "name": "Ecosystem",
       "thumbnail": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-one-thumb.jpg",
       "description": "Start with a blank site using the Clean One",
       "category": [
@@ -66,7 +66,7 @@
       "slug": "welcome",
       "order": 0,
       "parent": null,
-      "title": "Konsol Guru \u2014 Penilaian Kelas Tess",
+      "title": "Konsol Guru — Penilaian Kelas Tess",
       "description": "Beranda konsol guru (privat)",
       "metadata": {
         "created": 1796924341,
@@ -80,7 +80,7 @@
       "slug": "daftar-siswa-tess",
       "order": 0,
       "parent": null,
-      "title": "Daftar Siswa \u2014 Tess",
+      "title": "Daftar Siswa — Tess",
       "description": "",
       "metadata": {
         "created": 1796924413,
@@ -96,7 +96,7 @@
       "slug": "ekosistem-kelas-tess",
       "order": 0,
       "parent": null,
-      "title": "Peta Ekosistem \u2014 Tess",
+      "title": "Peta Ekosistem — Tess",
       "description": "",
       "metadata": {
         "created": 1796925674,
@@ -112,11 +112,27 @@
       "slug": "daftar-kelas-tess",
       "order": 0,
       "parent": null,
-      "title": "Daftar Siswa \u2014 Tess",
+      "title": "Daftar Siswa — Tess",
       "description": "",
       "metadata": {
         "created": 1796948135,
         "updated": 1796948135,
+        "images": [],
+        "videos": []
+      }
+    },
+    {
+      "id": "item-64c39542-5732-4186-aa35-d51bdad4a2a8",
+      "indent": 0,
+      "location": "pages/item-64c39542-5732-4186-aa35-d51bdad4a2a8/index.html",
+      "slug": "ringkasan-kelas",
+      "order": 0,
+      "parent": null,
+      "title": "Ringkasan Kelas",
+      "description": "",
+      "metadata": {
+        "created": 1796953824,
+        "updated": 1796953824,
         "images": [],
         "videos": []
       }

@@ -7,5 +7,6 @@ yarn.lock
 !build/es6/node_modules/**
 # data lokal guru (nama asli)
 config.local.json
+roster-private.json
 data/guru/*.local.json
 .payload_hmac_secret
