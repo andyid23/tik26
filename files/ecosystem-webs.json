@@ -4,35 +4,35 @@
  ],
  "webs": {
   "main": {
-   "mmd": "flowchart TB\n  subgraph kelas [\"Tess\"]\n    main((\"Tess\"))\n  end\n  subgraph siswa [\"Siswa\"]\n    s0((\"AY-01\"))\n    s1((\"AY-02\"))\n    s2((\"AY-03\"))\n  end\n  subgraph tugas [\"Tugas\"]\n    t0[\"tugas-01\"]\n    t1[\"tugas-02\"]\n    t2[\"tugas-03\"]\n    t3[\"tugas-04\"]\n  end\n  %%@ group kelas tier=0\n  %%@ group siswa tier=1\n  %%@ group tugas tier=2\n  %%@ node main icon=hax:site-map color=beaverBlue motion=pulse\n  %@ node s0 icon=icons:face color=skyBlue motion=pop\n  %@ node s1 icon=icons:face color=skyBlue motion=pop\n  %@ node s2 icon=icons:face color=skyBlue motion=pop\n  %@ node t0 icon=icons:assignment color=wonderPurple motion=lift\n  %@ node t1 icon=icons:assignment color=wonderPurple motion=lift\n  %@ node t2 icon=icons:assignment color=wonderPurple motion=lift\n  %@ node t3 icon=icons:assignment color=wonderPurple motion=lift\n  main ==>|memiliki| s0\n  main ==>|memiliki| s1\n  main ==>|memiliki| s2\n  main -->|menugaskan| t0\n  main -->|menugaskan| t1\n  main -->|menugaskan| t2\n  main -->|menugaskan| t3\n  s0 -->|dinilai: 20| t0\n  s0 -->|dinilai: 70| t1\n  s0 -->|dinilai: 80| t2\n  s0 -->|belum| t3\n  s1 -->|dinilai: 0| t0\n  s1 -->|dinilai: 70| t1\n  s1 -->|dinilai: 80| t2\n  s1 -->|belum| t3\n  s2 -->|dinilai: 90| t0\n  s2 -->|dinilai: 70| t1\n  s2 -->|dinilai: 80| t2\n  s2 -->|dinilai: 10| t3",
+   "mmd": "flowchart TB\n  subgraph kelas [\"Tess\"]\n    main((\"Tess\"))\n  end\n  subgraph siswa [\"Siswa\"]\n    s0((\"AY-01\"))\n    s1((\"AY-02\"))\n    s2((\"AY-03\"))\n  end\n  subgraph tugas [\"Tugas\"]\n    t0[\"tugas-01\"]\n    t1[\"tugas-02\"]\n    t2[\"tugas-03\"]\n    t3[\"tugas-04\"]\n  end\n  %%@ group kelas tier=0\n  %%@ group siswa tier=1\n  %%@ group tugas tier=2\n  %%@ node main icon=hax:site-map color=beaverBlue motion=pulse\n  %@ node s0 icon=icons:face color=skyBlue motion=pop\n  %@ node s1 icon=icons:face color=skyBlue motion=pop\n  %@ node s2 icon=icons:face color=skyBlue motion=pop\n  %@ node t0 icon=icons:assignment color=wonderPurple motion=lift\n  %@ node t1 icon=icons:assignment color=wonderPurple motion=lift\n  %@ node t2 icon=icons:assignment color=wonderPurple motion=lift\n  %@ node t3 icon=icons:assignment color=wonderPurple motion=lift\n  main ==>|memiliki| s0\n  main ==>|memiliki| s1\n  main ==>|memiliki| s2\n  main -->|menugaskan| t0\n  main -->|menugaskan| t1\n  main -->|menugaskan| t2\n  main -->|menugaskan| t3\n  s0 -->|menunggu_review| t0\n  s0 -->|menunggu_review| t1\n  s0 -->|dinilai: 80| t2\n  s0 -->|menunggu_review| t3\n  s1 -->|dinilai: 20| t0\n  s1 -->|dinilai: 70| t1\n  s1 -->|dinilai: 80| t2\n  s1 -->|belum| t3\n  s2 -->|dinilai: 90| t0\n  s2 -->|dinilai: 70| t1\n  s2 -->|dinilai: 80| t2\n  s2 -->|dinilai: 10| t3",
    "json": {
     "meta": {
      "name": "Tess",
-     "updated": "2026-12-11",
+     "updated": "2026-12-12",
      "about": "Graf ekosistem kelas dari files/payload.json (anonim AY-01). Struktur di mmd; deskripsi dan tautan di nodes."
     },
     "nodes": {
      "main": {
-      "desc": "3 siswa, 4 tugas. Menunggu review: 0. Perlu remidi (KKM 75 / tugas kosong): 3 siswa.",
+      "desc": "3 siswa, 4 tugas. Menunggu review: 3. Perlu remidi (KKM 75 / tugas kosong): 2 siswa.",
       "always": true
      },
      "s0": {
-      "desc": "Rata-rata 56.7 (dari 3 tugas dinilai). Tugas kosong: 1. Menunggu review: 0. Di bawah KKM: tugas-01 (20), tugas-02 (70)"
+      "desc": "Rata-rata 80 (dari 1 tugas dinilai). Tugas kosong: 0. Menunggu review: 3."
      },
      "s1": {
-      "desc": "Rata-rata 50 (dari 3 tugas dinilai). Tugas kosong: 1. Menunggu review: 0. Di bawah KKM: tugas-01 (0), tugas-02 (70)"
+      "desc": "Rata-rata 56.7 (dari 3 tugas dinilai). Tugas kosong: 1. Menunggu review: 0. Di bawah KKM: tugas-01 (20), tugas-02 (70)"
      },
      "s2": {
       "desc": "Rata-rata 62.5 (dari 4 tugas dinilai). Tugas kosong: 0. Menunggu review: 0. Di bawah KKM: tugas-02 (70), tugas-04 (10)"
      },
      "t0": {
-      "desc": "Judul Classroom: jkjkjk. Tenggat: Tanpa tenggat. Status: 0 belum, 0 menunggu review, 3 dinilai.",
+      "desc": "Judul Classroom: jkjkjk. Tenggat: Tanpa tenggat. Status: 0 belum, 1 menunggu review, 2 dinilai.",
       "links": {
        "Kumpulkan tugas": "https://classroom.google.com/c/NDAzNTkxMDAzMzgz/a/NjE5NDYxMTU3Nzgx/details"
       }
      },
      "t1": {
-      "desc": "Judul Classroom: tesss. Tenggat: Tanpa tenggat. Status: 0 belum, 0 menunggu review, 3 dinilai.",
+      "desc": "Judul Classroom: tesss. Tenggat: Tanpa tenggat. Status: 0 belum, 1 menunggu review, 2 dinilai.",
       "links": {
        "Kumpulkan tugas": "https://classroom.google.com/c/NDAzNTkxMDAzMzgz/a/NzMyODAwNjE0MTUx/details"
       }
@@ -44,7 +44,7 @@
       }
      },
      "t3": {
-      "desc": "Judul Classroom: tes nilai via api. Tenggat: Tanpa tenggat. Instruksi: uji tulis nilai dari project API. Status: 2 belum, 0 menunggu review, 1 dinilai.",
+      "desc": "Judul Classroom: tes nilai via api. Tenggat: Tanpa tenggat. Instruksi: uji tulis nilai dari project API. Status: 1 belum, 1 menunggu review, 1 dinilai.",
       "links": {
        "Kumpulkan tugas": "https://classroom.google.com/c/NDAzNTkxMDAzMzgz/a/OTAyOTgzOTcxOTYx/details"
       }

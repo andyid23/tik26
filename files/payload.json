@@ -53,14 +53,14 @@
     {
       "kode": "AY-01",
       "id_tugas": "tugas-01",
-      "status": "dinilai",
-      "nilai": 20
+      "status": "menunggu_review",
+      "nilai": null
     },
     {
       "kode": "AY-01",
       "id_tugas": "tugas-02",
-      "status": "dinilai",
-      "nilai": 70
+      "status": "menunggu_review",
+      "nilai": null
     },
     {
       "kode": "AY-01",
@@ -71,14 +71,14 @@
     {
       "kode": "AY-01",
       "id_tugas": "tugas-04",
-      "status": "belum",
+      "status": "menunggu_review",
       "nilai": null
     },
     {
       "kode": "AY-02",
       "id_tugas": "tugas-01",
       "status": "dinilai",
-      "nilai": 0
+      "nilai": 20
     },
     {
       "kode": "AY-02",

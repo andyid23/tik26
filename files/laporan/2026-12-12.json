@@ -1,0 +1,130 @@
+{
+ "tanggal": "2026-12-12",
+ "dibuat_utc": "2026-12-12T01:03:43Z",
+ "kelas": {
+  "id": "tess",
+  "nama": "Tess",
+  "kkm": 75
+ },
+ "ringkasan": {
+  "total_siswa": 3,
+  "total_tugas": 4,
+  "menunggu_review": 3,
+  "perlu_remidi": 2
+ },
+ "per_siswa": [
+  {
+   "kode": "AY-01",
+   "rata_rata": 80.0,
+   "tugas_dinilai": 1,
+   "tugas_kosong": [],
+   "tugas_menunggu_review": [
+    "tugas-01",
+    "tugas-02",
+    "tugas-04"
+   ],
+   "tugas_dikembalikan": [],
+   "di_bawah_kkm": [],
+   "perlu_remidi": false
+  },
+  {
+   "kode": "AY-02",
+   "rata_rata": 56.7,
+   "tugas_dinilai": 3,
+   "tugas_kosong": [
+    "tugas-04"
+   ],
+   "tugas_menunggu_review": [],
+   "tugas_dikembalikan": [],
+   "di_bawah_kkm": [
+    {
+     "id_tugas": "tugas-01",
+     "nilai": 20
+    },
+    {
+     "id_tugas": "tugas-02",
+     "nilai": 70
+    }
+   ],
+   "perlu_remidi": true
+  },
+  {
+   "kode": "AY-03",
+   "rata_rata": 62.5,
+   "tugas_dinilai": 4,
+   "tugas_kosong": [],
+   "tugas_menunggu_review": [],
+   "tugas_dikembalikan": [],
+   "di_bawah_kkm": [
+    {
+     "id_tugas": "tugas-02",
+     "nilai": 70
+    },
+    {
+     "id_tugas": "tugas-04",
+     "nilai": 10
+    }
+   ],
+   "perlu_remidi": true
+  }
+ ],
+ "per_tugas": [
+  {
+   "id": "tugas-01",
+   "judul_classroom": "jkjkjk",
+   "tenggat": null,
+   "tenggat_tampil": "Tanpa tenggat",
+   "url_classroom": "https://classroom.google.com/c/NDAzNTkxMDAzMzgz/a/NjE5NDYxMTU3Nzgx/details",
+   "url_materi": null,
+   "belum": 0,
+   "menunggu_review": 1,
+   "dinilai": 2,
+   "dikembalikan": 0,
+   "rata_rata": 55.0
+  },
+  {
+   "id": "tugas-02",
+   "judul_classroom": "tesss",
+   "tenggat": null,
+   "tenggat_tampil": "Tanpa tenggat",
+   "url_classroom": "https://classroom.google.com/c/NDAzNTkxMDAzMzgz/a/NzMyODAwNjE0MTUx/details",
+   "url_materi": null,
+   "belum": 0,
+   "menunggu_review": 1,
+   "dinilai": 2,
+   "dikembalikan": 0,
+   "rata_rata": 70.0
+  },
+  {
+   "id": "tugas-03",
+   "judul_classroom": "no absesn, nama, kelas",
+   "tenggat": null,
+   "tenggat_tampil": "Tanpa tenggat",
+   "url_classroom": "https://classroom.google.com/c/NDAzNTkxMDAzMzgz/sa/ODk0MjAwODc4Njk4/details",
+   "url_materi": null,
+   "belum": 0,
+   "menunggu_review": 0,
+   "dinilai": 3,
+   "dikembalikan": 0,
+   "rata_rata": 80.0
+  },
+  {
+   "id": "tugas-04",
+   "judul_classroom": "tes nilai via api",
+   "tenggat": null,
+   "tenggat_tampil": "Tanpa tenggat",
+   "url_classroom": "https://classroom.google.com/c/NDAzNTkxMDAzMzgz/a/OTAyOTgzOTcxOTYx/details",
+   "url_materi": null,
+   "belum": 1,
+   "menunggu_review": 1,
+   "dinilai": 1,
+   "dikembalikan": 0,
+   "rata_rata": 10.0
+  }
+ ],
+ "catatan": {
+  "anonim": "Hanya kode AY-01..; nama asli tidak pernah masuk laporan.",
+  "nilai": "Rata-rata hanya dari status 'dinilai' berangka; tugas kosong = status 'belum'.",
+  "umpan_balik": "REST API Classroom tidak punya field teks umpan balik — tulis manual di UI Classroom."
+ }
+}
